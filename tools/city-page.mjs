@@ -25,7 +25,7 @@ export const named = code => code.replace("globalThis.process?.env?.CITY || 'bar
 /** The file a city has of its own for an address of the site, such as data/land.json or cover/bike.webp, or null. */
 export function own(rel) { if (BCN || !/^(data|cover)\//.test(rel)) return null; const f = path.join(OWN, path.normalize(rel)); return f.startsWith(OWN + path.sep) && fs.existsSync(f) && fs.statSync(f).isFile() ? f : null; }
 /** Drawn or measured for Barcelona's streets, and of no use anywhere else. */
-const LEAVE = ['cover/reel.mp4', 'data/cells', 'data/atlas', 'data/ghosts', 'data/spawn', 'data/film-santa.bin.gz'];
+const LEAVE = ['cover/reel.mp4', 'data/cells', 'data/atlas', 'data/ghosts', 'data/spawn', 'data/film-santa.bin.gz', 'agency', 'data/linus', 'data/pedralbes', 'data/ornaments', 'data/skins', 'data/itnig', 'data/fargues.json'];
 const TYPES = { '.json': 'application/json', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 /** Models no street of this city shows: another city's landmarks and, without a harbour, the boats. Three quarters of the code, and once more in every worker. src/props.js asks Plaça de Francesc Macià for the shape of its island, so that one stays. */
 let spare; const strangers = () => spare ??= (async () => { globalThis.self ??= globalThis; const { CAT } = await import('../src/models/index.js'); return new Set(Object.entries(CAT).filter(([id, { meta: m }]) => id !== 'placa_francesc_macia' && (m?.kind === 'landmark' ? (m.city || 'barcelona') !== CITY : m?.kind === 'boat')).map(([id]) => id)); })();

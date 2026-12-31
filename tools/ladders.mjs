@@ -1,5 +1,5 @@
-import fs from 'node:fs'; import { play } from './game.mjs';
-const GAP = 95, FILE = 'public/data/ladders.json', read = f => JSON.parse(fs.readFileSync(f)), write = L => fs.writeFileSync(FILE, JSON.stringify(L) + '\n'), [what, out, ...rest] = process.argv.slice(2);
+import fs from 'node:fs'; import { play } from './game.mjs'; import { BCN, CITY } from '../src/city.js';
+const GAP = 95, FILE = BCN ? 'public/data/ladders.json' : `cities/${CITY}/data/ladders.json`, read = f => JSON.parse(fs.readFileSync(f)), write = L => fs.writeFileSync(FILE, JSON.stringify(L) + '\n'), [what, out, ...rest] = process.argv.slice(2);
 if (what === 'pick') {
   const all = [out, ...rest].flatMap(read).sort((a, b) => b[6] - a[6] || a[0] - b[0]), L = []; for (const q of all) if (!L.some(o => Math.hypot(o[0] - q[0], o[1] - q[1]) < GAP)) L.push(q);
   L.sort((a, b) => a[0] - b[0]);

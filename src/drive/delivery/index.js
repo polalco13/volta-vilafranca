@@ -1,5 +1,6 @@
 import { Job } from '../taxi/job.js';
 import { DeliveryPanel } from './panel.js';
+import { earn } from '../../play/wallet.js';
 
 /** Metres and seconds she may be off the motorbike before the round goes to somebody else. */
 const ASTRAY = 60, PATIENCE = 60;
@@ -135,6 +136,7 @@ export class Delivery extends Job {
       const S = this.stats;
       S.drops++;
       S.money += stop.paid;
+      earn(stop.paid, 'Food delivered');
       this.from = stop;
       if (!this.open.length) return this.finish();
       d.save();

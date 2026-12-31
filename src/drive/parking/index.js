@@ -1,4 +1,4 @@
-import { SIDE, project } from '../../city.js';
+import { BCN, SIDE, project } from '../../city.js';
 import { bird } from '../../pigeon/bird.js';
 import { POUND } from '../../places.js';
 import { balance, charge } from '../../play/wallet.js';
@@ -7,7 +7,7 @@ import { Marks } from '../race/marks.js';
 import { FEE, FINE, LASTS, TICKET, TOW, fined, inBay, inTheWay, paying } from './rules.js';
 
 const METER = 7, ASKS = 25, SEEN = 60, REACH = 3;
-const [CX, CZ] = project(41.38702, 2.17005);
+const [CX, CZ] = BCN ? project(41.38702, 2.17005) : project(41.34624, 1.69836);
 const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 
 export class Parking {
@@ -40,7 +40,7 @@ export class Parking {
       this.was = now;
     }
     if (this.parked?.blue) this.meter();
-    if (this.left) this.tow(dt);
+    if (this.left && !globalThis.LDN?.vila?.story?.now /* a mission may need the car where it stands */) this.tow(dt);
     if (saved.pound && !this.towed) { delete saved.pound; D.save(); }
     if (saved.pound || this.signed) this.sign(dt);
   }

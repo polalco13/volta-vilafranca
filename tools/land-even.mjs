@@ -1,15 +1,15 @@
 // Takes the bumps out of the carriageways in public/data/land.json: node tools/land-even.mjs     last, after tools/land.py and tools/land-level.mjs
 // The fit of land.py gives a street its height but does not ask that it runs smoothly: walls, cuttings and the grain of the 5 m model leave steps that throw a car about. Here every street that cars use may bend only gently along each lane; the ground beside it comes along. Landmarks, the sea, quays and beaches stay where they are.
-import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { unpack, heightOf } from '../src/land-grid.js'; import { project } from '../src/city.js'; import { PLOT, toWorld } from '../src/villa/plan.js';
+import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { unpack, heightOf } from '../src/land-grid.js'; import { BCN, CITY, project } from '../src/city.js'; import { PLOT, toWorld } from '../src/villa/plan.js';
 globalThis.self ??= globalThis; // some models ask for the window
-const ROOT = path.resolve(import.meta.dirname, '..'), F = path.join(ROOT, 'public/data/land.json'), J = JSON.parse(fs.readFileSync(F));
+const ROOT = path.resolve(import.meta.dirname, '..'), DATA = path.join(ROOT, BCN ? 'public/data' : `cities/${CITY}/data`), F = path.join(DATA, 'land.json'), J = JSON.parse(fs.readFileSync(F));
 if (!J.levelled || J.evened) { console.log(J.evened ? 'done already: run tools/land.py and tools/land-level.mjs first' : 'run tools/land-level.mjs first'); process.exit(1); }
 const CARS = 7, EVERY = 3, ARMS = [4, 8]; // the last rank of street that cars use; metres between two soundings, and how far before and behind each the slope is compared
 const BEND = 3, LEVEL = 1.5, KEEP = .12, FOLLOW = .5, PIN = 30; // how much it matters that a lane does not bend, that a street is level from kerb to kerb, that the ground keeps its height, that the ground beside a street moves with it, and that a landmark stays
 const G = await unpack(J), { nx, nz, step, h: was } = G, N = nx * nz;
 
 // ---------- the streets
-const raw = Buffer.concat(JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/streets.json'))).map(s => Buffer.from(s, 'base64'))), hl = raw.readUInt32LE(4), head = JSON.parse(raw.subarray(8, 8 + hl)), T = { float32: Float32Array, int32: Int32Array, uint32: Uint32Array };
+const raw = Buffer.concat(JSON.parse(fs.readFileSync(path.join(DATA, 'streets.json'))).map(s => Buffer.from(s, 'base64'))), hl = raw.readUInt32LE(4), head = JSON.parse(raw.subarray(8, 8 + hl)), T = { float32: Float32Array, int32: Int32Array, uint32: Uint32Array };
 const get = k => { const [t, o, n] = head.sections[k], C = T[t]; return new C(raw.buffer.slice(raw.byteOffset + 8 + hl + o, raw.byteOffset + 8 + hl + o + n * C.BYTES_PER_ELEMENT)); }, E = get('edges'), at = get('edge.at'), xy = get('edge.xy');
 /** Points along every street: x, z, direction, half width. */
 const points = [];
@@ -35,9 +35,9 @@ for (const [x, z, dx, dz, half] of points) {
 
 // ---------- what stays
 const keep = new Float32Array(N).fill(KEEP * KEEP); for (let k = 0; k < N; k++) if (was[k] <= .02) keep[k] = PIN * PIN;
-const fixed = [PLOT.map(([u, w]) => toWorld(u + (u < 20 ? -8 : 8), w + (w < 20 ? -8 : 8)))]; // the villa's plan holds the heights of its plot
+const fixed = BCN ? [PLOT.map(([u, w]) => toWorld(u + (u < 20 ? -8 : 8), w + (w < 20 ? -8 : 8)))] : []; // the villa's plan holds the heights of its plot
 for (const f of fs.readdirSync(path.join(ROOT, 'src/models')).sort()) {
-  const meta = (await import('../src/models/' + f)).meta; if (meta?.kind !== 'landmark' || !meta.at || !meta.covers?.length || /^(pont_|rambla_de_mar|park_guell|laberint|placa_catalunya|parc_|font_|cascada)/.test(meta.id)) continue; // the open ones follow the ground, as in land-level.mjs
+  const meta = (await import('../src/models/' + f)).meta; if (meta?.kind !== 'landmark' || (meta.city || 'barcelona') !== CITY || !meta.at || !meta.covers?.length || /^(pont_|rambla_de_mar|park_guell|laberint|placa_catalunya|parc_|font_|cascada)/.test(meta.id)) continue; // the open ones follow the ground, as in land-level.mjs
   const [x0, z0] = project(...meta.at); for (const r of meta.covers) fixed.push(r.map(([a, b]) => [a + x0, b + z0]));
 }
 for (const r of fixed) {

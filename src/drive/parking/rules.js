@@ -1,6 +1,10 @@
-export const TICKET = 3, LASTS = 180, FINE = 60, FEE = 150;
+import { BCN } from '../../city.js';
+
+/** What the pound asks. In Vilafranca everything is paid from what a shift of a few minutes earns, so it asks less. */
+export const TICKET = 3, LASTS = 180, FINE = 60, FEE = BCN ? 150 : 40;
 const WARDEN = 45;
-export const TOW = { after: 45, far: 60, within: 3200 };
+/** Seconds, metres from the car, metres from the middle of the city. Most streets of Vilafranca are too narrow for a bay, so the truck gives more time there and comes to the town only. */
+export const TOW = BCN ? { after: 45, far: 60, within: 3200 } : { after: 180, far: 90, within: 1100 };
 
 /** hour: 0 to 24 on the city's clock. */
 export const paying = hour => hour >= 9 && hour < 20;

@@ -1,4 +1,5 @@
 import { Job } from './job.js';
+import { earn } from '../../play/wallet.js';
 import { Cabin } from './passengers.js';
 import { requests, waitingPassenger } from './requests.js';
 import { TaxiPanel } from './panel.js';
@@ -87,6 +88,7 @@ export class Taxi extends Job {
     stats.trips++;
     stats.stars += rating;
     stats.money += paid;
+    earn(paid, 'Taxi fare');
     this.drive.save();
   }
 

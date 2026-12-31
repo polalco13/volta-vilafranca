@@ -6,7 +6,8 @@ export const STARTS = !BCN ? town.STARTS : [
   ['Plaça d’Espanya', 41.37381, 2.15003, 333], ['Gràcia', 41.40289, 2.15635, 137], ['Poblenou', 41.40036, 2.20232, 314], ['Glòries', 41.40383, 2.18963, 72], ['Hospital de Sant Pau', 41.41141, 2.17461, 225], ['Diagonal', 41.3966, 2.15997, 62], ['El Raval', 41.37959, 2.16859, 318], ['MACBA', 41.38333, 2.16746, 326],
   ['Sant Antoni', 41.37907, 2.16263, 315], ['Poble-sec', 41.37503, 2.169, 271], ['Columbus', 41.37666, 2.17865, 31], ['Port Olímpic', 41.38697, 2.19746, 315], ['Universitat', 41.38636, 2.16418, 45], ['Rambla de Catalunya', 41.39158, 2.1626, 134], ['Via Laietana', 41.38473, 2.17772, 134], ['Montjuïc', 41.37235, 2.17245, 272], ['Casa Vicens', 41.40351, 2.15099, 240],
 ];
-export const POUND = ['Car pound', 41.40065, 2.18575];
+/** Vilafranca's is invented, on an industrial estate behind the railway. */
+export const POUND = BCN ? ['Car pound', 41.40065, 2.18575] : ['Car pound', 41.34967, 1.70793];
 export const SIGHTS = !BCN ? town.SIGHTS : [
   ['Camp Nou · Penalties', 41.37953, 2.12374, 65, 'Walk up to the stadium and press E to take five penalties against the FC Barcelona keeper.'],
   ['Llanxes del Port Vell', 41.38062, 2.18486, 32, 'Walk down the gangway to the pontoon. Press E to take the motorboat or the jet ski.'], ['Llanxes del Port Olímpic', 41.38752, 2.19914, 32, 'Walk to the edge of the quay. Press E to take the motorboat or the jet ski.'],

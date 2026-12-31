@@ -23,7 +23,7 @@ import { Air } from './live-air.js'; import { Inside } from '../inside/index.js'
 export async function start(G) {
   const below = G.below = new Below(G);
   below.card = below.use(new Card(below)); below.lifts = below.use(new Lifts(below)); below.trains = below.use(new Trains(below)); below.trains.start().catch(e => console.error('trains', e)); // the trains first: their doors are where people go
-  if (!BCN) { below.riders = below.use(new Riders(below)); below.echo = below.use(new Echo(below)); below.pharmacies = below.use(new Pharmacies(below)); below.shops = below.use(new Shops(below)); await import('../vila/bus.js').then(m => m.townBus(G)).catch(e => console.error('town bus', e)); return below; } // the R4 of Vilafranca and its two bus lines need no more: the map of lines and the rest are Barcelona's
+  if (!BCN) { below.riders = below.use(new Riders(below)); below.echo = below.use(new Echo(below)); below.pharmacies = below.use(new Pharmacies(below)); below.shops = below.use(new Shops(below)); below.climb = below.use(new Climb(below)); await import('../vila/bus.js').then(m => m.townBus(G)).catch(e => console.error('town bus', e)); return below; } // the R4 of Vilafranca and its two bus lines need no more: the map of lines and the rest are Barcelona's
   below.tunnelWalk = below.use(new TunnelWalk(below));
   below.riders = below.use(new Riders(below)); below.echo = below.use(new Echo(below));
   import('./special/urquinaona/street.js').then(m => m.stand(below.street, G)).catch(e => console.error('street of Urquinaona', e));

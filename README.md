@@ -23,9 +23,9 @@ It is made for a computer with a keyboard. The game speaks English.
 - **Raise a human tower.** At Cal Figarot, the house of the Castellers de Vilafranca, somebody winds your sash and you take a place in the *pinya*.
 - **Live the Festa Major.** Carry the dragon through the *cercavila*, call in the *pinya* on Sant Fèlix before a full square, run under the sparks of the *Ball de Foc*. The menu has a page for it.
 - **Go in.** The basilica and its crypt, a cava cellar, the old theatre of the Casino as a discotheque, the Cinema Kubrick, El Grill, the station, seven shops and two chemists. They keep opening hours, and the market comes on Saturdays.
-- **Work for a living.** Serve at the market, pick grapes, riddle cava, run the grill, the box office or the decks, deliver by bike. Then spend it.
+- **Work for a living.** Serve at the market, pick grapes, riddle cava, run the grill, the box office or the decks, deliver by bike, or food by motorbike from the bars of the town. Then spend it.
 - **See the town.** The official route of 33 modernista buildings, 54 sights, the dragon, the eagle and the giants of the Festa Major.
-- **Or misbehave.** Races, tricks, errands against the clock, the town bus, and the R4 train out to the next village.
+- **Or misbehave.** Races, tricks, errands against the clock, a parked motorbike, a ladder up to the roofs, the town bus, and the R4 to the next village, also from the driver's seat. A car left in the way is towed.
 
 Press `Esc` for the menu and the keys. The page **Work** shows where jobs and shops are.
 
@@ -66,7 +66,7 @@ Improvements to the engine or to Barcelona belong in [the original](https://gith
 ## Credits and licences
 
 - **Volta** by jcllobet and contributors, [MIT](LICENSE). It started as a fork of Altan Tutar’s [Boris Bikes](https://github.com/terminum-labs/boris-bikes). What was added for Vilafranca is under the same licence.
-- **Map** © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). **Buildings:** Dirección General del Catastro. **Terrain, laser scan and aerial pictures:** [ICGC](https://www.icgc.cat/), CC BY 4.0.
+- **Map** © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). **Buildings:** Dirección General del Catastro. **Terrain, laser scan and aerial pictures:** [ICGC](https://www.icgc.cat/), CC BY 4.0. **Hours at which the windows light up:** Idescat, *Enquesta de l'ús del temps* 2024.
 - Everything else, asset by asset: **Credits** in the game, [public/licences.txt](public/licences.txt) and [docs/licences](docs/licences/).
 
 The businesses, associations and institutions in the game have no part in it. Their names belong to them.
