@@ -8,6 +8,10 @@ The game itself is flat: every x, y, z keeps y = 0 for the road and .12 for the 
 
 `node tools/land-level.mjs` once after it: landmarks are level, so a level place is cut into the land under each, running out over 15 m, never more than 8 m deep; streets keep their profile. What is left under a wall gets a stone footing (`src/footing.js`).
 
+`node tools/land-even.mjs` once, last (half a minute): takes the bumps out of the carriageways. The fit gives a street its height but does not ask that it runs smoothly, so walls, cuttings and the grain of the 5 m model used to throw cars about. Along every lane cars use the slope may only change gently, and the street is level from kerb to kerb; the ground beside it comes along. Landmarks, the villa's plot, the sea, quays and beaches stay. It prints how much the slope changes within 4 m before and after: 95 in 100 places by less than 1 point (it was 6). Streets move by 16 cm in the middle, by several metres where the model had a step in the road.
+
+![Three streets before, on the left, and after](land-even-look.webp)
+
 A stage of its own (an interview) calls `asleep(true)`: flat ground for everything until `asleep(false)`.
 
 **In the shaders** (`src/land.js`, through three.js' ShaderChunk: every built-in material has it). A material says which height its corners take:

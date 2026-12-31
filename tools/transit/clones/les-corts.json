@@ -1,0 +1,6 @@
+{ "1": { "part": 0, "p": [-4.9, 1.62, 21], "yaw": -8, "pitch": 0, "f": 26, "photo": "Les_Corts_station_northbound_platform.jpg" },
+  "2": { "part": 0, "p": [-5.3, 1.62, -22], "yaw": 10, "pitch": 0, "f": 26, "photo": "Barcelona__51972090890_.jpg" },
+  "3": { "part": 0, "p": [5.4, 1.5, 44], "yaw": 3, "pitch": 2, "f": 26, "photo": "P050511081.jpg" },
+  "4": { "zone": "h0", "p": [-1.6, 8.2, -1.9], "yaw": 184, "pitch": 8, "f": 24, "photo": "P050511077.jpg" },
+  "5": { "zone": "h0", "p": [3.4, 8.2, 5.6], "yaw": -52, "pitch": 4, "f": 26, "photo": "P050511078.jpg" },
+  "6": { "zone": "h2", "p": [-11, 6.1, 4], "yaw": 90, "pitch": 6, "f": 24, "photo": "P050511079.jpg" } }

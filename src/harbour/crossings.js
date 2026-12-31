@@ -1,4 +1,5 @@
 import { bridgeHeight, bridgePath } from './terminals/bridge.js';
+import { laneHeight } from '../passeig/pavement.js';
 
 const gate = { id: 'europa', x: 949.1, z: 2452.4, width: 14, bearing: 115.75, offset: 85 };
 
@@ -67,9 +68,10 @@ export function crossings(streets) {
     }
     return false;
   };
-  streets.deck = bridgeHeight;
+  streets.deck = (x, z) => bridgeHeight(x, z) ?? laneHeight(x, z);
   function dispose() {
-    streets.deck = streets.stopLine = streets.atCrossing = null;
+    delete streets.deck;
+    streets.stopLine = streets.atCrossing = null;
     sides.forEach(remove);
     for (const lines of active.values()) lines.forEach(l => remove(l.wall));
     active.clear();

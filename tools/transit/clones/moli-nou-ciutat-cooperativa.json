@@ -1,0 +1,9 @@
+{
+ "1": {"part": 0, "p": [0.5, 2.4, -62.4], "yaw": 187, "pitch": 0, "f": 25, "photo": "fgc-P190214083.jpg", "sky": "#c3d6e8"},
+ "2": {"part": 0, "p": [0.9, 1.6, -2.4], "yaw": -6, "pitch": 3, "f": 25, "photo": "fgc-P190214072.jpg", "sky": "#c3d6e8"},
+ "3": {"part": 0, "p": [1.6, 1.6, 11], "yaw": 7, "pitch": 3, "f": 50, "photo": "fgc-P160714067.jpg", "sky": "#c3d6e8"},
+ "4": {"part": 0, "p": [-0.4, 1.6, -55.4], "yaw": 9, "pitch": 8, "f": 26, "photo": "fgc-P2280302.jpg", "sky": "#c3d6e8"},
+ "v": {"part": 0, "p": [0.9, 8.0, -76.2], "yaw": 180, "pitch": -10, "f": 24, "photo": "fgc-P210612387.jpg", "zone": "h0", "along": true, "sky": "#c3d6e8"},
+ "h": {"part": 0, "p": [1.9, 8.0, -79.6], "yaw": 200, "pitch": -3, "f": 25, "photo": "fgc-P080404100.jpg", "zone": "h0", "along": true, "sky": "#c3d6e8"},
+ "g": {"part": 0, "p": [-11.2, 8.0, -73.9], "yaw": 112, "pitch": -2, "f": 24, "photo": "fgc-P200616113.jpg", "zone": "h0", "along": true, "sky": "#c3d6e8"}
+}

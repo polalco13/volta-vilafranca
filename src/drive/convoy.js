@@ -1,5 +1,5 @@
 /** How a car looks to the other players, as one whole number of 24 bits: which vehicle it is, its paint, and how deep each of its eight dents is (damage.js), in four steps. No three.js, no page. */
-export const NET_CARS = ['own', 'taxi_bcn', 'car_hatch', 'car_saloon', 'car_suv', 'car_small', 'car_electric', 'white_van', 'van_white_bcn', 'guardia_urbana'];
+export const NET_CARS = ['own', 'taxi_bcn', 'car_hatch', 'car_saloon', 'car_suv', 'car_small', 'car_electric', 'white_van', 'van_white_bcn', 'guardia_urbana', 'moto_scooter'];
 export const PAINTS = [0xffffff, 0x0d0e11, 0x3d4248, 0x565b61, 0x7a8086, 0xa9aeb2, 0xe6e7e5, 0x18243c, 0x2a3f5f, 0x2f6a8a, 0x6d1218, 0x8c1c1e, 0x1f3a31, 0x2d4438, 0xb9a988, 0x4a5a66];
 const far = (a, b) => ((a >> 16 & 255) - (b >> 16 & 255)) ** 2 + ((a >> 8 & 255) - (b >> 8 & 255)) ** 2 + ((a & 255) - (b & 255)) ** 2;
 /** The paint of the list that is nearest to a colour. */

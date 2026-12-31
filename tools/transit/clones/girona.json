@@ -1,0 +1,8 @@
+{
+ "1": {"part": 0, "p": [-5.0, 1.5, 11], "yaw": 3, "pitch": 3, "f": 24, "photo": "s3-02.jpg"},
+ "2": {"part": 0, "p": [-6.3, 1.5, 34], "yaw": -26, "pitch": 6, "f": 17, "photo": "ku-00.jpg"},
+ "3": {"part": 0, "p": [4.6, 1.5, 0.6], "yaw": -90, "pitch": 4, "f": 30, "photo": "tc-04girona-05.jpg"},
+ "4": {"part": 0, "p": [-34.6, 5.8, -1.4], "yaw": 98, "pitch": -3, "f": 18, "photo": "ku-03.jpg"},
+ "5": {"part": 0, "p": [-20.6, 5.9, 1.2], "yaw": -150, "pitch": 3, "f": 24, "photo": "tc-04girona-01.jpg"},
+ "6": {"part": 0, "p": [-5.4, 1.5, 40], "yaw": 2, "pitch": 5, "f": 25, "photo": "tc-04girona-11.jpg"}
+}

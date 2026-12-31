@@ -19,9 +19,10 @@ export class Under {
   constructor(streets) { this.streets = streets; this.x = this.z = Infinity; this.laid = ''; }
   /** Looks what the street here is made of. Once a step is enough. */
   look(x, z) { if (Math.abs(x - this.x) + Math.abs(z - this.z) < FRESH) return this; this.x = x; this.z = z; this.laid = this.streets.wear?.(x, z)?.kind || ''; return this; }
-  kind(x, z) { return this.streets.surface(x, z); }
+  kind(x, z) { return this.deep && this.streets.tunnels?.on ? 0 : this.streets.surface(x, z); }
   /** How high the lowest point of a wheel stands with its hub over x, z: a tyre meets a kerb a hand before the hub is above it. kind: what kind() said. */
   height(x, z, kind = this.kind(x, z)) {
+    if (this.deep) { const y = this.streets.tunnels?.height(x, z); if (y != null) return y; }
     const T = this.streets.g.tile, tile = this.streets.g.tiles.get(Math.floor(x / T) + ',' + Math.floor(z / T)); let y = this.streets.height(x, z); if (!tile || y !== 0 && y !== KERB) return kind < 0 ? 0 : y;
     if (tile.ramps?.length) { const d = ramp(tile, x, z); if (d !== null) return d; }
     let best = NEAR * NEAR, side = 0; for (const s of squares(tile).get(Math.floor(x / CELL) * 65536 + Math.floor(z / CELL)) || NONE) {

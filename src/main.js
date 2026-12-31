@@ -7,13 +7,14 @@ import { makeTextures, makeSigns } from './textures.js';
 import { loadBrands } from './facade/brands.js';
 import { loadFronts } from './facade/place.js'; import { loadRoofs } from './roofs.js'; import { loadStores } from './facade/stores.js'; import { loadTrees } from './green/measured.js';
 import { buildGround } from './ground.js';
+import { Tunnels } from './tunnel/index.js';
 import { Roads } from './road/index.js'; import { WaterMirror } from './road/reflection.js';
 import { Houses } from './buildings.js';
 import { coffeeHouse } from './poblenou/coffice.js';
 import { penthouseRoof } from './penthouse/roof.js';
 import { markEntrances } from './poblenou/doors.js';
 import { spacesHouse } from './poblenou/spaces.js';
-import { clubHouse } from './nightclub/site.js';
+import { clubHouse } from './nightclub/site.js'; import { studioPlot } from './linus/plot.js';
 import { Cells } from './cells.js';
 import { COL } from './light/town.js';
 import { WALL_H } from './light/chunks.js';
@@ -25,23 +26,24 @@ import { Traffic } from './traffic.js'; import { Vineyards } from './vineyard.js
 import { Signs } from './signs.js';
 import { Sound } from './audio.js';
 import { UI } from './ui.js';
-import { STARTS, SIGHTS } from './places.js';
+import { STARTS, SIGHTS } from './places.js'; import { start as home } from './agency/homes.js';
 import { Reader, maker, standing } from './heritage.js';
-import { districtsReady } from './district.js';
-import { World, forget, early, footprints } from './world.js';
+import { districtsReady } from './district.js'; import { usesReady } from './uses.js';
+import { World, forget, early, footprints } from './world.js'; import { TIER, ULTRA } from './tier.js';
 import { Life } from './life.js';
 import { Port } from './port/index.js';
 import { Quay } from './port/quay/index.js';
 import { Terraces } from './port/terraces/index.js';
 import { Beaches } from './beach/index.js';
 import { Ciutadella } from './ciutadella/index.js';
+import { Fargues } from './fargues/index.js';
 import { Boats } from './boats/index.js';
 import { campNou } from './penalties/gate.js';
 import { tibidabo } from './tibidabo/gate.js';
 import { harbour, harbourPlan } from './harbour/index.js';
 import { Game } from './game.js'; import { Street } from './play/react.js';
 import { EntranceQueue } from './inside/queue.js';
-import { Gps } from './play/gps.js'; import { Pigeon } from './pigeon/index.js'; import { Play } from './play/index.js'; import { Snatch } from './play/snatch.js'; import { wake } from './play/day.js'; import { Foot } from './play/foot.js'; import { Walk } from './play/walk.js'; import { Ghosts } from './play/ghosts.js'; import { Drive } from './drive/index.js'; import { After } from './play/interview/after.js'; import { Door } from './play/interview/door.js';
+import { Gps } from './play/gps.js'; import { Pigeon } from './pigeon/index.js'; import { Play } from './play/index.js'; import { Snatch } from './play/snatch.js'; import { wake } from './play/day.js'; import { furnish } from './facade/homes.js'; import { Foot } from './play/foot.js'; import { Walk } from './play/walk.js'; import { Ghosts } from './play/ghosts.js'; import { Drive } from './drive/index.js'; import { After } from './play/interview/after.js'; import { Door } from './play/interview/door.js';
 import { setNoise, materials } from './kit.js';
 import { Horizon } from './horizon.js'; import { FarGround } from './far-ground.js';
 import { Pace, startingQuality } from './pace.js'; import { Press } from './squeeze.js'; import { rooms } from './facade/shops.js'; import { LOGO } from './facade/brands.js'; import { pic } from './green/forest.js';
@@ -117,7 +119,8 @@ function quality(k, self) {
     traffic.density = +ui.saved.city * q.cars;
     traffic.detail = !finish.remembers || native ? 1 : clamp(finish.inner.y / 900, .65, 1);
   }
-  props?.clutter?.quality(finish.level); quality.k = k;
+  TIER.level = k === 'ultra' ? ULTRA : finish.level; world?.retier();
+  props?.clutter?.quality(finish.level); furnish(finish.level); quality.k = k;
 }
 function put(g, yaw) { // join the side of the road that traffic keeps to
   let dx = g.dx, dz = g.dz; const h = Math.atan2(dx, -dz); if (!streets.one[g.e] && yaw !== undefined && Math.cos(h - yaw * Math.PI / 180) < 0) { dx = -dx; dz = -dz; } const off = streets.parking ? streets.parking.lane(g.e, g.s, dx * g.dx + dz * g.dz < 0 ? -1 : 1) : streets.one[g.e] ? 0 : -SIDE * (streets.w[g.e] / 4 + .6); bike.place(g.x + dz * off, g.z - dx * off, Math.atan2(dx, -dz)); traffic.clear(); props.last = null; if (mode !== 'load') arrive(g.x, g.z); }
@@ -133,7 +136,7 @@ function act(k) {
   if (play?.snatch?.key(k)) return;
   if (foot.key(k)) return;
   if (mode === 'docked' && k === 'use') return A.hire(); if (mode === 'photo' && (k === 'hop' || k === 'use')) return A.snap(); if (mode !== 'ride') return; if (k === 'finger') return pigeon?.on ? undefined : play.press(k); if (k === 'bell') { sound.bell(); traffic.people.bell(bike.pos.x, bike.pos.z); bike.hero?.bell(); play.rung(); } if (k === 'hop') I.hop = true; if (k === 'view') bike.setView(bike.view ? 0 : 1); if (k === 'recover') { const g = streets.nearest(bike.pos.x, bike.pos.z, 400, 6); if (g) put(g, bike.yaw * 180 / Math.PI); }
-  if (k === 'time') { const o = ['now', 'morning', 'noon', 'golden', 'night'], c = o[(o.indexOf(ui.saved.clock) + 1) % 5]; A.when(c); ui.save(); ui.toast(`${{ now: 'Now', morning: 'Morning', noon: 'Midday', golden: 'Golden hour', night: 'Night' }[c]}, ${play.day.text}`, window.LDN.vila?.hours?.day ?? '', '', 1600); } if (k === 'use' && dock && !fly) { if (!game.dock(dock)) return ui.toast('No free docking point', 'Try the next dock along.', '', 2500); const J = game.job; if (J?.dock === dock) { const f = game.finish(); if (f) game.receipt.done = f; } mode = 'docked'; bike.rider(false); ui.riding(false); ui.hint(''); } if (k === 'drop' && game.job) { game.stop(); ui.toast('Job dropped', '', '', 1600); }
+  if (k === 'time') { const o = ['now', 'morning', 'noon', 'golden', 'night', 'late'], c = o[(o.indexOf(ui.saved.clock) + 1) % o.length]; A.when(c); ui.save(); ui.toast(`${{ now: 'Now', morning: 'Morning', noon: 'Midday', golden: 'Golden hour', night: 'Night', late: 'Late night' }[c]}, ${play.day.text}`, window.LDN.vila?.hours?.day ?? '', '', 1600); } if (k === 'use' && dock && !fly) { if (!game.dock(dock)) return ui.toast('No free docking point', 'Try the next dock along.', '', 2500); const J = game.job; if (J?.dock === dock) { const f = game.finish(); if (f) game.receipt.done = f; } mode = 'docked'; bike.rider(false); ui.riding(false); ui.hint(''); } if (k === 'drop' && game.job) { game.stop(); ui.toast('Job dropped', '', '', 1600); }
 }
 let dock = null, W = { street: '', cross: '', hood: '' }, clock = 0, tW = 0, tD = 0, tS = 0;
 const bus = (e, v) => { sound.event(e, v); if (e === 'bump' && v > 2.6) play?.struck(v); };
@@ -170,10 +173,10 @@ async function boot() {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.autoClear = false; renderer.info.autoReset = false; renderer.debug.checkShaderErrors = !import.meta.env?.PROD; // asking every program for its errors makes the graphics card finish it first
   scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(66, innerWidth / innerHeight, .08, 9000); finish = new Finish(renderer); finish.remembers = !FILM; let got = 0; const total = 1.5e6, on = n => { got += n; ui.progress(Math.min(.6, got / total * .6), 'Unfolding the map'); };
   const fronts = Promise.all([loadBrands(), loadFronts(), loadRoofs(), loadTrees(), loadStores()]); /* on their way beside the map */ const T = makeTextures(); T.wall = wallSurface(); /* brick and stone are unpacked beside all the rest */ setNoise(T.noise); early(); // work that needs no map is done while the map is on its way
-  await districtsReady; const berths = FILM || !BCN ? null : harbourPlan(); const land = loadLand(), [sp, parked, zones] = await Promise.all([loadPack('./data/streets.json', on), fetch('./data/parked.json').then(r => r.json()), fetch('./data/zones.json').then(r => r.json()), loadArt()]); await land; mapHere(); ui.progress(.62, 'Mixing brick, stone and tarmac'); await wait(); sky = new Sky(renderer, scene, T.noise); await document.fonts?.ready; await fronts;
+  await Promise.all([districtsReady, usesReady]); const berths = FILM || !BCN ? null : harbourPlan(); const land = loadLand(), [sp, parked, zones] = await Promise.all([loadPack('./data/streets.json', on), fetch('./data/parked.json').then(r => r.json()), fetch('./data/zones.json').then(r => r.json()), loadArt()]); await land; mapHere(); ui.progress(.62, 'Mixing brick, stone and tarmac'); await wait(); sky = new Sky(renderer, scene, T.noise); await document.fonts?.ready; await fronts;
   scene.userData.berths = await berths;
-  ground = buildGround(sp.head, T, scene); streets = new Streets(sp, ground); city = new Houses(streets, T, { tex: makeSigns() }, scene, renderer); cells = new Cells(scene, streets, sp.head, parked.cells, { top: WALL_H, col: COL }); cells.seen = new Seen(scene, camera, renderer);
-  const s = STARTS[0], [x, z] = project(s[1], s[2]);
+  ground = buildGround(sp.head, T, scene); streets = new Streets(sp, ground); new Tunnels(scene, streets, T.noise); city = new Houses(streets, T, { tex: makeSigns() }, scene, renderer); cells = new Cells(scene, streets, sp.head, parked.cells, { top: WALL_H, col: COL }); cells.seen = new Seen(scene, camera, renderer);
+  const s = home(ui.saved.play) || STARTS[0], [x, z] = project(s[1], s[2]);
   cells.follow(x, z);
   ui.progress(.66, 'Raising the landmarks'); await wait();
   bike = new Bike(scene, streets); world = new World(scene, streets); world.lean = lean; await world.build(f => ui.progress(.66 + f * .04)); for (const m of world.marks) for (const [outline, high] of m.meta.hides || []) cells.seen.hide(outline.map(([x, z]) => [x + m.x, z + m.z]), high); horizon = new Horizon(scene, sky, { renderer, ground, holes: footprints() }); horizon.hurry = true; horizon.start(); /* its worker lays out the far city while the near one is built */ let nn = 0; const step = name => () => { nn++; ui.progress(.7 + .16 * Math.min(1, nn / 70), name); };
@@ -190,7 +193,7 @@ async function boot() {
     cells.use('Pujades 94', spacesHouse(streets, city));
     cells.use('Pujades 100', coffeeHouse(streets, city));
     cells.use('Passeig de Gràcia 111', penthouseRoof(streets, city));
-    cells.use('Almogàvers 122', clubHouse(streets, city));
+    cells.use('Almogàvers 122', clubHouse(streets, city)); cells.use('Studio OAK', studioPlot(streets, city));
   }
   after = new After({ bike, people: traffic.people, toast: (a, b) => ui.toast(a, b, '', 3200) });
   gps = new Gps({ within: (x, z) => { const p = { x, z }; ground.keepIn(p); return Math.hypot(p.x - x, p.z - z) < 1; }, root, streets, sp, props, ui, sound, scene, game, A, camera });
@@ -208,7 +211,8 @@ async function boot() {
       for (const k in play.keys.held) play.keys.held[k] = false;
     } else canvas.focus();
   });
-  sky.raise(props, streets, cells, !/[?&]film/.test(location.search) && { houses: city, world, traffic }); sky.cars = traffic; sound.attach({ port, traffic, life, props, streets, sky, camera, bounds: ground.bounds }); for (const [n, p] of Object.entries({ ground, streets, houses: city, props, halts: { *add(c) { traffic.stops(c.L.bus_stop || []); }, *remove(c) { traffic.stops(c.L?.bus_stop || [], 1); } }, ...(signs && { signs }), roads: dress, worksites: street.worksites, people: traffic.people, life, quay, terraces, beaches, port, plates: game.houses, sky, sound })) cells.use(n, p); horizon.cells = cells; farGround = new FarGround(cells, () => horizon.stir()); cells.onchange = (c, on) => horizon.roofs(c, on);
+  const gardens = world.gardens = new Fargues({ streets, world, foot, bike });
+  sky.raise(props, streets, cells, !/[?&]film/.test(location.search) && { houses: city, world, traffic }); sky.cars = traffic; sound.attach({ port, traffic, life, props, streets, sky, camera, bounds: ground.bounds }); for (const [n, p] of Object.entries({ ground, streets, houses: city, gardens, props, halts: { *add(c) { traffic.stops(c.L.bus_stop || []); }, *remove(c) { traffic.stops(c.L?.bus_stop || [], 1); } }, ...(signs && { signs }), roads: dress, worksites: street.worksites, people: traffic.people, life, quay, terraces, beaches, port, plates: game.houses, sky, sound })) cells.use(n, p); horizon.cells = cells; farGround = new FarGround(cells, () => horizon.stir()); cells.onchange = (c, on) => horizon.roofs(c, on);
   pigeon = await new Pigeon({ scene, renderer, camera, canvas, streets, ground, city, world, props, traffic, life, bike, ui, sound, game, gps, gp: sp, street, sky, clock: () => clock, mode: () => foot?.active || foot?.ask.open ? 'foot' : mode, busy: () => !!fly || !!frozen, put, arrive }).load();
   walk = play.walk = new Walk({ foot, pigeon, bike, game, streets, people: traffic.people, traffic, street, sound, ui, canvas, I, K, A, ground, gps: () => gps, play, put, glide: d => { fly = d ? { t: 0, d, from: cam0() } : null; }, mode: () => mode, busy: () => !!fly || !!frozen || !!pigeon.fly });
   drive = play.drive = new Drive({ scene, bike, foot, walk, pigeon, traffic, streets, street, cells, ground, ui, sound, I, K, keys: play.keys, fx: play.fx, gps: () => gps, hour: () => play.day.text, clock: k => { if (k) A.when(k); return ui.saved.clock; }, glide: walk.glide, mode: () => mode, busy: () => !!fly || !!frozen || !!pigeon.fly, prepare: o => world.prepare(o), arrive: (x, z) => arrive(x, z), saved: () => play.saved, save: () => ui.save(), now: () => clock });
@@ -356,9 +360,10 @@ function render(raw, dt) {
   pigeon?.draw(dt); const high = camera.position.y; const own = pigeon?.nearest || foot?.nearest || foot?.car?.nearest, nr = own || (high > 30 ? camera.userData.near || clamp(high * .03, 1, 30) : .08); if (Math.abs(camera.near - nr) > nr * .1) { camera.near = nr; camera.updateProjectionMatrix(); } const f = camera.getWorldDirection(new THREE.Vector3()), l = Math.hypot(f.x, f.z) || 1; sky.follow(high > 14 && mode === 'aloft' ? { x: aloft.x, z: aloft.z } : camera.position, f.x / l, f.z / l, high); farGround?.update(camera); horizon?.update(camera); nearGround(camera.position.x, high, camera.position.z, !finish.level); const far = q.far * (1 + Math.max(0, high - 6) / 4); for (const m of city.meshes) { if (m.parent === cells.stage) continue; const s = m.geometry.boundingSphere, d = Math.hypot(s.center.x - camera.position.x, s.center.z - camera.position.z) - s.radius; m.visible = d < far || m.geometry.boundingBox.max.y > 70; }
   { const rise = riseOf(high), cx = mode === 'aloft' ? aloft.x : camera.position.x, cz = mode === 'aloft' ? aloft.z : camera.position.z; props.update(cx, cz, clock, rise); vines.update(cx, cz, rise); city.relief.samples = finish.remembers ? 1 : q.ms; city.relief.dots = innerHeight * Math.min(devicePixelRatio, q.dpr) / (2 * Math.tan(camera.fov * Math.PI / 360)); city.update(cx, cz, rise); world.update(cx, cz, clock, rise); for (const m of world.marks) horizon.marks.leave(m.id, !!m.near?.visible || m.on && (m.ids.length > 0 || !!m.far)); horizon.marks.leave('fabra', cells.live.get('-8_-7')?.state === 'ready'); } if (sky.rain.visible) { sky.rain.follow(camera.position, dt); sky.rain.visible = high < 60 && sky.wet > .1; } else if (sky.wet > .1 && high < 60) sky.rain.visible = true;
   if (!below?.on || below.overlook) traffic.draw(clock, FILM ? null : camera, sky.sun, waterMirror);
-  streets.beaches?.update(camera, sky, clock);
+  streets.beaches?.update(camera, sky, clock); streets.tunnels.draw(camera, sky, sky.exposure, drive?.looks?.lamp);
   ciutadella.update(camera.position, clock);
   boats.update(camera.position, dt);
+  world.gardens?.update(dt, mode === 'ride' && !fly && !pigeon?.on && !drive?.on, city.relief.samples);
   if (!below?.on || below.overlook) workingPort?.update(camera, dt, mode === 'ride' && !fly);
   if (mode !== 'pause') gps?.update(dt, p, pigeon?.on ? pigeon.bird.yaw : bike.yaw, { speed: pigeon?.on ? pigeon.pace : bike.v, on: mode === 'ride' && !fly });
   if (mode === 'aloft') { ui.mapEl.style.opacity = fly ? 0 : 1; ui.mapEl.style.pointerEvents = fly ? 'none' : ''; if (!fly) ui.layout(camera); } roads.visible = mode === 'aloft' && !fly; if (mode === 'ride') { tW += dt; if (tW > .3) { tW = 0; const [fx, fz] = pigeon?.on ? pigeon.fwd() : bike.fwd(); W = below?.place || streets.where(p.x, p.z, fx, fz); } ui.tick(pigeon?.on ? { v: pigeon.pace } : boats.aboard ?? bike, W); tD += dt; if (tD > .066 && !fly) { tD = 0; ui.dial(bike); } tS += dt; if (tS > .4 && !fly && !pigeon?.on) { see(tS); tS = 0; } } sound.update(dt, bike, traffic.near ?? 99, mode === 'ride' || mode === 'docked', traffic.siren, life.flap, mode); if (mode === 'photo') { tS += dt; if (tS > .15) { tS = 0; game.seen = game.subjects(camera); } ui.tags(game.seen || [], camera, ui.saved.album); } play?.frame(dt, mode === 'ride' && !fly);

@@ -9,8 +9,8 @@ One table for the whole game. The menu (Esc, Keys) shows `PAGES` of `src/play/ke
 | W S, up down | pedal; brake, at a stop walk back | walk | up and down the answers | arrows move the map |
 | A D, left right | steer; in the air spin | turn; while the mouse is held by a click into the picture, walk sideways | slider, sides | arrows move the map |
 | Shift | full speed, up to 40 km/h | run | | |
-| Space | hop, hold for higher | jump; tackle when the ring is green | say it, go on | |
-| E | shove a blocker in a phone chase; in thief mode, riding past a phone in somebody’s hand: snatch it; else dock within reach, else get off when standing | shove a blocker in a phone chase; otherwise the nearest of: open question's first answer, police desk, company door, [pharmacy](PHARMACIES.md) door, the door of a supermarket or corner shop, own bike, the door of [Banc Barcelona](BANK.md), a bike at a dock, a bench or a chair of a terrace, the gate of a ride on the Tibidabo (on it: get off, Shift faster, V from outside), a car in Saló Motors; at a bus stop wave, on board tap the card and sit; at a red portal of the cable car the lift, up and down | say it, go on | |
+| Space | hop, hold for higher | jump or [climb](CLIMB.md) what stands in front; tackle when the ring is green | say it, go on | |
+| E | shove a blocker in a phone chase; in thief mode, riding past a phone in somebody’s hand: snatch it; else dock within reach, else get off when standing | shove a blocker in a phone chase; otherwise the nearest of: open question's first answer, police desk, company door, [pharmacy](PHARMACIES.md) door, the door of a supermarket or corner shop, own bike, the door of [Banc Barcelona](BANK.md), the gate and the white door of [Studio OAK](LINUS.md), a bike at a dock, a bench or a chair of a terrace, the gate of a ride on the Tibidabo (on it: get off, Shift faster, V from outside), a car in Saló Motors; at a bus stop wave, on board tap the card and sit; at a red portal of the cable car the lift, up and down | say it, go on | |
 | 1 to 6 | tricks J K L I O U | 1 to 4: answers | 1 to 9: answers | |
 | J K L I O U | bar spin, wheelie, grind, no hands, no feet, special | | | |
 | F | the finger | | | |
@@ -34,17 +34,23 @@ In the sea, off a beach (`src/beach/swim/index.js`, docs/SWIMMING.md): W A S D w
 
 In the car (`src/drive/index.js`, docs/DRIVE.md): W go, S brake and at a stop backwards, A D steer, Space handbrake, Shift boost, C slow motion, V cycle through chase, driver’s seat, bonnet and wheel views, Q look behind, B horn, F flash the headlamps, J self-drive to the map goal or take over, Y open or close the radio, [ and ] tune the previous and next stations, U show the doors while stopped in or standing beside your own car (1–4 toggle front left, front right, rear left and rear right), E stop and get out, R back to the street, Enter at a golden ring or beside a rival at a red light: race, X gives the race up, N out again, Z on foot, Tab the pigeon. M, T, P, H, G and Esc as always. N on the bike or on foot calls the car; as the pigeon it is a dare.
 
+At the desk of a train (`src/transit/drive/`, docs/TRANSIT.md): B on a platform or on board takes the train, and leaves it at a platform with the doors open; W and S move the handle one step, held they go on; E doors, Space emergency brake, C stop assist, T on to the time of departure, V cab or beside the track. X leaves like B. The buttons on the screen do the same.
+
 In a hire boat (`src/boats/`, docs/BOATS.md): W throttle, S brake and at a stop astern, A D steer, Shift faster, V helm or chase view, E step ashore at a quay, R back to the mooring at once.
+
+On a ladder up a house wall ([Climbing](CLIMB.md)): walk into it to take hold, W up, S down, Space jumps off low down, R back to the street. Gamepad: A jumps and climbs on foot too.
 
 On the lifts and platforms of the four towers, and in the air (`src/jump/jump.js`, docs/PARACHUTE.md): E up, down again and off a roof, Space jump and open the parachute, A D steer, W faster, S brake.
 
-On foot beside a car that is not one's own, E steals it (`src/drive/steal.js`). With a gamepad X boosts and Y is slow motion.
+On foot beside a car that is not one's own, E steals it (`src/drive/steal.js`). Beside a parked motorbike, or a scooter that has stopped in the traffic, E takes that one (`src/drive/moto/`, docs/MOTORBIKE.md); the keys are those of the car, V shows chase and her own eyes. I offers food to deliver (`src/drive/delivery/`, docs/DELIVERY.md) where a car offers taxi fares: 1–3 choose a round and later the next address, X drops it, on foot too. With a gamepad X boosts and Y is slow motion.
+
+At the car pound (`src/drive/parking/`, docs/PARKING.md), E gets a towed car back. Until then N only says where it is.
 
 ## Buttons on the screen
 
 | Where | What | Same as |
 |---|---|---|
-| top right | time of day: Now, Morning, Midday, Golden hour, Night | T or Ride → Time of day |
+| top right | time of day: Now, Morning, Midday, Golden hour, Night, Late night | T or Ride → Time of day |
 | top right | weather: Dry, Rain | Ride → Weather |
 | top right | graphics quality: Auto, Low, Medium, High, Ultra | Ride → Graphics |
 | top right | menu and settings | Esc |

@@ -21,7 +21,7 @@ function livery(c, k) {
   for (let i = 0; i < 32; i++) for (let j = 0; j < 2; j++) { c.fillStyle = (i + j) % 2 ? '#f4f5f4' : '#16296e'; c.fillRect(i * 16, 352 + j * 16, 16, 16); }
 }
 
-/** o.bare: the machine alone, with fewer triangles and its lamps off, for moto_parked. o.police: with an officer of the Guàrdia Urbana, for moto_guardia. */
+/** o.ride: the machine alone, in full, with bars and front wheel that turn, for src/drive/moto. o.bare: the machine alone, with fewer triangles and its lamps off, for moto_parked. o.police: with an officer of the Guàrdia Urbana, for moto_guardia. */
 export function build(k, detail, o = {}) {
   const { THREE, skin, rod, cyl, lathe, box, paint, clamp, lerp, decal, merge } = k, far = detail > 0, X = Math.PI / 2, H = (a, b) => far ? b : o.bare && typeof a === 'number' ? Math.max(b, Math.round(a * .42)) : a;
   const tint = [], paintP = [], matte = [], cloth = [], metal = [], signal = [], dec = [], tau = Math.PI * 2, W = o.police ? OFFICER : CITIZEN, blue = o.police ? beacons(k, LAMPS, far) : null, pw = (v, e) => Math.sign(v) * Math.abs(v) ** e;
@@ -46,6 +46,9 @@ export function build(k, detail, o = {}) {
   const inn = q => [q[0] + 3, q[1] + 3, q[2] - 6, q[3] - 6], print = (w, h, reg, ...p) => { reg = inn(reg); const g = new THREE.PlaneGeometry(w, h), a = g.attributes.uv; for (let i = 0; i < a.count; i++) a.setXY(i, (reg[0] + a.getX(i) * reg[2]) / 512, 1 - (reg[1] + (1 - a.getY(i)) * reg[3]) / 512); return paint(g, 0xffffff, ...p); };
   const both = f => [-1, 1].flatMap(s => [f(s)].flat());
 
+  // what turns with the bars, taken out of the pieces that follow a mark
+  const all = { tint, paint: paintP, matte, cloth, metal, dec }, turns = {}; let mark; const from = () => { mark = Object.fromEntries(Object.entries(all).map(([n, L]) => [n, L.length])); }, turned = () => { if (o.ride) for (const n in all) (turns[n] ??= []).push(...all[n].splice(mark[n])); };
+
   // ---------- wheels, about their axles
   const wheel = front => { const seg = H(28, 9), t = [], m = []; t.push(lathe(H([[.2, -.045], [.235, -.056], [.258, -.045], [.268, -.022], [WR, 0], [.268, .022], [.258, .045], [.235, .056], [.2, .045]], [[.2, -.05], [.255, -.05], [WR, 0], [.255, .05], [.2, .05]]), TYRE, seg).rotateZ(X));
     m.push(lathe([[.186, -.03], [.206, -.046], [.206, .046], [.186, .03], ...(far ? [] : [[.186, -.03]])], 0x3d4144, seg).rotateZ(X)); if (far) { m.push(cyl(.19, .19, .03, 0x2a2d2f, 10, 0, 0, 0, 0, 0, X)); return { matte: t, metal: m }; }
@@ -53,9 +56,10 @@ export function build(k, detail, o = {}) {
 
   // ---------- front end
   const guard = (A, a0, a1, R, hw, hex, n) => { const prof = [[1, -.045], [.98, -.012], [.72, .012], [0, .024], [-.72, .012], [-.98, -.012], [-1, -.045]], surf = (d, back) => skin(span(a0, a1, n).map(a => { const tap = 1 - .25 * Math.abs((a - a0) / (a1 - a0) * 2 - 1) ** 3, r = prof.map(([x, q]) => [x * (hw - d) * tap, A[0] + Math.cos(a) * (R + q - d), A[1] + Math.sin(a) * (R + q - d)]); return back ? r.reverse() : r; }), back ? 0x1a1b1c : hex); return far ? [surf(0)] : [surf(0), surf(.006, 1)]; }; // angle from straight up toward +z
-  { const g = guard(FA, -1.15, 1.25, .295, .078, BODY, H(12, 5)); tint.push(g[0]); if (g[1]) matte.push(g[1]); }
+  from(); { const g = guard(FA, -1.15, 1.25, .295, .078, BODY, H(12, 5)); tint.push(g[0]); if (g[1]) matte.push(g[1]); }
   for (const s of [-1, 1]) { metal.push(rod([s * .083, .25, -.625], [s * .083, .5, -.53], .021, 0x6b7073, .021, H(8, 5)), rod([s * .083, .48, -.538], [s * .083, .68, -.462], .015, STL, .015, H(8, 4))); if (!far) metal.push(box(.03, .06, .06, 0x5b6063, s * .083, .27, -.62)); }
   if (!far) metal.push(box(.035, .07, .05, 0x8d2a20, .075, .35, -.55, .4)); // caliper
+  turned();
   // fairing: y -> front, sweep-back, half width
   const FK = [[.33, -.27, .06, .11], [.42, -.315, .07, .165], [.52, -.37, .09, .2], [.62, -.505, .15, .222], [.72, -.575, .2, .235], [.82, -.575, .19, .228], [.92, -.52, .14, .19], [1.0, -.445, .09, .135]];
   const fz = (x, y) => { const [z, d, w] = at(FK, y), q = clamp(Math.abs(x) / w, 0, 1); return z + d * q ** 2.3; }, fw = y => at(FK, y)[2];
@@ -70,15 +74,16 @@ export function build(k, detail, o = {}) {
   if (!far) for (let i = 0; i < 3; i++) matte.push(sheet(onF(.055 - i * .006, -.055 + i * .006, () => .583 + i * .03, () => .593 + i * .03, .012), 4, 1, GREY));
   // screen, bar cowl, dials
   paintP.push(hull(span(.97, 1.2, H(4, 1)).map(y => { const t = (y - .97) / .23, w = lerp(.15, .1, t * t), z = -.47 + t * .1; const n = H(6, 3), a = span(-1, 1, n).map(u => [u * w, y, z + u * u * .05]); return [...a, ...a.map(p => [p[0] * .97, p[1], p[2] + .008]).reverse()]; }), 0x23292e));
-  matte.push(sweep([[0, 1.0, -.44, .1, .05], [0, 1.025, -.37, .15, .055], [0, 1.03, -.29, .1, .035]], PLA, { n: 5, e: 2.6 })); if (!far) dec.push(print(.12, .06, [256, 0, 256, 128], -.045, 1.0975, -.2965, -.6, 0, 0));
+  from(); matte.push(sweep([[0, 1.0, -.44, .1, .05], [0, 1.025, -.37, .15, .055], [0, 1.03, -.29, .1, .035]], PLA, { n: 5, e: 2.6 })); if (!far) dec.push(print(.12, .06, [256, 0, 256, 128], -.045, 1.0975, -.2965, -.6, 0, 0));
   for (const s of [-1, 1]) {
     metal.push(rod([s * .1, 1.03, -.35], [s * .31, 1.01, -.29], .012, 0x3a3e41, .012, H(7, 4)));
     // grip, lever and a gloved hand
-    metal.push(rod([s * .22, 1.02, -.32], [s * .375, 1.005, -.262], .019, 0x141517, .019, H(9, 4))); cloth.push(sweep([[s * .352, 1.03, -.19, .03, .026], [s * .345, 1.036, -.225, .036, .028], [s * .33, 1.034, -.268, .043, .03], [s * .318, 1.016, -.312, .04, .024], [s * .316, .988, -.318, .034, .018], [s * .322, .974, -.29, .03, .015]], GLOVE, { seg: 10, n: 9, ref: [1, 0, 0], e: 2.4 }));
+    metal.push(rod([s * .22, 1.02, -.32], [s * .375, 1.005, -.262], .019, 0x141517, .019, H(9, 4))); if (!o.bare && !o.ride) cloth.push(sweep([[s * .352, 1.03, -.19, .03, .026], [s * .345, 1.036, -.225, .036, .028], [s * .33, 1.034, -.268, .043, .03], [s * .318, 1.016, -.312, .04, .024], [s * .316, .988, -.318, .034, .018], [s * .322, .974, -.29, .03, .015]], GLOVE, { seg: 10, n: 9, ref: [1, 0, 0], e: 2.4 }));
     if (!far) metal.push(rod([s * .2, 1.03, -.365], [s * .37, 1.0, -.325], .005, STL, .004, 5));
     metal.push(rod([s * .17, 1.05, -.36], [s * .27, 1.23, -.34], .0065, 0x2a2d30, .0065, H(6, 3)));
     paintP.push(sweep([[s * .3, 1.265, -.352, .03, .02], [s * .3, 1.265, -.342, .072, .042], [s * .3, 1.265, -.322, .075, .045]], BLK, { seg: 12, n: 4 })); if (!far) metal.push(cyl(.001, .066, .002, 0xb8c4cc, 14).scale(1, 1, .6).rotateX(X).translate(s * .3, 1.265, -.321));
   }
+  turned();
   // ---------- floor, engine, tail
   const BK = [[-.34, .255, .15, .05], [-.2, .245, .19, .055], [0, .245, .195, .06], [.08, .3, .17, .11], [.18, .46, .155, .24], [.3, .585, .17, .16], [.45, .655, .168, .105], [.62, .69, .14, .075], [.76, .715, .09, .045], [.82, .725, .05, .022]]; // z -> centre height, half width, half height
   const EB = 2.8, bx = (z, y) => { const [c, w, h] = at(BK, z), q = clamp(Math.abs(y - c) / h, 0, .999); return w * (1 - q ** EB) ** (1 / EB); };
@@ -110,7 +115,7 @@ export function build(k, detail, o = {}) {
     matte.push(hull([c(0, .15, .15), c(.02, .185, .175), c(.13, .205, .195), c(.135, .205, .195)], 0x1b1d1f)); (far ? matte : paintP).push(hull([c(.142, .208, .198), c(.2, .205, .194), c(.27, .175, .16), c(.295, .11, .1)], W.lid)); signal.push(bbox(.24, .035, .02, .006, 0x7a0a0a, 0, BY + .1, BZ + .186)); if (!far) metal.push(bbox(.05, .03, .02, .006, STL, 0, BY + .145, BZ + .2));
     if (o.police) { dec.push(print(.34, .085, [0, 256, 512, 128], 0, BY + .21, BZ + .206)); for (const s of [-1, 1]) dec.push(print(.32, .08, [0, 256, 512, 128], s * .216, BY + .21, BZ, 0, s * X, 0)); for (const [w, h, d, x, y, z] of LAMPS) for (const s of [-1, 1]) matte.push(box(w + .012, .03, d + .012, BLK, s * x, y - h / 2 - .012, z)); for (const s of [-1, 1]) metal.push(rod([s * .11, 1.0, -.41], [s * .2, 1.03, -.45], .009, BLK)); } }
 
-  if (!o.bare) {
+  if (!o.bare && !o.ride) {
   // ---------- the rider
   const torso = [[0, .8, .14, .165, .135], [0, .92, .165, .178, .14], [0, 1.08, .155, .188, .145], [0, 1.22, .115, .205, .142], [0, 1.33, .07, .195, .115], [0, 1.4, .045, .11, .085], [0, 1.44, .035, .078, .075]];
   const jn = H(20, 7), J = sweep(torso, W.jacket, { seg: 16, n: jn, e: 2.35, puff: .012 }); cloth.push(quads(J, (x, y, z) => y > 1.235 && y < 1.275 && z < .08 || o.police && y > 1.03 && y < 1.075 ? W.yoke : y < .98 ? W.hem : undefined));
@@ -140,9 +145,11 @@ export function build(k, detail, o = {}) {
   const f = wheel(1), r = wheel(0); // far away the wheels need not turn: fold them into the body and save four draws
   if (far || o.bare) for (const [w, a] of [[f, FA], [r, RA]]) { matte.push(...w.matte.map(g => g.translate(0, ...a))); metal.push(...w.metal.map(g => g.translate(0, ...a))); }
   if (o.bare) return { tint, paint: paintP, matte, cloth, metal, glass: signal };
+  const printed = L => [decal(merge(L.map(g => g.index ? g.toNonIndexed() : g)), 512, 512, c => { art(c, k); if (o.police) livery(c, k); }, { key: o.police ? 'moto-guardia' : 'moto-scooter', rough: .55 })];
+  if (o.ride) return { parts: { tint, paint: paintP, matte, cloth, metal, signal }, extra: printed(dec), steer: { ...turns, dec: null, extra: printed(turns.dec) }, front: f, rear: r, brake, FA, RA };
   return {
     parts: { tint, paint: paintP, matte, cloth, metal, signal },
-    extra: [decal(merge(dec.map(g => g.index ? g.toNonIndexed() : g)), 512, 512, c => { art(c, k); if (o.police) livery(c, k); }, { key: o.police ? 'moto-guardia' : 'moto-scooter', rough: .55 })],
+    extra: printed(dec),
     joints: { ...(far ? {} : { front: { at: [0, ...FA], parts: f }, rear: { at: [0, ...RA], parts: r } }), brake: { at: [0, 0, 0], parts: { signal: brake } }, ...blue?.joints },
     animate(J, t, s) { if (J.front) J.front.rotation.x = J.rear.rotation.x = -(s.roll || 0); J.brake.scale.setScalar((s.brake || 0) > .05 ? 1 : 1e-4); blue?.flash(J, t, s); },
   };

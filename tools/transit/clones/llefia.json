@@ -1,0 +1,8 @@
+{
+ "platform": {"part": 0, "p": [2.4, 1.6, -34], "yaw": 172, "pitch": 4, "f": 25, "photo": "P100421114.jpg"},
+ "ribs": {"part": 1, "p": [-2.4, 1.6, -40], "yaw": -174, "pitch": 5, "f": 25, "photo": "2023-1.jpg"},
+ "doors": {"part": 0, "p": [2.2, 1.6, -3], "yaw": 164, "pitch": 2, "f": 25, "photo": "P100421083.jpg"},
+ "galleries": {"zone": "w0", "p": [21, 9.9, 4], "yaw": 90, "pitch": 34, "f": 25, "photo": "P100421087.jpg"},
+ "stairs": {"zone": "w0", "p": [25.5, 9.9, 4], "yaw": -90, "pitch": 4, "f": 25, "photo": "P100421090.jpg"},
+ "hall": {"hall": "h7", "f": 25, "far": 6.5, "side": 0, "photo": "P100421098.jpg"}
+}

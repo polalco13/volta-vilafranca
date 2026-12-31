@@ -1,0 +1,9 @@
+{
+ "1": {"part": 0, "p": [4.1, 1.5, 30], "yaw": -8, "pitch": 5, "f": 26, "photo": "tc-04bogatell-04.jpg"},
+ "2": {"part": 0, "p": [0, 4.35, 52.4], "yaw": 0, "pitch": -2, "f": 27, "photo": "tc-04bogatell-02.jpg"},
+ "3": {"part": 0, "p": [6.7, 1.4, 31], "yaw": 193, "pitch": 2, "f": 26, "photo": "tc-04bogatell-05.jpg"},
+ "4": {"part": 0, "p": [-11.3, 4.9, 62.8], "yaw": 24, "pitch": 0, "f": 17, "photo": "ku-02.jpg"},
+ "5": {"part": 0, "p": [-5.7, 2.6, 49.5], "yaw": 14, "pitch": -4, "f": 16, "photo": "ku-04.jpg"},
+ "6": {"hall": "h0", "f": 18, "far": 4.5, "side": -2.5, "yaw": 35, "pitch": -4, "photo": "ku-03.jpg"},
+ "7": {"part": 0, "p": [-3, 4.9, 57], "yaw": -80, "f": 19, "photo": "tc-04bogatell-06.jpg"}
+}

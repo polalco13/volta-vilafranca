@@ -10,6 +10,7 @@ import { terminalPolygons } from './harbour/terminals/footprints.js';
 import { shedAll } from './lean.js';
 import { screen, whole } from './land.js';
 import * as masons from './mason.js';
+import { TIER } from './tier.js';
 import { slim, pack } from './slim.js'; export { pack };
 import { above, reachFrom } from './sticky.js';
 
@@ -87,7 +88,7 @@ export class World {
     for (const m of L) {
       const [x, z] = project(...m.meta.at), c = await model(m.meta.id, 1, false); i++; const y = levelOf(m.meta), q = { id: m.meta.id, meta: m.meta, x, y, z, near: null, far: null, ids: [], r: 12, h: 12 };
       if (c && c !== 'later') { const M = new THREE.Matrix4().makeTranslation(x, y, z), box = new THREE.Box3(), rest = { ...c, list: [] }; for (const p of c.list) { p.geo.boundingBox ?? p.geo.computeBoundingBox(); if (p.joint === 'root') box.union(p.geo.boundingBox); if (p.joint === 'root' && p.slot !== 'extra') { if (!slots.has(p.slot)) slots.set(p.slot, []); slots.get(p.slot).push([p, M, q]); } else rest.list.push(p); } if (rest.list.length) { q.far = whole(single(rest)); q.far.position.set(x, y, z); fix(q.far, c); this.scene.add(q.far); { const J = new THREE.Vector3(x, y, z), B = new THREE.Box3(); q.far.traverse(o => { if (!o.isMesh || !o.geometry.attributes.position) return; let e = o, M = new THREE.Matrix4(); while (e && e !== q.far.parent) { e.updateMatrix(); M.premultiply(e.matrix); e = e.parent; } o.geometry.boundingBox ?? o.geometry.computeBoundingBox(); B.copy(o.geometry.boundingBox).applyMatrix4(M).translate(J.clone().negate()); if (Number.isFinite(B.min.x)) box.union(B); }); } /* what hangs on a joint counts too: how far it is seen goes by its size */ } if (!box.isEmpty()) { const s = box.getSize(new THREE.Vector3()), e = box.getCenter(new THREE.Vector3()); q.cx = x + e.x; q.cz = z + e.z; q.r = Math.hypot(s.x, s.z) / 2; q.h = box.max.y; } }
-      else q.lazy = true; q.cx ??= x; q.cz ??= z; q.reach = q.lazy ? 330 : Math.max(200, Math.min(620, q.r * 1.4 + q.h * 1.4)); q.sight = ALWAYS.has(q.id) ? Infinity : 420 + q.h * 28 + q.r * 5; this.marks.push(q);
+      else q.lazy = true; q.cx ??= x; q.cz ??= z; q.reach = q.lazy ? 330 : m.meta.reach ?? Math.max(200, Math.min(620, q.r * 1.4 + q.h * 1.4)); q.sight = ALWAYS.has(q.id) ? Infinity : 420 + q.h * 28 + q.r * 5; this.marks.push(q);
       for (const ring of m.meta.solid || []) for (let j = 0; j < ring.length; j++) { const a = ring[j], b = ring[(j + 1) % ring.length]; this.s.wall(a[0] + x, a[1] + z, b[0] + x, b[1] + z); } if (i % 3 === 0) { say?.(i / L.length); await new Promise(r => setTimeout(r)); }
     } LAZY.on = false; const M = materials();
     for (const [slot, list] of slots) { let n = 0; for (const [p] of list) n += p.geo.attributes.position.count; const b = new THREE.BatchedMesh(list.length, n, 0, M[slot]); b.castShadow = !M[slot].userData.noShadow; b.receiveShadow = true; b.sortObjects = slot === 'clear' || slot === 'water'; b.userData.fixed = true; b.name = 'far:' + slot; for (const [p, at, q] of list) { const id = b.addInstance(b.addGeometry(p.geo)); b.setMatrixAt(id, at); q.ids.push([b, id]); p.geo.dispose(); } this.scene.add(b); }
@@ -106,9 +107,17 @@ export class World {
     }
     if (want && !this.busy) { this.busy = true; this.bring(want).then(() => setTimeout(() => this.busy = false, 90)); }
   }
+  /** After a change of the level of graphics: lets the near versions of the measured houses go that were built for another tier. The far ones stand in until update() has brought the new ones. */
+  retier() {
+    for (const m of this.marks) {
+      if (!m.near || !m.meta.tiers || m.tier === TIER.level) continue;
+      this.scene.remove(m.near); for (const q of m.near.meshes) q.geometry.dispose();
+      cache.delete(m.id + 0 + false); m.near = null; m.reach = m.meta.reach;
+    }
+  }
   /** Builds the detailed landmark, lets the graphics card prepare it in the background, and only then shows it. */
   async bring(want, curtain = false) {
-    const c = await model(want.id, 0, false); if (c && c !== 'later') { await rest(); const o = whole(single(c)); o.position.set(want.x, want.y, want.z); fix(o, c); if (c.animate?.length > 1) o.userData.movers = o.children.filter(q => !q.isMesh); if (this.lean) shedAll(o); await this.prepare?.(o); if (!curtain) await this.ship(o); want.near = o; o.visible = false; this.scene.add(o); if (want.lazy && want.r === 12) { const b = new THREE.Box3().setFromObject(o), s = b.getSize(new THREE.Vector3()); want.r = Math.hypot(s.x, s.z) / 2; want.h = b.max.y; } } else want.reach = -1;
+    want.tier = TIER.level; const c = await model(want.id, 0, false); if (c && c !== 'later') { await rest(); const o = whole(single(c)); o.position.set(want.x, want.y, want.z); fix(o, c); if (c.animate?.length > 1) o.userData.movers = o.children.filter(q => !q.isMesh); if (this.lean) shedAll(o); await this.prepare?.(o); if (!curtain) await this.ship(o); want.near = o; o.visible = false; this.scene.add(o); if (want.lazy && want.r === 12) { const b = new THREE.Box3().setFromObject(o), s = b.getSize(new THREE.Vector3()); want.r = Math.hypot(s.x, s.z) / 2; want.h = b.max.y; } } else want.reach = -1;
   }
   /** Hands the shapes of a landmark to the graphics card a few each frame, each in the picture once with nothing in it. All at once cost up to 200 ms on the way past. */
   async ship(o) {

@@ -1,0 +1,62 @@
+{
+ "tall": {
+  "photo": "s3-06.jpg",
+  "walk": 1,
+  "s": 13.5,
+  "pitch": 10,
+  "f": 20,
+  "side": 2,
+  "yaw": -20
+ },
+ "to-l2": {
+  "photo": "P050607236.jpg",
+  "walk": 0,
+  "s": 1.5,
+  "f": 24,
+  "back": false,
+  "pitch": 2
+ },
+ "l5-hall": {
+  "photo": "P050607237.jpg",
+  "hall": "h0",
+  "f": 24,
+  "far": 5,
+  "back": true
+ },
+ "l2": {
+  "photo": "s3-46.jpg",
+  "part": 0,
+  "p": [
+   3.6,
+   2.4,
+   46
+  ],
+  "yaw": -6,
+  "pitch": -4,
+  "f": 26
+ },
+ "l5": {
+  "photo": "s3-05.jpg",
+  "part": 1,
+  "p": [
+   5,
+   1.6,
+   30
+  ],
+  "yaw": -4,
+  "pitch": 2,
+  "f": 26
+ },
+ "stairs": {
+  "photo": "P050607241.jpg",
+  "part": 1,
+  "p": [
+   5,
+   1.6,
+   -36
+  ],
+  "yaw": 2,
+  "pitch": 6,
+  "f": 26
+ }
+}

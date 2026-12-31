@@ -1,0 +1,74 @@
+{
+  "isle": {
+    "photo": "cm-Estació_la_Bonanova_1_octubre_2023.jpg",
+    "p": [
+      0,
+      1.6,
+      38
+    ],
+    "yaw": 0,
+    "pitch": 3,
+    "f": 22
+  },
+  "side": {
+    "photo": "cm-Estació_la_Bonanova_octubre_2023.jpg",
+    "p": [
+      -5.0,
+      1.6,
+      34
+    ],
+    "yaw": 18,
+    "pitch": 4,
+    "f": 22
+  },
+  "lift": {
+    "photo": "fgc-P150520018.jpg",
+    "p": [
+      -0.7,
+      1.6,
+      -14.2
+    ],
+    "yaw": -4,
+    "pitch": 12,
+    "f": 20
+  },
+  "top": {
+    "photo": "fgc-P101014115.jpg",
+    "zone": "h0",
+    "along": true,
+    "p": [
+      0.75,
+      5.5,
+      -21.9
+    ],
+    "yaw": 180,
+    "pitch": -14,
+    "f": 20
+  },
+  "gates": {
+    "photo": "fgc-P101014122.jpg",
+    "zone": "h0",
+    "along": true,
+    "p": [
+      4.6,
+      5.45,
+      -31.9
+    ],
+    "yaw": -122,
+    "pitch": -4,
+    "f": 20
+  },
+  "porch": {
+    "photo": "fgc-P101014132.jpg",
+    "zone": "h1",
+    "along": true,
+    "p": [
+      -11.0,
+      5.5,
+      -30.1
+    ],
+    "yaw": 96,
+    "pitch": -2,
+    "f": 20
+  }
+}

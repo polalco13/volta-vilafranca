@@ -2,7 +2,7 @@
 // Places on a platform are u (metres from its rim towards the wall), y (metres above it) and z along the line, for both sides alike.
 import { breath } from '../../kit/shape.js'; import { lozenge, Screen, plainStreet, signs, hang, SANS } from '../../kit/signs.js'; import { T } from '../../timetable.js';
 
-const wide = line => /^L1$/.test(line) ? 1.62 : /^(L6|L7|S|L8|R|FGC)/.test(line) ? 1.48 : 1.44, TAU = Math.PI * 2;
+const wide = line => /^L1$/.test(line) ? 1.62 : /^(L6|L7|L8|L12|S|R|FGC)/.test(line) ? 1.48 : 1.44, TAU = Math.PI * 2;
 /** The number of a finish. Of paints and plain faces that nobody could tell apart one is enough: the table of a station is short. */
 export const finish = (S, kind, color, o = {}) => { const flat = /^(paint|plain|concrete|metal)$/.test(kind) && !(o.size?.[0] > 0), rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); if (flat) { const L = S.palette ??= [], c = rgb(color), hit = L.find(q => q.kind === kind && Math.abs(q.gloss - (o.gloss ?? .2)) < .16 && q.c.every((v, i) => Math.abs(v - c[i]) < 5 + c[i] * .06)); if (hit) return hit.n; const n = S.finishes.add({ kind, color, ...o }); L.push({ kind, c, gloss: o.gloss ?? .2, n }); return n; } return S.finishes.add({ kind, color, ...o }); };
 export const dice = s => { let a = s * 4421 + 7; return () => (a = (a * 16807 + 5) % 2147483647) / 2147483647; };
@@ -18,7 +18,7 @@ const badge = (g, x, y, h, line) => { g.fillStyle = line.color; g.fillRect(x, y,
 /** Lettering of today's network, each picture drawn once for a station. */
 export const LETTERS = {
   /** 6 m of the coloured band: the name, then the black lozenge with the small oval beside it. */
-  band: (S, line, name, h = .34, ink = null) => S.put(`c-band${line.id}${h}`, 2040, Math.round(h * 340), (g, W, H) => { const c = ink || (/^L4|^L9|^L11/.test(line.id) ? '#1c1a16' : '#fff'); g.fillStyle = { L4: '#f7b000', L3: '#2f9d48', L2: '#862a82' }[line.id] || line.color; g.fillRect(0, 0, W, H); word(g, name, 300, H * .52, H * .56, { c, max: 900 }); lozenge(g, 1530, H * .47, H * .36, '#131313', '#fff'); g.fillStyle = '#131313'; g.beginPath(); g.ellipse(1530 + H * .52, H * .74, H * .16, H * .09, 0, 0, TAU); g.fill(); g.fillStyle = 'rgba(0,0,0,.28)'; for (const x of [0, 1019, 2038]) g.fillRect(x, 0, 2, H); }),
+  band: (S, line, name, h = .34, ink = null) => S.put(`c-band${line.id}${h}`, 2040, Math.round(h * 340), (g, W, H) => { const c = ink || (/^L4|^L9|^L11/.test(line.id) ? '#1c1a16' : '#fff'); g.fillStyle = { L4: '#f7b000', L3: '#2f9d48', L2: '#6c2269', L5: '#16549c' }[line.id] || line.color; g.fillRect(0, 0, W, H); word(g, name, 300, H * .52, H * .56, { c, max: 900 }); lozenge(g, 1530, H * .47, H * .36, '#131313', '#fff'); g.fillStyle = '#131313'; g.beginPath(); g.ellipse(1530 + H * .52, H * .74, H * .16, H * .09, 0, 0, TAU); g.fill(); g.fillStyle = 'rgba(0,0,0,.28)'; for (const x of [0, 1019, 2038]) g.fillRect(x, 0, 2, H); }),
   /** 6 m of the black strip above it. */
   strip: (S, street, others, h = .17, k = 0) => S.put(`c-strip${street}${k}`, 2040, Math.round(h * 340), (g, W, H) => { g.fillStyle = '#0c0d0e'; g.fillRect(0, 0, W, H); const s = H * .62, y = H * .19; let x = 250; arrow(g, x, H / 2, s * .42, k ? 0 : Math.PI); x += s * .8; x += way(g, x, y, s) + 12; x += word(g, `Sortida ${street}`, x, H * .53, H * .5, { w: 600, max: 760 }) + 40; for (const l of others) { x += badge(g, x, y, s, l) + 10; } g.fillStyle = 'rgba(255,255,255,.08)'; for (const q of [0, 1019, 2038]) g.fillRect(q, 0, 2, H); }),
   /** The line with all its stops on a black panel, 1.8 m long. */
@@ -100,7 +100,7 @@ export class Stage {
   band(R, a, { z0 = -this.half, z1 = this.half, at, h = .34, strip = .17, lean = 0, stops = true, thick = .06, ink = null } = {}) {
     const { sheet } = this.S, r = LETTERS.band(sheet, this.line, this.name, h, ink), k = [0, 1].map(k => LETTERS.strip(sheet, this.street, this.others, strip, k)), st = LETTERS.stops(sheet, this.line, a.stops, this.name), [u, y] = at, back = this.mat('paint', '#17181a', { gloss: .3 }), T = h + strip, up = v => [u - lean * v / T, y + v];
     R.solid(s => this.skin(s, a, [[u + thick, y], [u, y]], z0, z1, back)); R.solid(s => this.skin(s, a, [up(T), [u + thick, y + T]], z0, z1, back));
-    R.pic(s => { const n = Math.max(1, Math.round((z1 - z0) / 6)), l = Math.min(1, (z1 - z0) / 6 / n), m = (z1 - z0) / n, cutR = q => [q[0], q[1], q[0] + (q[2] - q[0]) * l, q[3]]; for (let i = 0; i < n; i++) { const p = z0 + i * m, q = p + m; this.pic(s, a, cutR(r), p, q, up(0), up(h)); this.pic(s, a, cutR(k[i % 2]), p, q, up(h), up(T)); if (stops && i % 2 === 1 && m > 4) { const c = p + m * .5, o = .012, w = T / 210 * 760 / 2; this.pic(s, a, st, c - w, c + w, [up(0)[0] - o, y], [up(T)[0] - o, y + T]); } } });
+    R.pic(s => { const n = Math.max(1, Math.round((z1 - z0) / 6)), l = Math.min(1, (z1 - z0) / 6 / n), m = (z1 - z0) / n, cutR = q => [q[0], q[1], q[0] + (q[2] - q[0]) * l, q[3]]; for (let i = 0; i < n; i++) { const p = z0 + i * m, q = p + m; this.pic(s, a, cutR(r), p, q, up(0), up(h)); this.pic(s, a, cutR(k[i % 2]), p, q, up(h), up(T)); if (stops && i % 2 === 1 && m > 4) { const c = p + m * (this.name.length > 12 ? .76 : .5), o = .012, w = T / 210 * 760 / 2; this.pic(s, a, st, c - w, c + w, [up(0)[0] - o, y], [up(T)[0] - o, y + T]); } } });
   }
   /** Black box with letters that hangs across the platform: the same on both faces, or r2 on the far one. */
   sign(R, x, y, z, r, r2 = r, w = 1.9, h = .28, top = null) { const f = this.mat('paint', '#131415', { gloss: .3 }); R.solid(s => { s.box(x - w / 2 - .02, y - .015, z - .045, x + w / 2 + .02, y + h + .015, z + .045, f); if (top) for (const e of [-.36, .36]) s.rod([x + e * w, y + h, z], [x + e * w, top(x + e * w, z), z], .012, f, 5); }); R.pic(s => { if (r) hang(s, r, x, y, z + .047, w, h, 0, .55); if (r2) hang(s, r2, x, y, z - .047, w, h, Math.PI, .55); }); }
@@ -133,16 +133,18 @@ export class Stage {
   }
 
   // ---- where she walks
+  /** The floor of one platform strip. */
+  ground(q, top) { this.S.floors.lay(this.way, q.x0, this.half, q.x1, -this.half, this.y, this.y, { top, sound: 'stone' }); }
   /** Floors, rims and walls of the platforms, and where people stand. inset: how far things on the wall come out. */
   walk({ inset = 0, top = 3.2 } = {}) {
     const { S, P, way, y, half, cut } = this, F = S.floors; F.in(this.zone);
-    for (const q of P.strips) { F.lay(way, q.x0, half, q.x1, -half, y, y, { top, sound: 'stone' }); for (const r of q.rims) { const x = r < 0 ? q.x0 + .02 : q.x1 - .02; F.fence(way, [x, half], [x, -half], y - .3, y + 2, { edge: true }); }
+    for (const q of P.strips) { this.ground(q, top); for (const r of q.rims) { const x = r < 0 ? q.x0 + .02 : q.x1 - .02; F.fence(way, [x, half], [x, -half], y - .3, y + 2, { edge: true }); }
       if (q.wall && !q.open) { const x = (q.wall > 0 ? q.x1 : q.x0) - q.wall * inset, E = [-half, half]; for (const h of cut) if (h.side === q.wall) E.push(h.z0, h.z1); E.sort((a, b) => a - b); for (let k = 1; k < E.length; k++) if (E[k] - E[k - 1] > .02 && !cut.some(h => h.side === q.wall && h.z0 < E[k] - .01 && h.z1 > E[k - 1] + .01)) F.fence(way, [x, E[k - 1]], [x, E[k]], y - .2, y + 4); }
       for (const e of [-1, 1]) { let x = q.x0; for (const c of [...cut.filter(c => c.end === e && c.x0 >= q.x0 - .5 && c.x1 <= q.x1 + .5).sort((a, b) => a.x0 - b.x0), null]) { F.fence(way, [x, e * half], [c ? c.x0 : q.x1, e * half], y - .2, y + 4); if (c) x = c.x1; } }
       for (let i = 0; i < 9; i++) { const w = q.wall ? (q.wall > 0 ? q.x1 - .95 : q.x0 + .95) : (q.x0 + q.x1) / 2 + (i % 2 ? .9 : -.9), [px, pz] = way.out(w + ((i * 37) % 10 / 10 - .5) * .7, -half + 6 + i * (2 * half - 12) / 8); S.spots.push({ ...S.world(px, y, pz, 0), side: q.wall || (i % 2 ? 1 : -1), part: this.line.id, zone: this.zone }); } }
   }
   /** The end of a platform, over the strip of one side, with the openings of the halls. e: 1 or -1. */
-  end(s, a, e, f, { u0 = 0, u1 = a.W + .05, y1 = 4.6, y0 = -1.35, z = e * this.half } = {}) { const lo = Math.min(this.X(a, u0), this.X(a, u1)), hi = Math.max(this.X(a, u0), this.X(a, u1)), face = (p, q, b, t) => { if (q - p < .01 || t - b < .01) return; if (e < 0) s.wall([p, z], [q, z], b, t, f); else s.wall([q, z], [p, z], b, t, f); }; let x = lo; for (const c of [...this.cut.filter(c => c.end === e).map(c => ({ x0: Math.max(lo, c.x0), x1: Math.min(hi, c.x1) })).filter(c => c.x1 - c.x0 > .05).sort((p, q) => p.x0 - q.x0), null]) { face(x, c ? c.x0 : hi, y0, y1); if (c) { face(c.x0, c.x1, 2.4, y1); x = c.x1; } } }
+  end(s, a, e, f, { u0 = 0, u1 = a.W + .05, y1 = 4.6, y0 = -1.35, z = e * this.half } = {}) { const lo = Math.min(this.X(a, u0), this.X(a, u1)), hi = Math.max(this.X(a, u0), this.X(a, u1)), face = (p, q, b, t) => { if (q - p < .01 || t - b < .01) return; if (e < 0) s.wall([p, z], [q, z], b, t, f); else s.wall([q, z], [p, z], b, t, f); }; let x = lo; for (const c of [...this.cut.filter(c => c.end === e).map(c => ({ x0: Math.max(lo, c.x0), x1: Math.min(hi, c.x1), h: c.h ?? 2.4 })).filter(c => c.x1 - c.x0 > .05).sort((p, q) => p.x0 - q.x0), null]) { face(x, c ? c.x0 : hi, y0, y1); if (c) { face(c.x0, c.x1, Math.max(c.h, y0), y1); x = c.x1; } } }
   /** A flat face across the line from x0 to x1 with an arched hole for the train: middle xm, half width r, springing at ys. */
   mouth(s, e, x0, x1, y1, f, holes, z = e * this.half) {
     const put = (p, q, b) => { if (q - p < .004) return; if (e < 0) s.wall([p, z], [q, z], b, y1, f); else s.wall([q, z], [p, z], b, y1, f); }, n = 14; let x = x0;

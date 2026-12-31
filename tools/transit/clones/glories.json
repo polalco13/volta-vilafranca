@@ -1,0 +1,7 @@
+{
+ "1": { "part": 0, "p": [0.35, 1.6, 21], "yaw": 0, "pitch": 6, "f": 21, "photo": "C_Metrostation-L1-Gl-ries-2023_2023.jpg" },
+ "2": { "part": 0, "p": [-0.6, 1.6, -15], "yaw": 8, "pitch": 9, "f": 24, "photo": "P191112015.jpg" },
+ "3": { "part": 0, "p": [1.9, 1.6, 8], "yaw": -62, "pitch": 5, "f": 24, "photo": "P191112017.jpg" },
+ "4": { "part": 0, "p": [4.2, 4.2, 43], "yaw": -14, "pitch": -12, "f": 25, "photo": "P140918043.jpg" },
+ "h0": { "hall": "h0", "f": 22, "far": 1.7, "back": true, "side": 3, "yaw": -20, "photo": "P200228015.jpg" }
+}

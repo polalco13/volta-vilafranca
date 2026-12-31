@@ -27,11 +27,11 @@ export class Races {
     this.prepared ??= D.prepare?.(this.guide.ribbon.mesh);
   }
   /** The signs on the maps. Each start is moved onto the road first. */
-  signs() { const G = this.drive.gps(), S = this.drive.streets; if (this.signed || !G?.blips) return; this.signed = true; for (const p of this.places) { const q = S.nearest(p.x, p.z, 40, 5); if (q) { p.x = q.x; p.z = q.z; p.road = q; } G.blips.add({ id: 'race ' + p.race.id, x: p.x, z: p.z, icon: 'race', label: p.race.name, data: { text: `${p.race.text} ${p.race.rivals} rivals. First prize €${PRIZES[0]}.`, race: p.race.id } }); } G.race = id => this.begin(id); }
+  signs() { const G = this.drive.gps(), S = this.drive.streets; if (this.signed || !G?.blips) return; this.signed = true; for (const p of this.places) { const q = S.nearest(p.x, p.z, 40, 5); if (q) { p.x = q.x; p.z = q.z; p.road = q; } G.blips.add({ id: 'race ' + p.race.id, x: p.x, z: p.z, icon: 'race', label: p.race.name, data: { text: p.race.rivals ? `${p.race.text} ${p.race.rivals} rivals. First prize €${PRIZES[0]}.` : `${p.race.text} No rivals and no time limit.`, race: p.race.id, start: p.race.rivals ? 'Start this race' : 'Drive a lap' } }); } G.race = id => this.begin(id); }
   get store() { const S = this.saved(); return S.races ??= { money: 0, best: {}, won: [] }; }
 
   /** The start one stands at in the car, slow enough to mean it. */
-  here() { const D = this.drive, c = D.body; if (!D.on || D.taxi.on || this.on || c.speed > SLOW || D.chase?.state) return null; return this.places.find(p => Math.hypot(p.x - c.x, p.z - c.z) < NEAR)?.race || null; }
+  here() { const D = this.drive, c = D.body; if (!D.on || D.working || this.on || c.speed > SLOW || D.chase?.state) return null; return this.places.find(p => Math.hypot(p.x - c.x, p.z - c.z) < NEAR)?.race || null; }
   /** Enter: starts the race one stands at, or the same one again. True if there was one. */
   enter() { if (this.on || this.dare.take()) return true; if (this.state === 'done') { this.again(); return true; } const id = this.here()?.id; if (!id) return false; this.begin(id); return true; }
   again() {
@@ -48,7 +48,7 @@ export class Races {
   }
   /** guest: the only rival, for whom nothing is won or written down: the story's (src/story). */
   async begin(id, kit = null, guest = null) {
-    const race = RACES.find(r => r.id === id), D = this.drive; if (!race || this.on) return; if (D.taxi.on) return D.ui.toast('Taxi mode', 'Press X to go off duty first.', '', 2200); if (D.chase?.on) return D.ui.toast('Not now', 'First lose the police.', '', 2200); this.close(); this.dare.drop(); this.meet.clear(); this.state = 'coming'; this.race = race; this.guest = guest;
+    const race = RACES.find(r => r.id === id), D = this.drive; if (!race || this.on) return; if (D.working) return D.ui.toast(D.taxi.on ? 'Taxi mode' : 'Express Delivery', 'Press X to go off duty first.', '', 2200); if (D.chase?.on) return D.ui.toast('Not now', 'First lose the police.', '', 2200); this.close(); this.dare.drop(); this.meet.clear(); this.state = 'coming'; this.race = race; this.guest = guest;
     const entry = this.entry = {};
     try {
       if (!this.course) {
@@ -63,15 +63,15 @@ export class Races {
       this.way = route.way; this.way.seconds = this.way.len / 27; this.gates = route.gates; const q = route.way.pts, yaw = Math.atan2(q[4] - q[0], q[1] - q[5]); D.stand(q[0], q[1], yaw); if (race.night) this.dark(); await this.arrive(q[0], q[1]);
       if (this.entry !== entry) return;
       D.traffic.clear(); this.line = racingLine(route.way, D.streets);
-      const crew = this.crew(race, race.rivals), spots = grid(this.line, crew.length + 1, o => D.obstacles.free(o), D.body);
-      if (spots.length < 2 || race.elimination && spots.length !== race.rivals + 1) throw new Error('no room for the grid of ' + id);
+      const crew = this.crew(race, race.rivals), spots = grid(this.line, crew.length + 1, o => D.obstacles.free(o), D.body, crew.length ? 14 : 0);
+      if (spots.length < Math.min(2, crew.length + 1) || race.elimination && spots.length !== race.rivals + 1) throw new Error('no room for the grid of ' + id);
       const me = spots.splice(Math.min(spots.length - 1, Math.ceil(spots.length * .6)), 1)[0];
       this.turn = (this.turn || 0) + 1; this.rivals = spots.map((s, i) => { const r = new Rival(crew[i], i, { traffic: D.traffic, streets: D.streets, obstacles: D.obstacles, line: this.line, race, gates: this.gates }); r.place(s); r.pilot.skill *= 1 - hash(this.turn * 5 + i, 23) * DAY; r.gate = 0; return r; });
       D.traffic.racers = this.rivals.map(r => r.item); D.stand(me.x, me.z, me.yaw); D.glide(1.2); this.start = me;
       this.red = this.lastRace === id && this.lastKit === kit ? RETRY : RED;
-      this.speaker = this.rivals.reduce((a, r) => Math.hypot(me.x - r.body.x, me.z - r.body.z) < Math.hypot(me.x - a.body.x, me.z - a.body.z) ? r : a).who;
+      this.speaker = this.rivals.length ? this.rivals.reduce((a, r) => Math.hypot(me.x - r.body.x, me.z - r.body.z) < Math.hypot(me.x - a.body.x, me.z - a.body.z) ? r : a).who : null;
       this.t = -this.red; this.said = 0; this.gate = 0; this.time = 0; this.done = []; this.out = []; this.lapGates = race.elimination ? this.gates.length / race.rivals : 0; this.near = this.count(D.body, this);
-      this.prizes = PRIZES; G.follow(route.way, this.gates.at(-1), race.name); D.held = true; this.state = 'red'; this.board.racing(true); this.fast(true); this.mark(); this.startGuide(); this.course.grid(this); emit('race', { id, state: 'red' });
+      this.prizes = race.rivals ? PRIZES : []; G.follow(route.way, this.gates.at(-1), race.name); D.held = true; this.state = 'red'; this.board.racing(true); this.fast(true); this.mark(); this.startGuide(); this.course.grid(this); emit('race', { id, state: 'red' });
     } catch (e) { if (this.entry !== entry) return; console.error(e); this.stop(); D.ui.toast('This race cannot start', 'Try another one.', '', 3000); }
   }
   /** The light has turned green for a dare: from where both stand. */
@@ -96,7 +96,7 @@ export class Races {
     const D = this.drive; this.signs(); if (dt > 0) this.dare.step(dt, clock);
     this.marks ??= new Marks(D.scene, D.streets);
     const start = this.marks.update(dt, D.bike.pos, this.on ? [] : this.places);
-    this.meet.update(this.state === null && !D.traffic.racers.length ? start : null);
+    this.meet.update(this.state === null && !D.traffic.racers.length && start?.race.rivals ? start : null);
     this.offer(); if (this.state !== 'red' && this.state !== 'go' && this.state !== 'done' || this.pending || !(dt > 0)) return; /* the first step after a jump can last less than nothing */
     this.t += dt; const go = this.state !== 'red'; if (this.state === 'red') this.wait(); if (this.state === null) return;
     if (this.state === 'go') {
@@ -143,10 +143,11 @@ export class Races {
   /** The red light: engines hum, drivers talk, whatever stands on the grid drives off. */
   wait() {
     const D = this.drive, T = D.traffic, left = -this.t, n = Math.ceil(left), retry = this.red === RETRY;
-    const who = retry ? this.speaker : this.rivals[Math.max(0, Math.floor((RED - left) / 2.4)) % this.rivals.length].who;
+    const who = retry ? this.speaker : this.rivals[Math.max(0, Math.floor((RED - left) / 2.4)) % this.rivals.length]?.who;
     for (let i = T.v.length - 1; i >= 0; i--) if (Math.hypot(T.v[i].x - this.start.x, T.v[i].z - this.start.z) < CLEAR && (left > this.red - .6 || Math.hypot(T.v[i].x - this.start.x, T.v[i].z - this.start.z) < 26)) T.drop(i);
     if (n !== this.said) { this.said = n; if (n <= 3 && n > 0) D.sound.ping(523, .16, .07, 'square'); }
     if (left > 0) {
+      if (!who) return this.board.start(left < 1.2 ? 'amber' : 'red', this.race, n, null, retry);
       const line = who.home === this.race.id ? who.trick : who.says[Math.floor(hash(this.turn, who.name.length) * who.says.length)];
       return this.board.start(left < 1.2 ? 'amber' : 'red', this.race, n, [who.name, line], retry);
     }
@@ -181,7 +182,7 @@ export class Races {
   tell(dt) {
     const L = this.order(), first = L[0], lap = this.lapGates ? Math.floor(this.gate / this.lapGates) + 1 : 0;
     const out = lap && this.out.length && this.time - this.cutTime < 3 ? this.out[0].name : null;
-    this.board.way(dt, { place: L.findIndex(q => q.me) + 1, of: L.length, gate: this.nextGate, gates: this.lapGates || this.gates.length, lap, laps: this.race.rivals, out, wake: this.wake?.hint, time: this.time, left: this.near, list: L.map(q => [q.name, q.me, Math.max(0, q.far - first.far)]) });
+    this.board.way(dt, { solo: !this.race.rivals, corner: this.race.corners?.[this.gate], place: L.findIndex(q => q.me) + 1, of: L.length, gate: this.nextGate, gates: this.lapGates || this.gates.length, lap, laps: this.race.rivals, out, wake: this.wake?.hint, time: this.time, left: this.near, list: L.map(q => [q.name, q.me, Math.max(0, q.far - first.far)]) });
   }
 
   finish(eliminated = 0) {
@@ -201,19 +202,19 @@ export class Races {
     this.pending = { race: this.race, place, of: L.length, time: this.time, best: S.best[id], record, dare, duel, eliminated, nextLeg: duel && place === 1 && this.season.status(duel).ready, prize, money: S.money, list: L.map(q => [q.name, q.me, q.t, q.out]) };
     this.state = 'done'; this.after();
     const chase = this.drive.chase;
-    if (chase.on) chase.board.flash(eliminated ? 'Eliminated' : `Place ${place}/${L.length}${prize ? ` · €${prize}` : ''}`, 'Lose the police');
+    if (chase.on) chase.board.flash(!this.race.rivals ? 'Lap complete' : eliminated ? 'Eliminated' : `Place ${place}/${L.length}${prize ? ` · €${prize}` : ''}`, 'Lose the police');
     else this.showResult();
     if (eliminated || chase.on) { this.rivals = []; this.drive.traffic.racers = []; }
-    place < 4 && !eliminated ? this.drive.sound.found() : this.drive.sound.ping(392, .5, .06, 'triangle'); emit('race', { id, state: 'done', place, time: this.time });
+    place < 4 && !eliminated ? this.drive.sound.found() : this.drive.sound.ping(392, .5, .06, 'triangle'); emit('race', { id, state: 'done', place, solo: !this.race.rivals, time: this.time });
   }
   settle() { this.mine = this.time; this.near = 0; const id = this.race.id, place = this.order().findIndex(q => q.me) + 1; this.board.racing(false); this.board.start(null); this.state = 'done'; this.after(); emit('race', { id, state: 'done', place, time: this.time }); }
   showResult() {
     const result = this.pending;
     this.pending = null;
     this.board.result(result, result.dare ? null : () => this.again(), () => this.close());
-    this.season?.results();
+    if (result.race.rivals) this.season?.results();
   }
-  giveUp() { if (!this.on) return; const race = this.race; this.stop(); this.drive.ui.toast('Race given up', race.name, '', 1800); emit('race', { id: race.id, state: 'off' }); }
+  giveUp() { if (!this.on) return; const race = this.race; this.stop(); this.drive.ui.toast(race.rivals ? 'Race given up' : 'Lap given up', race.name, '', 1800); emit('race', { id: race.id, state: 'off' }); }
   /** The light, the sound and the bodywork of a race: a scrape does not end it. */
   fast(on) { const D = this.drive; this.fastened = on; D.boost.light(D.chase.on ? 'chase' : on ? 'race' : null); D.motor.choose(on || D.chase.on ? 'race' : 'sport'); D.body.frail = on ? .15 : D.chase.on ? .7 : 1; if (on) { D.boost.gas = D.boost.focus = 1; for (const r of this.rivals) r.body.frail = .1; } }
   /** Night for as long as the race lasts; `dark(false)` gives back the hour that was chosen before. */
@@ -234,7 +235,7 @@ export class Races {
     this.pending = this.state = this.entry = this.standings = null; this.mine = undefined; this.rivals = []; this.drive.traffic.racers = []; this.board.racing(false); this.board.start(null);
   }
 
-  offer() { const D = this.drive, r = this.state === null ? this.here() : null; if (r?.id === this.offered) return; this.offered = r?.id; if (r) D.ui.hint(`<kbd class="tap">Enter</kbd> ${r.name}: ${r.rivals} rivals, €${PRIZES[0]} for the first`); else if (/rivals, €/.test(D.ui.h0 || '')) D.ui.hint(''); }
+  offer() { const D = this.drive, r = this.state === null ? this.here() : null; if (r?.id === this.offered) return; this.offered = r?.id; if (r) D.ui.hint(this.hinted = `<kbd class="tap">Enter</kbd> ${r.name}: ${r.rivals ? `${r.rivals} rivals, €${PRIZES[0]} for the first` : 'one lap, no rivals, no time limit'}`); else if (this.hinted && D.ui.h0 === this.hinted) D.ui.hint(''); }
   /** The place on the line nearest to a car, between the gate it has passed and the next one. */
   closest(c) { const from = this.gate ? this.gates[this.gate - 1].m : 0, to = this.gates[this.gate]?.m ?? Infinity; let best = Infinity, k = 0; this.line.forEach((q, i) => { const d = Math.hypot(q.x - c.x, q.z - c.z); if (q.way >= from - 5 && q.way <= to && d < best) { best = d; k = i; } }); return k; }
   /** Where a car that is lost goes back to the road. */

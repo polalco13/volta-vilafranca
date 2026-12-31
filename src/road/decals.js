@@ -1,12 +1,15 @@
 // Everything that lies flat on the street and is not a long line: iron covers, drains, blistered paving, words, stains, leaves.
 // Each kind is a small drawing made in code (src/road/decals/*.js, see docs/ROADS.md). All of them share one material and one draw call:
 // the city is cut into squares of 256 m, a square decides what lies in it when you first come near, and only what is close is sent to the card.
+import { isOpen } from '../tunnel/cut.js';
 import * as THREE from 'three';
 import { drop } from '../lean.js';
 import { hash } from '../data.js';
 import { decalMat } from './shade.js';
 import { KINDS } from './decals/index.js';
 import { follow } from './paint.js';
+import { taken } from '../passeig/survey.js';
+import { isLaid } from '../passeig/pavement.js';
 const PX = 256, MAX = 7000, T = 256, F = 12, STEP = 12; // picture size; most decals at once; square size; numbers per decal; metres between refreshes
 const idOf = s => { let h = 7; for (const c of s) h = Math.imul(h, 31) + c.charCodeAt(0) | 0; return h & 0xffff; };
 
@@ -35,7 +38,7 @@ export class Decals {
     const m = this.mesh = new THREE.Mesh(q, decalMat(tex(A, true), tex(B, false))); m.frustumCulled = false; m.receiveShadow = true; m.renderOrder = 2; m.matrixAutoUpdate = false; this.scene.add(m); return this;
   }
   /** Lays one decal for good; a square already set out is set out again with it. o: {y, length, width, tilt, wear, seed}. y is the height of the ground there: 0 on the road, KERB on the paving. */
-  add(id, x, z, yaw, o = {}, list) { const k = this.kinds.get(id); if (!k) return; const l = o.length ?? k.size[0], w = o.width ?? k.size[1]; if (!list) { const q = Math.floor(x / T) + ',' + Math.floor(z / T); list = this.fixed.get(q); if (!list) this.fixed.set(q, list = []); this.squares.delete(q); } list.push(...this.pack(k, x, z, yaw, l, w, o)); }
+  add(id, x, z, yaw, o = {}, list) { const k = this.kinds.get(id); if (!k || isOpen(x, z, .5) || taken(x, z) || k.lid && list && isLaid(x, z) /* its lids are known one by one */) return; const l = o.length ?? k.size[0], w = o.width ?? k.size[1]; if (!list) { const q = Math.floor(x / T) + ',' + Math.floor(z / T); list = this.fixed.get(q); if (!list) this.fixed.set(q, list = []); this.squares.delete(q); } list.push(...this.pack(k, x, z, yaw, l, w, o)); }
   pack(k, x, z, yaw, l, w, o) { return [x, (o.y ?? 0) + .006, z, yaw, l, w, k.n + (k.paint ? .5 : 0), o.seed ?? 0, k.tile ? Math.round(l / k.tile[0]) || 1 : 1, k.tile ? Math.round(w / k.tile[1]) || 1 : 1, o.tilt ?? 0, o.wear ?? .3]; }
   /** Decides what lies in one square of the map. A few milliseconds at most, once. */
   square(key) {

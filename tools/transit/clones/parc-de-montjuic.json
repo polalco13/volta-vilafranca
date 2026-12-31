@@ -1,0 +1,7 @@
+{
+ "arriving": { "part": 0, "p": [0, 1.35, 4], "yaw": 0, "pitch": 3, "f": 21, "photo": "fgc-P200311252.jpg" },
+ "platform": { "part": 0, "p": [-2.3, 1.6, -18.3], "yaw": 180, "pitch": -1, "f": 20, "photo": "fgc-P200311255.jpg" },
+ "landing": { "part": 0, "p": [-3.0, 1.55, -23.4], "yaw": 120, "pitch": 1, "f": 20, "photo": "fgc-P200311266.jpg" },
+ "gates": { "hall": "h0", "f": 21, "far": 4.6, "side": 0.8, "yaw": -8, "photo": "fgc-P200311262.jpg" },
+ "machines": { "hall": "h0", "f": 21, "far": 5.4, "side": -2, "yaw": 22, "photo": "fgc-P200311263.jpg" }
+}

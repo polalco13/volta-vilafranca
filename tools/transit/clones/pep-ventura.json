@@ -1,0 +1,7 @@
+{
+  "1": { "part": 0, "p": [4.8, 1.6, 32], "yaw": 0, "pitch": 5, "f": 24, "photo": "s3-00.jpg" },
+  "2": { "part": 0, "p": [4.4, 1.6, 26], "yaw": -8, "pitch": 2, "f": 26, "photo": "yt-2021-07-0.jpg" },
+  "3": { "part": 0, "p": [6.0, 1.6, 17], "yaw": 44, "pitch": 5, "f": 26, "photo": "s3-01.jpg" },
+  "4": { "part": 0, "p": [3.4, 1.6, -9], "yaw": -78, "pitch": 3, "f": 28, "photo": "tc-02pepventura-05.jpg" },
+  "h0": { "hall": "h0", "far": 7, "side": -2, "yaw": 10, "f": 24, "photo": "tc-02pepventura-00.jpg" }
+}

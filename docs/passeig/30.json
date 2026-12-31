@@ -1,0 +1,331 @@
+{
+ "sources": {
+  "30a": {
+   "file": "p30/web/036_full.jpg",
+   "title": "036 Edifici al pg. de Gràcia, 30 (Barcelona), cantonada c. Diputació.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3A036_Edifici_al_pg._de_Gr%C3%A0cia%2C_30_%28Barcelona%29%2C_cantonada_c._Diputaci%C3%B3.jpg",
+   "date": "2016-01-01 17:26:41",
+   "author": "Enric",
+   "licence": "CC BY-SA 4.0",
+   "camera": {
+    "s": 155.4,
+    "t": 13.44,
+    "above_sea": 27.2,
+    "bearing": 92.6,
+    "pitch": 16.3,
+    "fov": 50.3
+   }
+  },
+  "30b": {
+   "file": "cadastre/0526619.jpg",
+   "title": "Front photograph of plot 0526619DF3802F, Passeig de Gràcia 28, with the side of number 30 at its left edge",
+   "page": "https://www.sedecatastro.gob.es",
+   "date": "about 2014 to 2017",
+   "author": "Dirección General del Catastro",
+   "camera": {
+    "s": 113.44,
+    "t": 17.94,
+    "above_sea": 26.9,
+    "bearing": 66.4,
+    "pitch": 29.0,
+    "fov": 90.9
+   }
+  },
+  "30c": {
+   "file": "cadastre/0526620.jpg",
+   "title": "Front photograph of plot 0526620DF3802F, Passeig de Gràcia 30",
+   "page": "https://www.sedecatastro.gob.es",
+   "date": "about 2014 to 2017",
+   "author": "Dirección General del Catastro",
+   "camera": {
+    "s": 152.7,
+    "t": 15.91,
+    "above_sea": 27.09,
+    "bearing": 90.1,
+    "pitch": 22.8,
+    "fov": 67.2
+   },
+   "note": "kept aside: only its camera was solved, against the finished house (1.35 dots at 1024 wide)"
+  },
+  "30d": {
+   "url": "https://www.mapillary.com",
+   "ids": [
+    "701563206261946",
+    "729071920123014",
+    "930319962640821"
+   ],
+   "date": "2025-08-23",
+   "author": "m_esp_32",
+   "licence": "CC BY-SA 4.0"
+  },
+  "30e": {
+   "url": "https://www.mapillary.com",
+   "ids": [
+    "460808815007151",
+    "221783126051386"
+   ],
+   "date": "2017-11-18",
+   "author": "richlv",
+   "licence": "CC BY-SA 4.0"
+  },
+  "30f": {
+   "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/cens-locals-planta-baixa-act-economica",
+   "title": "Cens de locals en planta baixa, edition of 21 October 2024; number 30 revised on 16 February 2023",
+   "date": "2024-10-21"
+  },
+  "30g": {
+   "url": "https://www.openstreetmap.org/node/10769596293",
+   "title": "Zara Home, check_date 22 December 2026",
+   "date": "2026-12-22",
+   "licence": "ODbL"
+  }
+ },
+ "plot": {
+  "name": "Passeig de Gràcia 30",
+  "model": "src/models/passeig_gracia_30.js",
+  "shop": "src/stores/zarahome.js",
+  "facts": [
+   {
+    "what": "five fronts: 16.4 m on Carrer de la Diputació, 4.4 m, cut corner of 15.2 m, 4.4 m, 7.9 m on Passeig de Gràcia; upper wall 0.35 m behind the Cadastre's line on the Passeig, which is the edge of the first cornice",
+    "grade": "B",
+    "sources": [
+     "30a",
+     "30b",
+     "30c",
+     "lidar"
+    ],
+    "note": "0.35 to 0.6 m by photograph and LiDAR, depending on the front"
+   },
+   {
+    "what": "levels 5.50, 10.33, 14.33, 17.97, 21.35 and 24.80 m on all five fronts; attic cornice 28.25 m, roof terrace 29.25 m, narrow fronts 30.05 m",
+    "grade": "B",
+    "sources": [
+     "lidar",
+     "30a",
+     "30c"
+    ]
+   },
+   {
+    "what": "window axes from the left end of each front: Diputació 2.10 (pavilion), 6.35, 10.00, 13.72; narrow fronts 2.20; corner 2.83, 7.62, 12.41; Passeig 2.41, 5.83",
+    "grade": "B",
+    "sources": [
+     "30a",
+     "30b"
+    ]
+   },
+   {
+    "what": "yellow ashlar in courses of 0.29 m, toothed corner stones, string courses with fret, flutes and scrolls, pediments and cream panels of the attic",
+    "grade": "A",
+    "sources": [
+     "30a"
+    ]
+   },
+   {
+    "what": "balconies floor by floor on the corner and the narrow fronts, one long balcony on the fourth floor on Diputació",
+    "grade": "A",
+    "sources": [
+     "30a"
+    ]
+   },
+   {
+    "what": "railings: bars with leaf heads and tulips in turn, cast flowers between posts on the first floor",
+    "grade": "A",
+    "sources": [
+     "30a"
+    ],
+    "note": "the cast flower is a ring with a lily above and below; its small leaves are left out"
+   },
+   {
+    "what": "shutters of the attic and of the fifth floor of the narrow fronts end above a low guard of rings, over a dark gap",
+    "grade": "A",
+    "sources": [
+     "30a"
+    ]
+   },
+   {
+    "what": "balconies of the third to fifth floor on Passeig de Gràcia: width",
+    "grade": "C",
+    "sources": [
+     "30a"
+    ],
+    "note": "behind a plane tree in every photograph; taken from the bays of the corner"
+   },
+   {
+    "what": "first-floor railings on Diputació: where each begins and ends",
+    "grade": "C",
+    "sources": [
+     "30a"
+    ],
+    "note": "behind branches"
+   },
+   {
+    "what": "which shutters are open",
+    "grade": "C",
+    "sources": [
+     "30a",
+     "30b"
+    ],
+    "note": "corner and narrow fronts as on 1 January 2016; right-hand windows of the Passeig as in the photograph of about 2014 to 2017 (30b); the rest behind trees, and the long front on Diputació, invented. Which louvres stand open is invented"
+   },
+   {
+    "what": "house door: bronze leaves of four starred squares, light above, strips of veined marble on white blocks",
+    "grade": "A",
+    "sources": [
+     "30a"
+    ],
+    "note": "the light above has a thin inner outline, not a plate; the frame is stepped and moulded"
+   },
+   {
+    "what": "attic wall set back 0.8 m behind a block of windows",
+    "grade": "B",
+    "sources": [
+     "30a",
+     "lidar"
+    ]
+   },
+   {
+    "what": "structures on the roof",
+    "grade": "C",
+    "sources": [
+     "lidar"
+    ],
+    "note": "height and rough plan only; hidden from the street"
+   },
+   {
+    "what": "yard side and party walls",
+    "grade": "D",
+    "sources": [
+     "lidar"
+    ],
+    "note": "no photograph; plain render"
+   },
+   {
+    "what": "Zara Home has the whole ground floor in September 2024: the only shop listed on the plot",
+    "grade": "B",
+    "sources": [
+     "30f",
+     "30g",
+     "30a",
+     "30d"
+    ],
+    "note": "present in 2016, February 2023, August 2025 and December 2026"
+   },
+   {
+    "what": "shop openings, dark bands, entrances under both narrow fronts, granite piers, vent under the first window on Diputació",
+    "grade": "A",
+    "sources": [
+     "30a",
+     "30b"
+    ]
+   },
+   {
+    "what": "charcoal awnings on Diputació, plain bands over its windows, lit sign over the entrance",
+    "grade": "B",
+    "sources": [
+     "30d"
+    ],
+    "note": "eleven months after the reference date; the awnings were white about 2014 to 2017 and grey in November 2017"
+   },
+   {
+    "what": "the same awnings and plain bands on Passeig de Gràcia, plain bands on the corner",
+    "grade": "C",
+    "sources": [
+     "30b",
+     "30d"
+    ],
+    "note": "awnings seen there about 2014 to 2017 in white; colour by analogy with Diputació; in 2016 all bands carried the name"
+   },
+   {
+    "what": "form of the letters ZARA HOME",
+    "grade": "C",
+    "sources": [
+     "30a"
+    ],
+    "note": "low, wide letters over nearly three fifths of the band, as in 2016; on the photograph of 2025 the sign is only a bright patch"
+   },
+   {
+    "what": "opening of the pavilion on Diputació: dark panel over pale glass",
+    "grade": "B",
+    "sources": [
+     "30d"
+    ],
+    "note": "in 2016 a recessed porch; its use is unknown"
+   },
+   {
+    "what": "goods, tables, shelves and depth of the shop",
+    "grade": "D",
+    "sources": [
+     "30a"
+    ],
+    "note": "only the oak shelf in the right window of the corner is seen, in 2016; the rest is typical of the brand"
+   }
+  ],
+  "front": [
+   115.19,
+   122.89
+  ],
+  "width": 7.7,
+  "pavement_above_sea": 24.582,
+  "roof": [
+   {
+    "what": "terrace at 29.25 m, roof at 31.75 m, white pavilion with a glass roof",
+    "grade": "A",
+    "sources": [
+     "ortho24",
+     "lidar"
+    ]
+   },
+   {
+    "what": "pool, hedges, loungers, parasol",
+    "grade": "B",
+    "sources": [
+     "ortho24",
+     "ortho25"
+    ],
+    "note": "kind of the plants and number of loungers inferred"
+   },
+   {
+    "what": "solar panels",
+    "grade": "A",
+    "sources": [
+     "ortho",
+     "ortho24"
+    ]
+   },
+   {
+    "what": "red floor of the high roof",
+    "grade": "B",
+    "sources": [
+     "ortho",
+     "ortho24"
+    ],
+    "note": "painted white in 2025"
+   },
+   {
+    "what": "units and frame on the back part",
+    "grade": "B",
+    "sources": [
+     "ortho",
+     "ortho24"
+    ]
+   },
+   {
+    "what": "tent and white seats on the side of Carrer de la Diputació",
+    "grade": "C",
+    "sources": [
+     "ortho24",
+     "lidar"
+    ],
+    "note": "kind inferred"
+   },
+   {
+    "what": "parapets, thin railings, antennas and the look of the walls between the roofs",
+    "grade": "C",
+    "sources": [
+     "ortho"
+    ],
+    "note": "their run is read from shadows on the orthophotograph; heights of 0.3 to 1 m, profiles and colours of the walls are inferred"
+   }
+  ]
+ }
+}

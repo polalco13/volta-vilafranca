@@ -1,11 +1,35 @@
 // Verdaguer, brown and gold as the seventies left it: four single tubes, a sooty wall between the tracks of both lines. L4: fluted clay in cream, orange and brown over fields of cream and terracotta. L5: golden upright tiles between piers of travertine, a floor like polished ivory with a red-brown hem.
-import { usual, close, LETTERS } from './clones/usual.js'; import { tidy } from './clones/hall.js'; import { corridor } from './clones/corridor.js';
+import { usual, close, LETTERS } from './clones/usual.js'; import { DIM } from './clones/halls.js'; import { foyer } from './clones/foyer.js'; import { toLine } from './clones/corridor.js'; import { plan } from './clones/x.js';
 
-export function facts(f) { tidy(f, { ceiling: { kind: 'panel', color: '#a3977c', joint: '#3f3829', size: [500, 9], gloss: .4 }, floor: { kind: 'terrazzo', color: '#3f5148', size: [60, 60], joint: '#28352f', gloss: .8 } }); for (const h of f.halls) h.note = h.line; }
+/** All three halls have their turnstiles still (2020). Cream and dark green terrazzo is laid in fields: a broad green one before the gates of Bailèn, green bands that cross on the cream floor of Girona and Diagonal; brown borders round the small hall under Passeig de Sant Joan. */
+export function facts(f) { for (const h of f.halls) Object.assign(h, { note: h.line, light: DIM, old: 'bars', gates: 3, floor: CREAM }, {
+  'sant-joan': { old: 'curls', gateAt: .3, wall: [{ from: 0, to: 3, kind: 'tile', color: '#8f7d5d', joint: '#54462f', gloss: .75, size: [10, 20], gap: .4 }], ceiling: { kind: 'paint', color: '#221f1b', gloss: .2 } },
+  bailen: { wide: 10.5, gateAt: .6, lamps: false, wall: [{ from: 0, to: 3, kind: 'panel', color: '#c2b396', joint: '#6f6249', gloss: .4, size: [120, 280], gap: .3 }], ceiling: { ...SLATS, color: '#b8ab8e' } },
+  'girona-diagonal': { wide: 11, gateAt: .55, wall: [{ from: 0, to: 3, ...BROWN, color: '#5a3d22' }], ceiling: { kind: 'paint', color: '#25231f', gloss: .2 } } }[h.id]); }
+const CREAM = { kind: 'terrazzo', color: '#b9a784', joint: '#a08e6b', size: [40, 40], gap: .15, gloss: 1.1, chip: 1.5 }, bands = L => (k, d, fin) => { for (const [color, u0, u1, v0, v1] of L(d)) k.floor(u0, v0, u1, v1, d.y + .002, fin({ kind: 'terrazzo', color, joint: color, gloss: 1.2, size: [300, 300], chip: 1.8 })); }, DEEP = '#2b3a32';
+export const dress = foyer({
+  'sant-joan': { more: bands(d => [['#54301f', d.x0, d.x0 + .9, -d.Lh, 0], ['#54301f', d.x1 - .9, d.x1, -d.Lh, 0], ['#54301f', d.x0 + .9, d.x1 - .9, -d.Lh, .9 - d.Lh]]) },
+  bailen: { panels: { size: [.12, 1.15], every: [2.2, 2.4], glow: 6 }, more: bands(d => [[DEEP, d.x0, d.x1, -d.Lh, d.gz - 2.6]]) },
+  'girona-diagonal': { beams: { f: { kind: 'paint', color: '#1b1a18', gloss: .3 }, every: 1.7, h: .22, w: .2 }, more: bands(d => [[DEEP, d.x0, d.x1, d.gz - 3.1, d.gz - 2.4], [DEEP, d.x0 + (d.x1 - d.x0) * .62, d.x0 + (d.x1 - d.x0) * .62 + .7, -d.Lh, d.gz - 3.1], [DEEP, d.x0 + (d.x1 - d.x0) * .62, d.x0 + (d.x1 - d.x0) * .62 + .7, d.gz - 2.4, 0]]) },
+});
 
-/** The long corridor from the hall of Passeig de Sant Joan (L4) to that of Bailen (L5). */
-export const passages = [{ from: 'sant-joan', to: 'bailen', half: 1 }];
-export async function add(K, S) { await corridor(S, passages[0], { w: 1.55, high: 2.6, wall: [[0, 9, { kind: 'tile', color: '#a98c5c', joint: '#6b5632', size: [8, 25], gap: .25, gloss: .7 }]], floor: { kind: 'terrazzo', color: '#a8926a', size: [60, 60], joint: '#7d6b49', gap: .2, gloss: 1.3 }, roof: { kind: 'panel', color: '#8d8065', joint: '#38301f', size: [500, 9], gloss: .4 }, lamps: [[-.7, 2.46, 1.1, .1], [.7, 2.46, 1.1, .1]], amb: [.06, .058, .053], room: [[.1, .09, .07], [.22, .19, .13], [.08, .075, .06]] }); }
+const SLATS = { kind: 'panel', color: '#a3977c', joint: '#3f3829', size: [500, 9], gloss: .4 }, BROWN = { kind: 'tile', color: '#6b4a25', joint: '#3f2714', size: [22, 7], gap: .3, gloss: .85, bond: true }, TRAVERTINE = { kind: 'marble', color: '#8f7443', joint: '#5d4420', size: [90, 115], gloss: .55 }, GREEN = { kind: 'terrazzo', color: '#3f5148', joint: '#28352f', size: [60, 60], gloss: 1.1 }, SAND = { kind: 'stone', color: '#a08a6c', joint: '#6f5d45', size: [40, 40], gap: .25, gloss: .8 }, RUSSET = { kind: 'stone', color: '#5d4334', joint: '#4d3226', size: [40, 40], gap: .2, gloss: .9 };
+const FIVE = { wall: [{ from: 0, to: 3, ...BROWN }], floor: GREEN, roof: SLATS, step: '#3f3b36' }, STEPS = { wall: [{ from: 0, to: 3, ...BROWN, color: '#3d2a1b' }], floor: RUSSET, roof: SLATS, step: '#8b7a5e' };
+/** Both lines have a level between hall and platforms. From that of L4 a passage of brown tiles and lit posters sets out, eight steps up and round to the southwest, and comes five steps down into the hall of Bailen. */
+export const halls = plan({
+  look: { wall: [{ from: 0, to: 3, kind: 'ribs', color: '#6b604c', size: [7, 7], gloss: .4 }], floor: SAND, roof: SLATS, step: '#b3a283' },
+  rooms: {
+    'sant-joan': { hall: true, at: [-123.9, -1444.6], dir: 135.1, y: -4 }, distribuidor: { at: [-130.2, -1450.9], dir: 135.1, size: [15.5, 5], ads: true, y: ['L4', 3.4] }, puja: { at: [-142.2, -1438.9], dir: 227, size: [3.6, 3.2], y: ['L4', 4.75], look: STEPS }, baixa: { at: [-207.4, -1378.6], dir: 315.2, size: [3.6, 3.6], y: { sea: 30.1 }, look: STEPS },
+    bailen: { hall: true, at: [-201.8, -1369.6], dir: 45.2, y: { sea: 29.3 }, port: 2.1 }, 'mig-bailen': { at: [-214.9, -1356.6], dir: 45.2, size: [16, 6], ads: true, y: ['L5', 5.2], high: 3, look: FIVE }, 'mig-girona': { at: [-301.5, -1272.3], dir: 227.9, size: [16, 6], ads: true, y: ['L5', 5.2], high: 3, look: FIVE }, 'girona-diagonal': { hall: true, at: [-318.4, -1257], dir: 227.9, y: -5.5 },
+  },
+  ways: [
+    ...[[-133.8, -1462.1], [-141.4, -1454.5]].map(at => ({ from: { part: 'L4', at, end: true }, to: 'distribuidor:back', w: 1.9, esc: true, lead: .5 })), { from: 'distribuidor:far', to: 'sant-joan', w: 1.6, lead: .4 },
+    { from: 'distribuidor:right:0', to: 'puja:back:0', w: 1.6, lead: .6, look: STEPS },
+    { from: 'puja:far:0', to: 'baixa:right:0', w: 1.6, long: { w: 1.7, high: 2.5, floor: RUSSET, roof: SLATS, wall: [[0, 2.5, { ...BROWN, color: '#3d2a1b' }]], lamps: [[0, 2.42, 1.35, .14]], glow: [[0, 2.46, .12, 1.5, 1.1, { kind: 'paint', color: '#5b5341', gloss: .3 }]], ads: { every: 2.5 }, amb: [.045, .043, .038], room: [[.12, .11, .08], [.18, .14, .1], [.06, .05, .04]], signs: S => [toLine(S, 'L4', 'La Pau'), toLine(S, 'L5', 'Vall d’Hebron')] } }, { from: 'baixa:back:0', to: 'bailen:left', w: 1.6, lead: .5, look: STEPS },
+    ...[[-220.6, -1343.2], [-228.4, -1351]].map(at => ({ from: { part: 'L5', at, end: true }, to: 'mig-bailen:back', w: 1.9, esc: true, lead: .5, look: FIVE })), { from: 'mig-bailen:far', to: 'bailen', w: 2.1, esc: 2, lead: .5, look: FIVE },
+    ...[[-295.2, -1285.4], [-287.8, -1277.2]].map(at => ({ from: { part: 'L5', at, end: true }, to: 'mig-girona:back', w: 1.9, esc: true, lead: .5, look: FIVE })), { from: 'mig-girona:far', to: 'girona-diagonal', w: 1.6, esc: true, lead: .5, look: { ...FIVE, wall: [{ from: 0, to: 3, ...TRAVERTINE }] } },
+  ],
+});
 
 export async function stage(K, S, P, cut) {
   const four = P.V.line.id === 'L4', sheet = S.sheet, { half } = P, mat = (kind, color, o) => S.finishes.add({ kind, color, ...o }), soot = mat('concrete', '#2b2a2c', { size: [0, 0] }), sheetF = mat('ribs', '#8b8c86', { size: [7, 7], gloss: .4 }), out = s => LETTERS.out(sheet, s, 0), split = { finish: soot };

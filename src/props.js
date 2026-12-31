@@ -1,4 +1,5 @@
 // Everything that stands on the pavement: lamps, seats, stops, stairs to the metro, trees, and the hire docks.
+import { isOpen } from './tunnel/cut.js';
 import { doors, doorsReady, inCell, stand, BUILT } from './transit/doors.js';
 import * as THREE from 'three';
 import { U, hash, project } from './data.js';
@@ -17,6 +18,8 @@ import { above } from './sticky.js';
 import { Racks } from './hire/racks.js'; import { Live } from './hire/live.js'; import { BRANDS, SHARED } from './hire/brands.js';
 import { fillings, fill } from './bicing-live.js';
 import { BCN } from './city.js';
+import { CANDELABRUM, LANTERN } from './passeig/survey.js';
+import { isLaid } from './passeig/pavement.js';
 const Q = Math.PI / 2, face = o => o.yaw + Q; // the map's angles point at the road; models look along -z
 
 // id: [how near the full model shows, how far the light one does, how many; width of the obstacle]
@@ -28,6 +31,8 @@ const STREET = {
   traffic_light: [{ near: 34, far: 300 }, .1],
   bus_stop: [{ near: 36, far: 300 }],
   tube_entrance: [{ near: 40, far: 380 }],
+  tube_door: [{ near: 40, far: 300 }],
+  tube_house: [{ near: 40, far: 380 }],
   road_works: [{ near: 50, far: 260 }, 1.5],
   bicing_dock: [{ near: 26, far: 190, maxNear: 60, maxFar: 700, farShadow: false }],
   bicing_bike: [{ near: 13, far: 190, maxNear: 26, maxFar: 420 }],
@@ -36,15 +41,17 @@ const STREET = {
 
 // The lists keep the names roads, people and trees know them by; this is what is drawn for each: [model, places].
 const OLD_TOWN = new Set(['gotic', 'raval', 'born', 'barceloneta']), oldTown = o => OLD_TOWN.has(district(o.x, o.z)), split = (L, f, a, b) => [[a, L.filter(f)], [b, L.filter(o => !f(o))]];
-const DRAWN = { traffic_light: 'semafor', bus_stop: 'parada_bus', tube_entrance: 'metro_entrada', litter_bin: 'paperera', bollard: 'pilona' };
-const EARS = ['tube_entrance', 'park_bench', 'terrassa', 'terrassa_petita'], modelsOf = id => id === 'street_lamp' ? ['fanal_antic', 'fanal_eixample'] : id === 'park_bench' ? ['cadira', 'banc_fusta'] : [DRAWN[id] || id];
-const drawn = (id, L) => id === 'street_lamp' ? split(L, o => oldTown(o) || CAT.placa_francesc_macia.onIsland(o.x, o.z), 'fanal_antic', 'fanal_eixample') : id === 'park_bench' ? split(L, o => hash(o.x * 10 | 0, o.z * 10 | 0) < .16, 'cadira', 'banc_fusta') : [[DRAWN[id] || id, L]];
+const DRAWN = { traffic_light: 'semafor', bus_stop: 'parada_bus', tube_entrance: 'metro_entrada', tube_door: 'metro_porta', tube_house: 'metro_caseta', litter_bin: 'paperera', bollard: 'pilona' };
+const EARS = ['tube_entrance', 'park_bench', 'terrassa', 'terrassa_petita'], modelsOf = id => id === 'street_lamp' ? ['fanal_antic', 'fanal_eixample', ...BCN ? ['fanal_gracia'] : []] : id === 'park_bench' ? ['cadira', 'banc_fusta', ...BCN ? ['banc_liviano'] : []] : id === 'litter_bin' ? ['paperera', ...BCN ? ['paperera_passeig'] : []] : [DRAWN[id] || id];
+const drawn = (id, L) => id === 'street_lamp' ? [...split(L.filter(o => o.v !== LANTERN), o => o.v ? o.v === CANDELABRUM : oldTown(o) || CAT.placa_francesc_macia.onIsland(o.x, o.z), 'fanal_antic', 'fanal_eixample'), ['fanal_gracia', L.filter(o => o.v === LANTERN)]] : id === 'park_bench' ? [...split(L.filter(o => !isLaid(o.x, o.z)), o => hash(o.x * 10 | 0, o.z * 10 | 0) < .16, 'cadira', 'banc_fusta'), ['banc_liviano', L.filter(o => isLaid(o.x, o.z))]] : id === 'litter_bin' ? split(L, o => isLaid(o.x, o.z), 'paperera_passeig', 'paperera') : [[DRAWN[id] || id, L]];
 // nothing that has stood in a pavement for twenty years is quite upright: radians, and how many are far worse
 const LEAN = { street_lamp: [.009, .04], park_bench: [.008], bollard: [.03, .1], litter_bin: [.018, .06], traffic_light: [.01, .05], bus_stop: [.005] };
 const lean = (id, L) => { const [a, bad = 0] = LEAN[id] || []; if (a) L.forEach((o, i) => { const g = k => hash(i, k) + hash(i, k + 1) - 1, w = a * (hash(i, 77) < bad ? 3.2 : 1); o.pitch = g(70) * w * 1.6; o.roll = g(73) * w * 1.6; }); };
 
 const BREAKABLE = new Set(['aparcabicis', 'patinet', 'parquimetre', 'carregador', 'armari', 'bustia', 'font_ferro', 'banc_fanal', 'escultura_columna', 'tanca_obra', 'terrassa', 'terrassa_petita']);
 
+/** Without what would hang over the ramp of a tunnel. */
+const clear = list => list.some(o => isOpen(o.x, o.z)) ? list.filter(o => !isOpen(o.x, o.z)) : list;
 export class Props {
   /** sp: streets.json. The docks are known for the whole city from the start, their bikes only where the window is. */
   constructor(sp, scene, T, streets, world) {
@@ -77,7 +84,7 @@ export class Props {
   async build(say, used, renderer) {
     await doorsReady;
     const { w, s: S } = this, make = async (id, o, r) => { const f = await w.add(id, [], o); say?.(); if (f) { weather(f); this.crowds.set(id, { f, r }); } };
-    for (const [id, [o, r]] of Object.entries(STREET)) if (used[id] || id === 'tube_entrance' && doors().length) for (const m of modelsOf(id)) await make(m, o, r);
+    for (const [id, [o, r]] of Object.entries(STREET)) if (used[id] || BCN && id.startsWith('tube_') || id === 'tube_entrance' && doors().length) for (const m of modelsOf(id)) await make(m, o, r);
     if (!BCN) await (this.squares = new (await import('./vila/squares.js')).Squares(this)).load(say, weather); // the squares of Vilafranca, thing by thing as they are
     await make('bicing_dock', { near: 26, far: 190, maxNear: 60, maxFar: 700, farShadow: false }); this.dockPosts = this.crowds.get('bicing_dock')?.f; await make('bicing_bike', { near: 13, far: 190, maxNear: 26, maxFar: 420 }); this.dockBikes = this.crowds.get('bicing_bike')?.f; await make('bicing_totem', { near: 40, far: 300 }, .3);
     for (const b of SHARED) { const id = BRANDS[b].bike, f = await this.still(new Still(this.scene, id, [], { near: 15, far: 130, maxNear: 8, maxFar: 44, farShadow: false })); if (f) { weather(f); this.crowds.set(id, { f }); } say?.(); }
@@ -90,20 +97,20 @@ export class Props {
   plain(c) { const K = c.K; return { street_lamp: K.lamp, park_bench: K.bench, bollard: K.bollard, litter_bin: K.bin, traffic_light: K.signal, docks: K.dock.map(d => this.stand(d)), rows: [], things: {} }; }
   /** The ways down to the trains stand where the network says (src/transit/doors.js); what stood in their place makes room, and their sides are walls. */
   wells(c, L) {
-    const D = inCell(c.cx, c.cz); L.tube_entrance = D.filter(d => d.kind !== 2).map(d => ({ ...stand(d), y: KERB, state: {}, id: d.id })); for (const k of ['park_bench', 'bollard', 'litter_bin', 'street_lamp']) if (L[k]?.length) L[k] = L[k].filter(o => !D.some(d => Math.hypot(d.x - o.x, d.z - o.z) < 5 && Math.abs((o.x - d.x) * Math.cos(d.yaw) + (o.z - d.z) * Math.sin(d.yaw)) < (BUILT[d.id]?.[0] ?? 1.06) + .64 && Math.abs((o.x - d.x) * Math.sin(d.yaw) - (o.z - d.z) * Math.cos(d.yaw)) < (BUILT[d.id]?.[1] ?? 2.5) + 1.1));
-    for (const d of D) { if (d.kind === 2) continue; const s = Math.sin(d.yaw), q = Math.cos(d.yaw), at = (u, v) => [d.x + q * u + s * v, d.z + s * u - q * v], [h, l] = BUILT[d.id] || [1.06, 2.5], A = at(-h, .1 - l), B = at(-h, l), C = at(h, l), E = at(h, .1 - l); this.s.wall(...A, ...B, true); this.s.wall(...B, ...C, true); this.s.wall(...C, ...E, true); }
+    const D = inCell(c.cx, c.cz); L.tube_entrance = D.filter(d => d.kind < 2).map(d => ({ ...stand(d), y: KERB, state: {}, id: d.id })); for (const [k, kind] of [['tube_door', 3], ['tube_house', 4]]) L[k] = D.filter(d => d.kind === kind).map(d => ({ x: d.x, z: d.z, yaw: d.yaw + Math.PI, y: KERB, state: {}, id: d.id })); for (const k of ['park_bench', 'bollard', 'litter_bin', 'street_lamp']) if (L[k]?.length) L[k] = L[k].filter(o => !D.some(d => Math.hypot(d.x - o.x, d.z - o.z) < 5 && Math.abs((o.x - d.x) * Math.cos(d.yaw) + (o.z - d.z) * Math.sin(d.yaw)) < (BUILT[d.id]?.[0] ?? 1.06) + .64 && Math.abs((o.x - d.x) * Math.sin(d.yaw) - (o.z - d.z) * Math.cos(d.yaw)) < (BUILT[d.id]?.[1] ?? 2.5) + 1.1));
+    for (const d of D) { if (d.kind === 2 || d.kind === 3) continue; const s = Math.sin(d.yaw), q = Math.cos(d.yaw), at = (u, v) => [d.x + q * u + s * v, d.z + s * u - q * v], house = d.kind === 4, [h, l] = house ? [1.6, 1.5] : BUILT[d.id] || [1.06, 2.5], to = house ? 1.5 : 0, A = at(-h, .1 - l + to), B = at(-h, l + to), C = at(h, l + to), E = at(h, .1 - l + to); this.s.wall(...A, ...B, true); this.s.wall(...B, ...C, true); this.s.wall(...C, ...E, true); }
   }
   *add(c) {
     const P = c.pack.get('pts'), id = c.pack.get('pid'), K = c.K = Object.fromEntries(this.kinds.map(k => [k, []])), S = this.s, at = (x, z, yaw, o = {}) => ({ x, y: KERB, z, yaw, state: {}, ...o }); c.crowds = []; for (let i = 0; i < id.length; i++) { const k = this.kinds[P[i * 6]]; K[k].push(k === 'dock' ? this.dockBy.get(id[i]) : this.point(P, i, id[i])); if (i % 400 === 399) yield; }
     K.tree = treesOf(c.cx, c.cz) ?? K.tree; for (const o of K.signal) o.yaw = o.raw - Q; const L = c.L = c.street ? Props.unpack(c.street.layout, c.cx, c.cz) : this.plain(c); L.traffic_light = K.signal; L.street_lamp = K.lamp; if (doors().length) this.wells(c, L); this.squares?.clear(c, L, K); yield; for (const [g, list] of [[this.sigGrid, K.signal], [this.lampGrid, K.lamp], [this.trees, K.tree], [this.vents, L.things.steam_vent || []]]) for (const o of list) g.add(o, o.x, o.z, o.x, o.z); yield;
     for (const k of EARS) for (const o of L[k] || L.things[k] || []) (k in L ? this.L[k] ??= [] : this.L.things[k] ??= []).push(o);
     const give = (m, list) => {
-      if (m === 'metro_entrada') list = list.filter(o => !BUILT[o.id]);
-      const q = this.crowds.get(m); if (!q || !list.length) return;
+      if (m === 'metro_entrada' || m === 'metro_porta') list = list.filter(o => !BUILT[o.id]);
+      list = clear(list); const q = this.crowds.get(m); if (!q || !list.length) return;
       if (q.r) for (const item of list) {
         const prop = { item, fleet: q.f };
         if (m === 'semafor') prop.onBreak = () => { this.sigGrid.take(item, item.x, item.z, item.x, item.z); this.last = null; };
-        if (m === 'fanal_antic' || m === 'fanal_eixample') prop.onBreak = () => this.extinguish(c, item);
+        if (m === 'fanal_antic' || m === 'fanal_eixample' || m === 'fanal_gracia') prop.onBreak = () => this.extinguish(c, item);
         S.post(item.x, item.z, q.r, prop);
       }
       q.f.join(list); c.crowds.push([q.f, list]);
@@ -111,7 +118,7 @@ export class Props {
     for (const k in STREET) if (L[k]?.length) { lean(k, L[k]); for (const [m, list] of drawn(k, L[k])) { give(m, list); yield; } }
     const posts = [], bikes = [], kio = []; K.dock.forEach((d, k) => { const q = L.docks[k]; if (!q) return; const fx = Math.sin(q.yaw), fz = -Math.cos(q.yaw); d.slots = q.slots.map(([x, z], i) => { const p = at(x, z, q.yaw, { state: { light: 0 } }), b = at(x - fx * .82, z - fz * .82, q.yaw, { gone: hash(d.id, i) > .7 }); posts.push(p); bikes.push(b); return { p, b }; }); const n = d.slots.length; if (!d.slots.some(q => q.b.gone)) d.slots[n >> 1].b.gone = true; if (n > 1 && d.slots.every(q => q.b.gone)) d.slots[0].b.gone = false; const now = this.full?.get(d.id); if (now) fill(d, now.share, hash); if (q.sign) kio.push(at(...q.sign, q.yaw + Math.PI)); });
     give('bicing_dock', posts); give('bicing_bike', bikes); give('bicing_totem', kio); yield;
-    yield* this.green.add(c); yield* this.parking.add(c, L.rows); for (const [k, list] of Object.entries(L.things)) { this.thing(k, list, c); yield; } this.racks.add(c); yield;
+    yield* this.green.add(c); yield* this.parking.add(c, L.rows); for (const [k, list] of Object.entries(L.things)) { this.thing(k, clear(list), c); yield; } this.racks.add(c); yield;
     this.squares?.furnish(c, L, K); if (L.street_lamp) this.clutter.add('notice', notices(L.street_lamp.filter(oldTown)), c); this.stir(c);
   }
   *remove(c) {

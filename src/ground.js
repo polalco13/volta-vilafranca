@@ -11,6 +11,8 @@ import { square } from './far-ground.js';
 import { H, lies, aloof, coarse, tile, untile, cutBeside, cutGeometry, lyingDepth } from './land.js';
 
 import { openChannel } from './harbour/channel.js';
+import { carve } from './tunnel/cut.js';
+import { LANE_RAMPS } from './passeig/pavement.js';
 
 export const KERB = .12; export { WATER };
 const LAYER = [2, 6, 10, 14, 22]; // where road, paving, grass, gravel and sand begin in the row of a tile; 18 to 21 are kerbs and yellow lines
@@ -81,7 +83,7 @@ function* soil(c, mat) {
 }
 /** One layer of one tile. The workers cut it: coarse now, fine when the rider comes near. -> { x, z, g: its geometry as soon as it is there, make(): its mesh, shape(tol) } */
 function piece(p, n, ix, mat, x, z, size, channel) {
-  const geo = c => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(c.P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(c.N, 3)); if (mat.map) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(c.P.length / 3 * 2), 2)); g.setIndex(new THREE.BufferAttribute(c.P.length / 3 > 65535 ? new Uint32Array(c.I) : new Uint16Array(c.I), 1)); return channel ? openChannel(g, x, z) : g; };
+  const geo = c => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(c.P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(c.N, 3)); if (mat.map) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(c.P.length / 3 * 2), 2)); g.setIndex(new THREE.BufferAttribute(c.P.length / 3 > 65535 ? new Uint32Array(c.I) : new Uint16Array(c.I), 1)); return carve(channel ? openChannel(g, x, z) : g, x, z); };
   const q = { x, z, g: null, mesh: null, shape: tol => cutBeside(p, n, ix, x, z, tol, size, false, true).then(geo), make() { const m = new THREE.Mesh(q.g, mat); q.g = null; m.position.set(x, 0, z); m.receiveShadow = true; return m; } };
   cutBeside(p, n, Uint32Array.from(ix), x, z, coarse, size, true).then(c => { ix = c.T; q.g = geo(c); }); return q;
 }
@@ -102,7 +104,7 @@ export function buildGround(head, T, scene) {
   function* add(c) {
   const channel = (c.key === '1_4' || c.key === '2_4') && !/[?&]film/.test(location.search);
   const pack = c.pack, { head } = pack, V = pack.get('v'), I = pack.get('i'), cross = c.cross = crossOf(pack), ramps = new Map(), laid = [], K = pack.lines('kerb'), squares = new Map(), into = (x, z, m) => { const k = x + ',' + z; if (!squares.has(k)) squares.set(k, square(x, z, head.tile)); squares.get(k).meshes.push(m); }; // dropped kerbs, listed under every tile they touch
-  for (const c of cross) for (const r of c.side) if (r?.ramp) for (const k of new Set([[-3, -3], [3, -3], [3, 3], [-3, 3]].map(([a, b]) => Math.floor((r.x + a) / head.tile) + ',' + Math.floor((r.z + b) / head.tile)))) { if (!ramps.has(k)) ramps.set(k, []); ramps.get(k).push(r); }
+  for (const r of [...cross.flatMap(c => c.side), ...LANE_RAMPS]) if (r?.ramp) for (const k of new Set([[-3, -3], [3, -3], [3, 3], [-3, 3]].map(([a, b]) => Math.floor((r.x + a) / head.tile) + ',' + Math.floor((r.z + b) / head.tile)))) { if (!ramps.has(k)) ramps.set(k, []); ramps.get(k).push(r); }
   for (const t of head.tiles) {
     yield; const [tx, tz] = t, rec = { tx, tz, V, I, layers: [], kerbs: [], ramps: ramps.get(tx + ',' + tz) }; for (let i = t[18]; i < t[18] + t[19]; i++) rec.kerbs.push(K.of(i));
     for (let k = 0; k < 5; k++) {

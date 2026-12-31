@@ -1,0 +1,52 @@
+// Rocafort, L1, as it stands in June 2026: white bent panels between black tiled piers, a floor of black domed tiles like wet stones, and two silver ducts as thick as barrels under a grey vault.
+import { nave, close, vault, duct, fields, RIBBED, LETTERS } from './clones/l1.js'; import { tidy } from './clones/hall.js'; import { Vestibule, ART } from './clones/l1-halls.js'; import { STEEL } from '../kit/surface.js';
+
+const BLACK = ['tile', '#1d1d1d', { joint: '#5d5c58', size: [20, 20], gap: .5, gloss: .85 }], DOMED = ['tile', '#1b1b1c', { joint: '#a3a097', size: [20, 20], gap: .55, gloss: 1.35 }];
+/** The panels follow the vault: [metres in front of the wall, height]. */
+const BEND = [[.02, .45], [.03, .9], [.08, 1.35], [.17, 1.8], [.3, 2.2], [.38, 2.4]];
+
+/** What the two halls share, as photographed in October 2020 and May 2026: white tiles, small ribbed grey ones underfoot, a black ceiling with black beams, dark round columns. */
+const LOOK = { wall: [[0, 9, { kind: 'tile', color: '#e6e4de', joint: '#8f8c84', size: [10, 10], gap: .45, gloss: .75 }]], floor: { ...RIBBED, color: '#5a5855' }, roof: { kind: 'paint', color: '#070707', gloss: .1 }, step: '#4a4845', ways: { wall: [[0, 2.35, { kind: 'panel', color: '#ddd4bd', joint: '#a79d86', size: [120, 60], gap: .2, gloss: .65 }], [2.35, 9, { kind: 'paint', color: '#1a1a1a', gloss: .2 }]] } }, COLUMN = { kind: 'paint', color: '#3d3e40', gloss: .4 }, DARK = { kind: 'paint', color: '#101011', gloss: .15 };
+
+export function facts(f) { tidy(f, {}); }
+
+/** The main hall, towards Espanya: over the tracks, with the trains behind the gates to its inner side. The other one, towards Urgell, is turned round: one comes in between the two wells of the stairs and goes through the gates outwards. */
+export async function halls(K, S) {
+  const P = S.parts[0];
+  { const x = 10.4, u0 = 13.9, gate = 17.3, far = 22.2, hall = new Vestibule(K, S, P, { e: 1, id: 'rocafort', rise: 5.56, h: 3.3, look: LOOK, rects: [[-x, u0, x, far], [1.45, .1, 3.3, u0], [3.3, .1, 7.34, 2.62], [-9.44, 8.8, -7.9, u0]], ring: [[-x, far], [x, far], [x, u0], [3.3, u0], [3.3, 2.62], [7.34, 2.62], [7.34, .1], [1.45, .1], [1.45, u0], [-7.9, u0], [-7.9, 8.8], [-9.44, 8.8], [-9.44, u0], [-x, u0]],
+      lamps: [[-9.6, 15.3, 9.6, 15.3], [-8.6, gate + .55, 8.6, gate + .16, 2.13], [-6, 19.6, 9.6, 19.6], [-9.8, 20.6, -7, 20.6], [2.4, .8, 2.4, 13.6], [3.6, 1.3, 7, 1.3], [-8.65, 9.2, -8.65, 13.7]] }), f = q => hall.f(q), column = f(COLUMN), dark = f(DARK), beige = f(LOOK.ways.wall[0][2]), steel = f({ ...STEEL, size: [90, 300] }), tile = f(LOOK.wall[0][2]);
+    hall.flight(1, { x: 5.64, w: 1.65, deep: 2.6, lift: 'right', esc: 'right' }).flight(0, { x: -5.64, w: 1.65, deep: 2.6, lane: { side: 'left', u: 10.2 }, esc: 'right' });
+    hall.exit('E.12301', [x, 19.65], 'right').exit('E.1012301', [x, 15.6], 'right', { inner: [[9.62, 18.8], [9.62, 15.6]] }).exit('E.12302', [-x, 19.4], 'left', { via: [[-17, 13.74], [-13.4, 19.4]] });
+    hall.old(-8.7, gate, 'ddd').old(-3.55, gate, 'tttt').old(3.0, gate, 'dddd').column(-4.6, gate, .33, column).column(2.45, gate, .33, column).pillar(.1, gate - .55, 1.9, gate + .55, steel).pillar(8.55, u0, 8.85, gate + .55, tile).rails([[-x, gate], [-8.76, gate]]).rails([[-5.7, gate], [-4.95, gate]]).rails([[-4.25, gate], [-3.68, gate]]).rails([[-.3, gate], [.1, gate]]).rails([[6.98, gate], [8.55, gate]]);
+    const marks = [...[-8.2, -7.2, -6.25].map(v => [v, 'stop', 'way']), ...[-3.2, -2.4, -1.6, -.8].map(v => [v, 'in', 'stop']), ...[3.5, 4.5, 5.45, 6.45].map(v => [v, 'stop', 'way'])]; hall.over(-x, x, gate, marks, { h: .42 }).beams([15.0, 19.2, 21.2], { f: dark, deep: .34, w: .36 }).beams([-4.6, 2.45], { f: dark, along: true, deep: .22, w: .5, from: u0 });
+    const sh = S.sheet, [north, south] = [hall.bound(1).to, hall.bound(0).to]; hall.hung(ART.down(sh, hall.line, north), 5.64, u0 + .5, 'out', { y: 2.36 }).hung(ART.down(sh, hall.line, south), -5.64, u0 + .5, 'out', { y: 2.36 }).hung(ART.down(sh, hall.line, north, 0, true), 2.4, u0 - .3, 'out', { w: 1.75, h: .25, y: 2.36 }).hung(ART.down(sh, hall.line, south, 0, true), -8.65, u0 - .3, 'out', { w: 1.5, h: .21, y: 2.36 }).hung(ART.led(sh), 0, u0 + .5, 'out', { w: 1.15, h: .3, y: 2.2 });
+    hall.charts(.05, u0, 'out').staffDoor(-1.95, u0, 'out').staffDoor(-3.0, u0, 'out', { w: .9 }).hose(3.65, u0, 'out').hose(-7.6, u0, 'out');
+    hall.cube(-x, 20.7, -1.2, far, 0, hall.h, beige, 'yYZxz').cube(-1.24, 20.7, -1.2, far, 0, hall.h, beige, 'yY').block(-x, 20.7, -1.2, far, 3).staffDoor(-3.6, 20.7, 'in', { color: '#cfc6b0' }).sign(ART.staff(sh), -6.6, 20.7, 'in', { y: .9, w: 2.4, h: 1.27, glow: .6 });
+    hall.sellers(5.3, far, 'in', 2).thing('info', 1.2, far, 'in').thing('plan', 8.2, far, 'in').thing('advert', -.2, far, 'in', 2).hung(LETTERS.out(sh, 'Rocafort - Diputació', 1), 8.2, 19.6, 'left', { w: 2.1, r2: null }).hung(LETTERS.out(sh, 'Rocafort - Sepúlveda', -1), -8.6, 19.4, 'right', { w: 2.1 });
+    hall.guide([[9.9, -19.6], [-9.9, -19.6]]).guide([[5.0, -19.6], [5.0, -(gate + 1.2)]]).guide([[-1.95, -19.6], [-1.95, -(gate + .9)]]).guide([[-9.4, -15.4], [9.2, -15.4]]).guide([[5.25, -15.4], [5.25, -(u0 + .2)]]).guide([[-5.25, -15.4], [-5.25, -(u0 + .2)]]); await hall.done(); }
+  { const x = 7.3, u0 = 10.62, gate = 11.3, far = 15.6, rail = 3.9, hall = new Vestibule(K, S, P, { e: -1, id: 'calabria', rise: 4.74, h: 3.3, look: LOOK, voids: [[-x, 3.1, -rail, u0], [rail, 3.1, x, u0]], rects: [[-x, u0, x, far], [-rail, 3.1, rail, u0], [-x, .2, x, 3.1]], ring: [[-x, far], [x, far], [x, .2], [-x, .2]],
+      lamps: [[-6.8, 13.0, 6.8, 13.0], [-6.8, 14.7, 6.8, 14.7], [-rail, gate - .5, rail, gate - .16, 2.13], [-1.6, 3.4, -1.6, 10], [-6.6, 1.6, 6.6, 1.6]] }), f = q => hall.f(q), column = f(COLUMN), dark = f(DARK), sh = S.sheet;
+    hall.flight(0, { x: -5.61, well: 7.5, esc: 'right', w: 1.68, inner: [[-5.4, 12.9]] }).flight(1, { x: 5.61, well: 7.5, esc: 'right', w: 1.68, inner: [[5.4, 12.9]] }).exit('E.12311', [-x, 1.65], 'left', { inner: [[0, 1.75]] }).exit('E.12312', [x, 1.65], 'right', { inner: [[0, 1.75]] });
+    hall.old(2.6, gate, 'tddddd', { dir: 'in' }).rails([[-rail, 3.1], [-rail, gate], [-3.2, gate]]).rails([[rail, 3.1], [rail, gate], [2.75, gate]]).rails([[-x, 3.1], [-rail, 3.1]]).rails([[rail, 3.1], [x, 3.1]]).column(-1.9, 14.5, .34, column).column(4.3, 14.5, .34, column);
+    hall.over(-x, x, gate, [[2.2, 'in', 'stop'], ...[1.3, .35, -.65, -1.6, -2.6].map(v => [v, 'stop', 'way'])], { h: .42, dir: 'in' }).beams([5.2, 8, 12.2, 13.9], { f: dark, deep: .3, w: .34 }).charts(1.1, far, 'in', { gap: 1.7, y: .8 }).hung(ART.led(sh), 1.1, far - .3, 'in', { w: 1.15, h: .3, y: 2.06 }).hose(-.9, far, 'in').thing('advert', -5.6, far, 'in', 1).thing('advert', -4.1, far, 'in', 4).thing('advert', 4.2, far, 'in', 2).thing('advert', 6.3, far, 'in', 0);
+    hall.sign(ART.down(sh, hall.line, hall.bound(0).to), -x, 12.6, 'right', { w: 1.7, h: .25, y: 1.95 }).sign(ART.down(sh, hall.line, hall.bound(1).to), x, 12.6, 'left', { w: 1.7, h: .25, y: 1.95 });
+    hall.sign(LETTERS.out(sh, 'Calàbria - Sepúlveda', 1), 0, .2, 'out', { w: 2.3, h: .34, y: 1.72 }).sign(LETTERS.out(sh, 'Calàbria - Diputació', -1), 0, .2, 'out', { w: 2.3, h: .34, y: 1.36 }).sign(LETTERS.run(sh, 1), 2.0, .2, 'out', { w: .42, h: .21, y: 1.9 }).staffDoor(2.9, .2, 'out', { color: '#6f7a80' }).thing('advert', 5.0, .2, 'out', 3).thing('advert', -4.6, .2, 'out', 5).sellers(-.6 + rail - 3.4, .2, 'out', 0, { board: false });
+    hall.guide([[0, -1.7], [0, -(gate - 1.2)]]).guide([[-6.8, -1.7], [6.8, -1.7]]).guide([[-5.4, -13], [5.4, -13]]); await hall.done(); }
+}
+
+export async function stage(K, S, P, cut) {
+  const mat = (k, c, o) => S.finishes.add({ kind: k, color: c, ...o }), black = mat(...BLACK), white = mat('panel', '#f0efeb', { joint: '#1a1a1a', size: [900, 98], gap: .6, gloss: .6 }), rib = mat('paint', '#161616', { gloss: .4 }), cream = mat('stone', '#d8cfb9', { joint: '#8d8571', size: [20, 20], gap: .3, gloss: .7 }), silver = mat('metal', '#a3a6a7', { gloss: .7 }), seam = mat('metal', '#6e7172', { gloss: .6 }), grille = mat('paint', '#77797a', { gloss: .4 }), out = LETTERS.out(S.sheet, 'Rocafort', -1), other = LETTERS.out(S.sheet, 'Calàbria', 1);
+  const skirt = a => BEND.map(([d, y]) => [a.W - d, y]);
+  const { st, R } = nave(K, S, P, cut, {
+    h: 5.7, at: 2.42, wire: 4.55, beams: 0, bed: 'ballast', bedColor: '#2b2622', rows: [[-1.15, 2.98, -3.1, .07]], up: .32, amb: [.03, .03, .03], mirror: [[.05, .05, .048], [.2, .2, .19], [.02, .02, .02]],
+    roof: vault({ f: mat('concrete', '#8d8a85', { size: [0, 0] }), from: 2.6, arches: { every: 3.4, w: .05, deep: .02, f: mat('concrete', '#73706b', { size: [0, 0] }) }, more: (s, st, y) => { for (const a of st.sides) duct(s, st, st.X(a, 1.25), 3.95, .45, { f: silver, seam, grille, hang: y }); } }),
+    deck: { field: mat(...DOMED), edge: cream, w: .62, lines: [[.4, .07]], guide: null }, fields: () => Array.from({ length: 14 }, (_, i) => [-41 + i * 6.2, -40.8 + i * 6.2, .62, P.strips[0].x1 - P.strips[0].x0 - .5, cream]),
+    wall: (s, a, L, st) => {
+      for (const [p, q] of L) st.box(s, a, a.W - .5, a.W, 0, .45, p, q, black, 'y');
+      fields(st, a, { wide: 9.1, pier: .75, off: a.d > 0 ? 3 : 6, post: (p, q) => st.box(s, a, a.W - .44, a.W, .45, 2.42, p, q, black, 'yY'), put: (p, q) => { const n = Math.max(1, Math.round((q - p) / 1.3)), w = (q - p) / n; for (let i = 0; i < n; i++) { st.skin(s, a, skirt(a), p + i * w + .03, p + (i + 1) * w - .03, white); st.skin(s, a, BEND.map(([d, y]) => [a.W - d - .012, y]), p + (i + 1) * w - .035, p + (i + 1) * w + .035, rib); } } });
+    },
+    mouth: [{ x: 0, r: 3.25, ys: 1.2, ry: 3.55 }], band: { h: .36, strip: .18, lean: .1, out: .4 }, ends: black, info: a => ({ z: a.d * 6, l: 3.6, deep: .52, top: 2.78, color: '#dcdcd8' }), posters: a => [[a.d > 0 ? 33 : -34, a.d > 0 ? 0 : 3, { w: 1.15, h: 1.7, u: a.W - .46, glow: .7 }]], hoses: a => [a.d * -27], bins: a => [a.d * 24, a.d * -12], signs: () => [[-26, out, other], [22, out, other]], screens: () => [-15, 17], signAt: 1.9 });
+  for (const a of st.sides) { st.sits(a, -40, -8, a.W - .3, .45, 1.1); st.sits(a, 10, 40, a.W - .3, .45, 1.1); }
+  R.solid(s => { for (const a of st.sides) for (const e of [-1, 1]) { const lo = Math.min(st.X(a, .02), st.X(a, .5)), z = e * (st.half - .14); for (const x of [lo + .08, lo + .4]) s.pipe([[x, 0, z], [x, .95, z]], .022, silver); s.pipe([[lo + .08, .95, z], [lo + .24, 1.06, z], [lo + .4, .95, z]], .022, silver); } });
+  await close(st, { inset: .02 });
+}

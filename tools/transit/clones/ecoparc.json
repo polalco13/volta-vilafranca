@@ -1,0 +1,8 @@
+{
+ "platform": {"part": 0, "p": [-2.7, 1.6, 32.6], "yaw": 10, "pitch": 1, "f": 25, "photo": "2022-2.jpg"},
+ "braced": {"part": 0, "p": [-3.0, 1.6, 21.2], "yaw": 14, "pitch": 0, "f": 25, "photo": "2021-3.jpg"},
+ "wall": {"part": 0, "p": [-3.2, 1.6, 9.6], "yaw": 4, "pitch": 1, "f": 25, "photo": "P211201217.jpg"},
+ "open": {"part": 0, "p": [0.6, 1.6, -56], "yaw": 182, "pitch": 9, "f": 25, "photo": "P211201147.jpg"},
+ "hall": {"part": 0, "along": 1, "zone": "h0", "p": [0.3, -6.2, 5.9], "yaw": 180, "pitch": 3, "f": 25, "photo": "P211201165.jpg"},
+ "down": {"part": 0, "along": 1, "zone": "h0", "p": [-0.6, -5.2, -10.4], "yaw": 180, "pitch": -6, "f": 25, "photo": "P211201159.jpg"}
+}

@@ -2,7 +2,7 @@
 import { project } from '../city.js';
 import { H } from '../land.js';
 
-export const NAME = 'Sala Almogàvers', ADDRESS = 'Carrer dels Almogàvers 122';
+export const NAME = 'Razzmatazz', ADDRESS = 'Carrer dels Almogàvers 122';
 /** The building in the land register's numbers, as the cells of the city hold them. */
 const BUILDING = 54780;
 const [ax, az] = project(41.397637, 2.1909421), [bx, bz] = project(41.397821, 2.1911901);

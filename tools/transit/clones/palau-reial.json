@@ -1,0 +1,6 @@
+{ "1": { "part": 0, "p": [5.75, 1.62, 43.2], "yaw": -9, "pitch": 2, "f": 24, "photo": "Barcelona__51970523942_.jpg" },
+  "2": { "part": 0, "p": [5.5, 1.62, 7.5], "yaw": -14, "pitch": 2, "f": 26, "photo": "Unitat_3000_Palau_Reial_2020.jpg" },
+  "3": { "part": 0, "p": [4.4, 1.45, -20], "yaw": 90, "pitch": 2, "f": 36, "photo": "Palau_Reial_Metro_Station_in_2021.01.jpg" },
+  "4": { "part": 0, "p": [-6.5, 1.75, 24], "yaw": 20, "pitch": 4, "f": 28, "photo": "P050511038.jpg" },
+  "5": { "zone": "h0", "p": [3.2, 6.6, 37], "yaw": -26, "pitch": 4, "f": 28, "photo": "P050511016.jpg" },
+  "6": { "part": 0, "p": [7.7, 1.5, 39.6], "yaw": 6, "pitch": 14, "f": 22, "photo": "P050511027.jpg" } }

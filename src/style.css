@@ -26,7 +26,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hint { position: absolute; left: 50%; bottom: 27%; transform: translateX(-50%); background: #14161ad9; padding: 10px 18px; border-radius: 24px; text-align: center; width: max-content; max-width: calc(100vw - 32px) }
 .hint:has(.jetty) { bottom: 10% }
 #ui .hint:has(.metro-stairs) { background: #17191c; border-radius: 6px; box-shadow: inset 5px 0 #e22934; font-size: 17px }
-#ui:has(.tut:not(.off)) .hint:has(.metro-stairs) { opacity: 1 }
+#ui:has(.tut:not(.off)) .hint:has(.metro-stairs, .studio-door) { opacity: 1 }
 .rude .hint { opacity: 0 }
 .hint:has(.tap) { pointer-events: auto; cursor: pointer }
 .hint kbd, .keys kbd { font: 700 14px/1 var(--font-sans); display: inline-block; min-width: 26px; text-align: center; background: var(--paper); color: var(--ink); border-radius: 5px; padding: 6px 7px; margin: 0 2px }

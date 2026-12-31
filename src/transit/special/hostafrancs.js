@@ -1,0 +1,55 @@
+// Hostafrancs, L1, as it stands in June 2026: white shells that bulge like the tunnel and flow into a bench, a pale hood over each platform against a black vault, black granite, and passages of white bevelled tiles.
+import { nave, close, vault, LETTERS } from './clones/l1.js'; import { tidy } from './clones/hall.js'; import { Vestibule, ART } from './clones/l1-halls.js'; import { STEEL } from '../kit/surface.js';
+
+/** The shell from the floor over the seat up to the band: [metres in front of the wall, height]. */
+const SEAT = [[.46, 0], [.5, .1], [.55, .34], [.54, .43], [.48, .46], [.16, .47], [.09, .52]], BACK = [[.09, .52], [.02, .8], [0, 1.15], [.05, 1.6], [.16, 2], [.32, 2.36]], PLAIN = [[.3, 0], [.22, .25], [.09, .52]];
+/** The hood: a wing from the lamps over the band out to the rim and back into the dark. [metres from the wall, height] */
+const HOOD = [[.5, 3.06], [1.2, 3.2], [1.9, 3.36], [2.5, 3.54], [2.8, 3.7], [2.92, 3.9], [2.84, 4.12], [2.55, 4.3], [1.9, 4.42]];
+const GRANITE = { kind: 'granite', color: '#17181a', joint: '#2f3032', size: [90, 60], gap: .15, gloss: 1.5 }, METRO = [{ from: 0, to: .42, kind: 'granite', color: '#9b9891', joint: '#6d6b66', size: [120, 42], gloss: .4 }, { from: .42, to: 2.5, kind: 'tile', color: '#f3f2ed', joint: '#9b9a94', size: [20, 10], gap: .3, gloss: .85, bond: true }];
+
+const BLACK = { kind: 'paint', color: '#101011', gloss: .2 }, UP = [2.2, 9, BLACK], tiled = [...METRO.map(({ from, to, ...m }) => [from, Math.min(to, 2.2), m]), UP];
+/** White bevelled tiles over a plinth of granite, black above them, black granite underfoot. */
+const LOOK = { wall: tiled, floor: { ...GRANITE, color: '#0b0c0d' }, roof: { kind: 'paint', color: '#080808', gloss: .12 }, step: '#2b2b2c' };
+
+export function facts(f) { tidy(f, {}); }
+
+/**
+ * Towards Plaça de Sants a small room with gates for each way in, Moianès and Consell de Cent, on either side of the passage in which the stairs of both platforms end. Towards Espanya the hall of 2007 over the platforms, where one goes through the gates away from the trains,
+ * the stairs to Hospital de Bellvitge in a well and a lift on either hand; eight steps lower the passage over the tracks to the stairs to Fondo, and at its end the third small room, for the way to the market. (Photographs of November 2020 and June 2026.)
+ */
+export async function halls(K, S) {
+  const P = S.parts[0], sh = S.sheet;
+  { const u0 = 12.55, hall = new Vestibule(K, S, P, { e: 1, id: 'oest', rise: 5.8, h: 2.65, look: LOOK, rects: [[-6.9, u0, 6.9, 16], [-6.6, 16, -2, 27.5], [-2.2, 1.6, 2.2, u0]], ring: [[-6.6, 27.5], [-2, 27.5], [-2, 16], [6.9, 16], [6.9, u0], [2.2, u0], [2.2, 1.6], [-2.2, 1.6], [-2.2, u0], [-6.9, u0], [-6.9, 16], [-6.6, 16]], lamps: [[-6.4, 14.3, 6.4, 14.3], [-4.3, 16.4, -4.3, 27], [0, 2, 0, 12.4]] }), door = '#1c1d1f';
+    hall.flight(0, { x: -5.35, w: 1.08, esc: null, inner: [[-5.2, 14.3]] }).flight(1, { x: 5.35, w: 1.08, esc: null, inner: [[5.2, 14.3]] }).exit('E.12121', [-4.3, 27.5], 'out', { via: [[-8.08, 41], [-4.3, 35]], before: [[-4.5, 14.3]] }).exit('E.12131', [0, 1.6], 'in', { via: [[3.9, -12], [0, -7]], before: [[0, 14.3]] });
+    hall.steel(-5.85, 20.2, 3, { lo: .75, hi: 1.09 }).steel(.92, 7, 2, { dir: 'in', lo: 1.28, hi: 1.28 }).sellers(-6.6, 23.6, 'right', 2, { board: false }).sellers(2.2, 4.1, 'left', 2, { board: false }).staffDoor(-6.6, 21.8, 'right', { color: door, w: 1.1, h: 2.3 }).thing('info', -2, 25.6, 'left').thing('info', -2.2, 3.2, 'right');
+    hall.charts(1.5, 16, 'in').sign(LETTERS.out(sh, 'Moianès', 1), 5.0, 16, 'in', { w: 1.6, h: .24, y: 1.86 }).sign(LETTERS.out(sh, 'Consell de Cent', 0), 1.0, u0 - .4, 'out', { w: 1.5, h: .22, y: 2.24, frame: '#101112', deep: .06 }).sign(LETTERS.run(sh, 1), -1.4, 16, 'in', { w: .42, h: .21, y: 1.9 }).thing('plan', -2, 22.6, 'left');
+    hall.guide([[-6.2, -14.3], [6.2, -14.3]]).guide([[-4.4, -14.3], [-4.4, -19]]).guide([[-4.4, -21.4], [-4.4, -27.2]]).guide([[0, -14.3], [0, -8.2]]).guide([[0, -5.8], [0, -1.9]]); await hall.done(); }
+  const u0 = 13.93, south = new Vestibule(K, S, P, { e: -1, id: 'est', rise: 5.6, h: 2.65, look: LOOK, rects: [[-2.2, u0, 7.4, 16.2], [7.4, 12.6, 18.4, 16.2]], ring: [[-2.2, 16.2], [18.4, 16.2], [18.4, 12.6], [7.4, 12.6], [7.4, u0], [-2.2, u0]], lamps: [[-2, 15, 18, 15]] });
+  const x = 6.5, main = new Vestibule(K, S, P, { e: -1, id: 'callao', rise: 7, h: 3.1, look: { ...LOOK, roof: { kind: 'panel', color: '#cfccc4', joint: '#8f8d87', gloss: .35, size: [600, 30] } }, voids: [[-9.8, 4.6, -x, 10.4]], rects: [[-x, -9, x, 10.4], [-9.8, 2.85, -x, 4.6]], ring: [[-9.8, 10.4], [x, 10.4], [x, -9], [-x, -9], [-x, 2.85], [-9.8, 2.85]], lamps: [[-6, -6.6, 6, -6.6, 3.02], [-6, -3.2, 6, -3.2, 3.02], [-6, .9, 6, .9, 3.02], [-6, 4.6, 6, 4.6, 3.02], [-9.4, 8.2, 6, 8.2, 3.02], [-9.6, 5, -9.6, 10.2, 2.1, .8]], amb: [.075, .074, .071], room: [[.17, .165, .155], [.2, .2, .19], [.03, .03, .03]] });
+  south.flight(1, { x: 5.35, deep: 2.6, w: 1.05, room: 1.1, esc: null, lift: 'right', to: main, inner: [[4.9, 15]] }).exit('E.12111', [16.5, 16.2], 'out', { foot: false }).gap([1.5, u0], 1.4).steel(10.6, 15.3, 2, { dir: 'right', lo: .9, hi: .86 }).sellers(13.9, 16.2, 'in', 3, { board: false }).thing('info', 18.4, 14.2, 'left').charts(-2.2, 15, 'right', { gap: 1.1, h: 1.05 }).sign(LETTERS.out(sh, 'Consell de Cent', -1), 3.2, 16.2, 'in', { w: 1.6, h: .24, y: 1.86 }).sign(LETTERS.out(sh, 'Hostafrancs', 1), 5.6, 16.2, 'in', { w: 1.6, h: .24, y: 1.86 }).guide([[1.5, -13.9], [1.5, -15]]).guide([[1.5, -15], [9.3, -15]]).guide([[11.9, -14.5], [16.5, -14.5], [16.5, -16]]); await south.done();
+  const f = q => main.f(q), steel = f({ ...STEEL, size: [120, 300] }), holes = f({ kind: 'panel', color: '#aaa59b', joint: '#6b675f', gloss: .3, size: [60, 90] }), white = f({ kind: 'paint', color: '#d9d9d4', gloss: .4 });
+  main.flight(0, { x: -5.35, deep: 2.6, w: 1.1, room: 1.1, lift: 'left', well: 5.6, path: [[-5.35, 2.6], [-5.35, 13.8], [-8.3, 13.8], [-8.3, 4.6]], inner: [[-5.8, 3.7]] }).exit('E.12101', [-4.3, -9], 'in', { via: [[-20.6, -28.2], [-4.3, -22]] }).exit('E.1012101', [-x, -5.2], 'left', { via: [[-13.45, -5.2]] }).gap([1.5, 10.4], 1.4);
+  main.steel(-.9, -.9, 5, { dir: 'in', hi: .96 }).screen([-.76, -.9], [2.6, -.9]).cube(2.6, -1.3, x, -.5, 0, 2.3, steel, 'y').block(2.6, -1.3, x, -.5, 3).cube(2.6, -1.3, x, -.5, 2.3, 3.1, holes, 'yY').cube(x - .06, -9, x, 10.4, 2.3, 3.1, holes, 'yYX').cube(-x, -9, x, -8.96, 2.2, 3.1, f(BLACK), 'yYz').over(-5.6, -.8, -.9, 'rules', { y: 2.3, h: .26, dir: 'in' });
+  main.rails([[-6.95, 4.6], [-6.95, 10.4]]).rails([[-9.8, 4.6], [-9.5, 4.6]], { glass: false }).sellers(-.4, -9, 'out', 3).thing('info', -2, -9, 'out').on(3.6, -9, 'out', -.45, .45, 0, .3, 2.3, 3.0, white).sign(ART.staff(sh), x, -4.6, 'left', { y: .5, w: 3, h: 1.6, glow: .55 }).easel(ART.notice(sh), 1.6, -2.6, 'in', { r2: ART.journey(sh) });
+  main.sign(ART.down(sh, main.line, main.bound(0).to), -8.2, 10.4, 'in', { w: 1.9, h: .27, y: 1.95 }).hung(ART.down(sh, main.line, main.bound(0).to, 0, true), -5.2, .6, 'out', { w: 1.8, h: .26, y: 2.36, r2: ART.down(sh, main.line, main.bound(0).to, 0, true) }).hung(ART.down(sh, main.line, main.bound(1).to, 0, true), 5.0, .6, 'out', { w: 1.8, h: .26, y: 2.36, r2: ART.down(sh, main.line, main.bound(1).to, 0, true) }).hung(ART.down(sh, main.line, main.bound(1).to), 1.5, 9.9, 'in', { w: 1.9, h: .27, y: 2.4 }).hung(LETTERS.out(sh, 'Consell de Cent', -1), -4.3, -8.4, 'out', { w: 2, h: .3, y: 2.4 });
+  main.guide([[-4.2, 7.4], [-4.2, 2.2]]).guide([[-4.2, .5], [-4.2, -3.7], [5.6, -3.7]]).guide([[1.5, -1.6], [1.5, -10.2]]).guide([[-4.2, 5.2], [-6.2, 5.2]]); await main.done();
+  await main.join(south, [[1.5, 10.4], [1.5, u0]], { w: 1.4, mine: [[1.5, 8.9]], theirs: [[1.5, 15]] });
+}
+
+export async function stage(K, S, P, cut) {
+  const mat = (k, c, o) => S.finishes.add({ kind: k, color: c, ...o }), shell = mat('panel', '#efece3', { joint: '#a5a197', size: [270, 900], gap: .3, gloss: .6 }), hood = mat('panel', '#a9a7a1', { joint: '#6b6a66', size: [120, 900], gap: .4, gloss: .4 }), dark = mat('paint', '#2b2b2e', { gloss: .15 }), plinth = mat('granite', '#9b9891', { joint: '#6d6b66', size: [120, 42], gloss: .4 }), steel = mat('metal', '#a9abab', { gloss: .7 }), west = LETTERS.out(S.sheet, 'Moianès', 1), east = LETTERS.out(S.sheet, 'Consell de Cent', -1);
+  const seats = a => (a.d > 0 ? [[-40, -29], [-27.5, -16.5], [-15, -5], [9, 19.5], [21, 30], [31.5, 40]] : [[-40, -31], [-29.5, -19], [-9, 1.5], [3, 14], [15.5, 26], [27.5, 40]]);
+  const { st, R } = nave(K, S, P, cut, {
+    h: 5.35, at: 2.36, wire: 4.4, beams: 0, bed: 'ballast', bedColor: '#262220', rows: [[-.62, 2.97, -2.3, .12], [-1.72, 3.17, -2.5, .05]], tray: '#8d8c88', trayWide: .1, up: .3, amb: [.032, .031, .03], mirror: [[.05, .05, .048], [.24, .235, .22], [.015, .015, .015]],
+    roof: vault({ f: mat('concrete', '#1d1b1a', { size: [0, 0] }), from: 2.5, arches: { every: 2.8, w: .06, deep: .03, f: mat('concrete', '#2c2927', { size: [0, 0] }) }, more: (s, st) => {
+      for (const a of st.sides) { st.skin(s, a, HOOD.map(([d, y]) => [a.W - d, y]), -st.half, st.half, hood); for (const z of [-26, -4, 18]) s.box(st.X(a, 1.5) - .15, 3.02, z - .18, st.X(a, 1.5) + .15, 3.2, z + .18, dark); }
+    } }),
+    deck: { field: mat(GRANITE.kind, GRANITE.color, GRANITE), w: .72, lines: [[.27, .03], [.38, .03]], guide: [1.2, 1.62] },
+    wall: (s, a, L, st) => { const up = L => L.map(([d, y]) => [a.W - d, y]); for (const [p, q] of L) st.skin(s, a, up(BACK), p, q, shell);
+      const S = seats(a), ends = [-st.half, ...S.flat(), st.half]; for (const [z0, z1] of S) for (const [p, q] of st.left(a, z0, z1, a.mod)) { st.skin(s, a, up(SEAT), p, q, shell); for (const [z, e] of [[p, -1], [q, 1]]) { const c = [st.X(a, a.W), 0, z], k = SEAT.map(([d, y]) => [st.X(a, a.W - d), y, z]); for (let i = 1; i < k.length; i++) { const t = [k[i - 1], k[i]]; s.quad(c, c, ...((e > 0) === (a.d > 0) ? t.reverse() : t), shell); } } }
+      for (let i = 0; i < ends.length; i += 2) for (const [p, q] of st.left(a, ends[i], ends[i + 1], a.mod)) st.skin(s, a, up(PLAIN), p, q, shell); },
+    band: { h: .36, strip: .2, lean: .14, out: .32 }, ends: dark, mouth: [{ x: 0, r: 2.75, ys: 1.2, ry: 3.3 }], info: a => ({ z: a.d > 0 ? 2 : -14, l: 3.6, deep: .5, top: 2.86, color: '#d9d8d2' }), hoses: a => [a.d > 0 ? -28.2 : 26.8], bins: a => [a.d > 0 ? 20.2 : -30.2, a.d * 40.8], signs: () => [[-25, west, east], [16, west, east]], screens: () => [-18, 6, 27], signAt: 1.45 });
+  for (const a of st.sides) for (const [p, q] of seats(a)) for (const [m, n] of st.left(a, p, q, a.mod)) st.sits(a, m, n, a.W - .34, .46, 1);
+  R.solid(s => { for (const a of st.sides) for (const e of [-1, 1]) { const z = e * (st.half - .2), x = st.X(a, .28), arc = Array.from({ length: 9 }, (_, i) => [x - .2 * Math.cos(Math.PI * i / 8), .95 + .16 * Math.sin(Math.PI * i / 8), z]); s.pipe([[x - .2, 0, z], ...arc, [x + .2, 0, z]], .024, steel); st.end(s, a, e, plinth, { y0: 0, y1: .42, z: e * (st.half - .01) }); } });
+  await close(st, { inset: .06 });
+}

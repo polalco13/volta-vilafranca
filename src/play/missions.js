@@ -115,7 +115,7 @@ export class Missions {
     });
     on('landed', e => { if (e.what === 'head' || e.what === 'shoulder') this.complete('pigeon', 'perch'); });
     on('splat', e => { if (e.own && e.on === 'hat') this.complete('pigeon', 'hat'); });
-    on('race', e => { if (e.state === 'done') this.complete('drive', 'race'); });
+    on('race', e => { if (e.state === 'done' && !e.solo) this.complete('drive', 'race'); });
     on('gotaway', () => this.complete('drive', 'escape'));
   }
   complete(mode, id) {

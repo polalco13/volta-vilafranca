@@ -1,5 +1,6 @@
 import { lies } from '../land.js';
 import { ROWS as PALMS } from '../green/seafront.js';
+import { purposeOf } from './_purpose.js';
 
 /** What a pane of the skin is: enamelled glass in four tones, clear glass before an office, the tall glass of the hall, the blue glass of the house next door, and the panels on the roof that make power of the sun. */
 export const PANE = { low: 0, green: 1, pale: 2, white: 3, milk: 4, office: 5, door: 6, hall: 7, blue: 8, sky: 9, dark: 10, sun: 11 };
@@ -51,7 +52,7 @@ vec3 nRoom(vec2 p, vec3 d) {
   if (tall > 0.) { sill = floor(p.y / tall) * tall; lid = sill + 3.25; } else { sill = p.y < 4.1 ? 0. : p.y < 7.9 ? 4.1 : p.y < 11.7 ? 7.9 : p.y < 15.6 ? 11.7 : 15.6; lid = sill + (sill < 1. ? 3.55 : 3.3); }
   vec3 noon = lSky * vec3(.58, .68, .80) * (1. - .96 * uNight), warm = vec3(1., .69, .38);
   if (p.y > lid) return noon * vec3(.20, .24, .25) + warm * uNight * .02;
-  float bay = floor(p.x / 8.5), id = nSeed(vec2(bay, sill * 3. + 11. + floor(tall))), awake = step(.24, id), z = .12, far = 7.4, near = max(max(pane.f.x, pane.f.y), 1e-3), sharp = smoothstep(.5, .12, near);
+  float bay = floor(p.x / 8.5), id = nSeed(vec2(bay, sill * 3. + 11. + floor(tall))), awake = atPlace(${purposeOf('norrsken_house')}, nSeed(vec2(sill, 4.)), id), z = .12, far = 7.4, near = max(max(pane.f.x, pane.f.y), 1e-3), sharp = smoothstep(.5, .12, near);
   float lampOn = mix(.35, awake * (.62 + .5 * fract(id * 7.)), uNight);
   vec3 dir = vec3(d.xy, max(d.z, .06)); float t = far / dir.z; int hit = 0;
   if (dir.y > 1e-3) { float c = (lid - p.y) / dir.y; if (c < t) { t = c; hit = 1; } } else if (dir.y < -1e-3) { float c = (sill - p.y) / dir.y; if (c < t) { t = c; hit = 2; } }

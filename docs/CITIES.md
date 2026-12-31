@@ -153,6 +153,19 @@ Sources do not agree on some years: Casa Estadella is Santiago Güell 1905 in th
 2. Write one line for each house in `cities/vilafranca/fronts/read-<street>.jsonl`. The letters are explained at the top of `tools/fronts.mjs`.
 3. `CITY=vilafranca node tools/fronts.mjs cities/vilafranca/fronts raw/cadastre_bu_08306.zip work/v/world` finds the houses on the map and writes `fronts.json`; `src/facade/styles/vf_read.js` draws them.
 
+## What came with the original in December 2026, and how it is here
+
+| | |
+|---|---|
+| Lights in the windows | by the hours of [LIGHT.md](LIGHT.md), whose survey is of the city of Barcelona. What each building is for comes from the Cadastre and OpenStreetMap: `CITY=vilafranca work/venv/bin/python -I tools/uses.py work/v/osm.pkl work/v/cadastre.pkl cities/vilafranca/data`, again whenever the map has been made anew. How many people and cars are about is still said by `src/vila/pulse.js` |
+| [Ladders](CLIMB.md) | 14, on blank walls with a flat roof behind; most roofs here are tiled. **Invented.** `CITY=vilafranca node tools/ladders.mjs scan a.json`, then `pick a.json`, then `check b.json` |
+| [Food by motorbike](DELIVERY.md) | the kitchens are bars and restaurants of the map; that they deliver, and what they pay, is **invented**. Its wages and the fares of the taxi go into the purse of the town |
+| [The tow truck](PARKING.md) | within 1.1 km of Plaça de la Vila, after three minutes, never during a mission of the story; not in the lanes of the old town, which have no carriageway. The pound on the Llevant estate and its €40 are **invented** |
+| Even streets | `CITY=vilafranca node tools/land-even.mjs`, last of all, after `land-level.mjs`: half of the street points moved less than 13 cm, the most 3.4 m. The railway and its halts stay where they were |
+| Blue zone | none: OpenStreetMap does not say where it is |
+| [Driving the train](TRANSIT.md) | the R4, between Els Monjos, Vilafranca and La Granada |
+| Left in Barcelona | the houses for sale, the tunnel of Lesseps, the measured block of Passeig de Gràcia (`src/passeig/frame.js` puts it out of reach), the gardens of La Font d'en Fargues, Studio OAK, the lap of Montjuïc, the halls of the metro |
+
 ## Bringing in what is new in the original
 
 `git fetch upstream && git merge upstream/main` on a branch of its own. Lines here are long, so git sees conflicts where there are none: cut both sides at `;`, `,` and brackets, merge the pieces with `git merge-file`, and join them again. `src/models/index.js` is written by `node tools/catalogue.mjs`. Then look for what is new and only for Barcelona (shops, rooms, stadiums, films) and put it behind `BCN`.

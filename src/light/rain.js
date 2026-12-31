@@ -19,13 +19,14 @@ export class Rain extends THREE.Mesh {
     }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(at, 3)); g.setAttribute('end', new THREE.BufferAttribute(end, 2)); g.setIndex(new THREE.BufferAttribute(ix, 1));
     super(g, new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { t: U.uTime, night: U.uNight, wet: U.uWet, tall: U.uTall, go: { value: new THREE.Vector3() }, lTown: L.lTown, lMap: L.lMap, lAir: L.lAir },
-      vertexShader: `attribute vec2 end; uniform float t, tall, night, wet; uniform vec3 go; uniform highp sampler2DArray lTown; uniform vec4 lMap, lAir; varying vec2 v; varying vec4 c;
+      transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { t: U.uTime, night: U.uNight, wet: U.uWet, tall: U.uTall, go: { value: new THREE.Vector3() }, lTown: L.lTown, lMap: L.lMap, lAir: L.lAir, roof: { value: new THREE.Vector4(1e3, 1e3, 1e3, 1e3) }, over: { value: new THREE.Vector2() } },
+      vertexShader: `attribute vec2 end; uniform float t, tall, night, wet; uniform vec3 go; uniform highp sampler2DArray lTown; uniform vec4 lMap, lAir, roof; uniform vec2 over; varying vec2 v; varying vec4 c;
         const vec3 B = vec3(${BOX_METRES.map(n => n.toFixed(1)).join()});
         void main() {
           vec3 fall = vec3(1.6, -17. - position.x * 5., 0.), w = mod(position * B + fall * t - cameraPosition, B) - B * .5 + cameraPosition;
           vec4 a = viewMatrix * vec4(w, 1.), b = viewMatrix * vec4(w + (go - fall) * ${SHUTTER_SECONDS.toFixed(5)}, 1.); float near = min(-a.z, -b.z), z = end.y > .5 ? -b.z : -a.z;
-          v = end; c = vec4(0.); if (near < .3) { gl_Position = vec4(0., 0., 2., 1.); return; }
+          vec2 o = w.xz - over; bool dry = abs(dot(o, roof.xy)) < 1. && abs(dot(o, roof.zw)) < 1.;
+          v = end; c = vec4(0.); if (near < .3 || dry) { gl_Position = vec4(0., 0., 2., 1.); return; }
           vec4 p = projectionMatrix * a, q = projectionMatrix * b, r = end.y > .5 ? q : p; float lens = projectionMatrix[1][1], shape = projectionMatrix[0][0] / lens;
           vec2 way = (q.xy / q.w - p.xy / p.w) / vec2(shape, 1.); float l = length(way); way = l > 1e-5 ? way / l : vec2(0., 1.);
           float dots = ${DROP_METRES} * lens * tall * .5 / z, wide = max(dots, 1.8); r.xy += vec2(-way.y * shape, way.x) * end.x * wide / tall * r.w; gl_Position = r;
@@ -43,6 +44,11 @@ export class Rain extends THREE.Mesh {
         }`,
     }));
     this.frustumCulled = false; this.renderOrder = 20; this.eye = null;
+  }
+  /** No rain falls on this rectangle, a house one can walk into: its middle and the middles of two neighbouring sides, each [x, z]. Without them it rains everywhere. */
+  shelter(m, a, b) {
+    const { roof, over } = this.material.uniforms; if (!m) { roof.value.setScalar(1e3); return; }
+    const axis = p => { const x = p[0] - m[0], z = p[1] - m[1], q = x * x + z * z; return [x / q, z / q]; }; over.value.set(...m); roof.value.set(...axis(a), ...axis(b));
   }
   /** Notes how fast the eye moves. A leap to another place does not count as a movement. */
   follow(eye, dt) {

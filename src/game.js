@@ -12,7 +12,7 @@ import { single } from './kit.js';
 import { Modernista, STOPS, RIDE } from './modernista.js';
 import { fare, bill, hours, metered } from './play/fare.js'; import { DAY } from './play/day.js'; import { hire, mine } from './hire/brands.js';
 export const BELLS = 30;
-const DULL = new Set(['tree_pit', 'gutter_litter', 'steam_vent', 'fallen_leaves', 'shrub', 'hire_cyclist', 'moto_guardia']), pictured = m => m && !['treasure', 'food'].includes(m.kind) && !DULL.has(m.id); // nobody photographs a drain, or stops for the police to do it
+const DULL = new Set(['tree_pit', 'gutter_litter', 'steam_vent', 'fallen_leaves', 'shrub', 'hire_cyclist', 'moto_guardia']), pictured = m => m && m.album !== false && !['treasure', 'food'].includes(m.kind) && !DULL.has(m.id); // nobody photographs a drain, or stops for the police to do it
 export const ALBUM = () => Object.values(CAT).map(m => m.meta).filter(m => m.kind !== 'landmark' || (m.city || 'barcelona') === CITY).filter(pictured);
 const medal = (t, par) => t <= par ? 3 : t <= par * 1.3 ? 2 : t <= par * 1.7 ? 1 : 0;
 export const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`, km = m => (Math.max(0, m) / 1000).toFixed(1);

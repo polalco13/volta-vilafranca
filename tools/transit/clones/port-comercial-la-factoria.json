@@ -1,0 +1,8 @@
+{
+ "platform": {"part": 0, "p": [2.6, 1.6, 28.6], "yaw": -20, "pitch": 1, "f": 25, "photo": "2022-1.jpg"},
+ "columns": {"part": 0, "p": [0.1, 1.6, -28.2], "yaw": 0, "pitch": 2, "f": 25, "photo": "P211201255.jpg"},
+ "open": {"part": 0, "p": [-0.8, 1.6, 53], "yaw": 10, "pitch": 12, "f": 25, "photo": "P211201276.jpg"},
+ "stairs": {"part": 0, "p": [2.5, 1.6, -31], "yaw": 170, "pitch": 0, "f": 25, "photo": "P211201252.jpg"},
+ "hall": {"part": 0, "along": 1, "zone": "h0", "p": [-0.4, -6.2, -0.2], "yaw": 178, "pitch": 3, "f": 25, "photo": "P211201292.jpg"},
+ "lift": {"part": 0, "along": 1, "zone": "h0", "p": [-4.2, -6.2, 1.8], "yaw": 22, "pitch": 3, "f": 25, "photo": "P211201291.jpg"}
+}

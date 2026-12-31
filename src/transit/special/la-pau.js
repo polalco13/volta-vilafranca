@@ -1,0 +1,48 @@
+// La Pau: L2 lies under a vault as high as a church, between canopies of dark red iron whose lamps shine up at the concrete; L4 beside it is a meadow of long glazed tiles. From the one hall a broad stair between two escalators comes down to a landing: straight on to L4, one flight further down to L2.
+import { clone } from './clones/platform.js'; import { dressing, DIM } from './clones/halls.js'; import { plan } from './clones/x.js';
+const HONEY = { kind: 'stone', color: '#c0a878', joint: '#8f7b55', gloss: 1.35, size: [40, 40], gap: .15 }, SALMON = { kind: 'stone', color: '#b37d6e', joint: '#7d5247', gloss: .6, size: [60, 40], gap: .25 }, OXIDE = { kind: 'paint', color: '#6d1b17', gloss: .4 }, DARK = { kind: 'concrete', color: '#3b3a38', size: [120, 280], gloss: .05 }, GUIDE = { kind: 'stone', color: '#a9b0b6', joint: '#6a7077', gloss: .5, size: [6, 40], gap: 1 };
+
+async function l2(b) {
+  const S = b.sides, H = b.half, over = S.map(q => b.at(q, { r: 1.55 }));
+  b.light([...over.map(x => [x, 3.12, -1.7, .12]), ...S.map(q => [b.at(q, { w: .3 }), 2.95, -.9, .12]), ...S.map((q, i) => [b.at(q, { r: 2.2 }), 5.2, 1.7, i ? .95 : .2])], { amb: [.05, .047, .043], room: [.1, .24, .1], high: 10.4 });
+  await b.floor({ main: HONEY, edge: .62, grooves: [.24, .5], guide: [1.5, 1.95], edgeFin: { kind: 'stone', color: '#cfc3a6', joint: '#94875f', gloss: .8, size: [60, 62], gap: .2 }, guideFin: GUIDE }); await b.track({ bed: 'slab', mids: false });
+  const V = { x0: b.P.X0 - .3, x1: b.P.X1 + .3, spring: 5.2, top: 10.3, pow: 2.1 }; await b.vault({ ...V, f: { kind: 'concrete', color: '#aa9d88', size: [500, 140], gloss: .08 }, n: 26 }); await b.arches({ ...V, every: 5, w: .16, deep: .06, f: { kind: 'concrete', color: '#8f8472', size: [0, 0] } });
+  const plain = (e, i) => { e.layers([[0, 2.3, SALMON]]); if (i % 3 === 0) e.plan(.6, .75).help(3.2); else if (i % 3 === 1) e.poster(1.2, .32, 1.25, 1.75, i, { d: .12 }); else e.fire(.6).bag(2.6); }, seat = e => { e.layers([[0, 2.3, SALMON]]).box(.3, e.w - .3, .42, .47, .08, .52, 'dull').sits(.4, e.w - .4, .3, .47); for (const u of [.7, e.w / 2, e.w - .7]) e.box(u - .04, u + .04, 0, .42, .14, .44, 'black', 'yY'); };
+  for (const q of S) { await b.bays(q, [[4.4, plain], [5.2, seat]]); await b.wall(b.at(q, { w: -.02 }), [[2.3, 5.5, DARK]], -q.wall); await b.band(q, { y: 2.3, h: .36, d: .06, tilt: .06, top: .18, color: '#86277f', lit: .3 }); }
+  await b.room(s => { const red = b.fin(OXIDE), black = b.fin({ kind: 'paint', color: '#241312', gloss: .3 }), flood = b.fin({ kind: 'glow', color: '#fff2d8', glow: 10 });
+    for (const q of S) { const w = b.at(q, { w: 1.15 }), r = b.at(q, { r: .9 }), t = b.at(q, { w: 0 }); for (let z = -H + 3; z < H - 1; z += 6) { s.box(w - .09, 0, z - .09, w + .09, 3.5, z + .09, red, 'yY'); for (const [a, y0, c, y1] of [[t, 3.5, r, 3.35], [t, 4.35, r, 3.75], [w, 3.5, w, 4.2], [r, 3.35, r, 3.75]]) s.rod([a, y0, z], [c, y1, z], .05, black, 5); for (let i = 0; i < 5; i++) { const a = t + (r - t) * i / 5, c = t + (r - t) * (i + 1) / 5, up = x => 4.35 - .6 * (x - t) / (r - t), lo = x => 3.5 - .15 * (x - t) / (r - t); s.rod([a, i % 2 ? up(a) : lo(a), z], [c, i % 2 ? lo(c) : up(c), z], .03, black, 4); } const f = b.at(q, { r: 1.7 }); s.box(f - .16, 4.1, z - .12, f + .16, 4.32, z + .12, black, 'Y'); s.floor(f - .14, z - .1, f + .14, z + .1, 4.325, flood); }
+      for (const [x, y] of [[r, 3.35], [r, 3.75], [w, 3.5], [w, 4.2]]) s.rod([x, y, H - .5], [x, y, .5 - H], .035, black, 5); }
+    for (let z = -H + 10; z < H; z += 20) { for (const x of [-.55, .55]) s.rod([x, -1.36, z], [x * 2.6, 9.4, z], .05, black, 5); for (let y = 0; y < 9; y += 1.5) { const a = .55 + 1.43 * (y + 1.36) / 10.8, c = .55 + 1.43 * (y + 2.86) / 10.8; s.rod([-a, y, z], [c, y + 1.5, z], .03, black, 4); s.rod([a, y, z], [-c, y + 1.5, z], .03, black, 4); s.rod([-a, y, z], [a, y, z], .03, black, 4); } } });
+  await b.lamps(over.map(x => [x, 3.12, .09]), { tray: 'tray', rod: false }); await b.lamps(S.map(q => [b.at(q, { w: .3 }), 2.92, .06]), { tray: 'black', rod: false }); const keep = b.crown; b.crown = () => 5.4; await b.wire({ y: 4.35, arm: 1.1, r: .05, every: 10 }); await b.signs({ y: 2.62, x: 2.1 }); b.crown = keep; await b.ends({ f: SALMON, top: 10.4, mouth: 4.6, over: DARK });
+}
+
+/** Long tiles in five greens, laid like bricks and mixed as grass is, greyer towards the top. */
+const meadow = (g, w, h) => { let a = 19; const r = () => (a = (a * 16807 + 7) % 2147483647) / 2147483647, C = ['#85812f', '#9a953a', '#b9b341', '#6f6c2d', '#a5a04f']; g.fillStyle = '#4f4d26'; g.fillRect(0, 0, w, h); const n = 23, t = h / n, l = t * 3; for (let j = 0; j < n; j++) for (let x = j % 2 ? -l / 2 : 0; x < w; x += l) { g.fillStyle = j < 4 && r() < .7 ? '#7d7a6c' : C[r() * 5 | 0]; g.fillRect(x + .8, j * t + .8, l - 1.6, t - 1.6); g.fillStyle = 'rgba(255,255,220,.10)'; g.fillRect(x + .8, j * t + .8, l - 1.6, 1.6); } };
+async function l4(b) {
+  const S = b.sides; b.light([...S.map(q => [b.at(q, { r: .35 }), 2.95, -1.75, .04]), ...S.map(q => [b.at(q, { w: .32 }), 2.86, -1.15, .06])], { amb: [.042, .042, .041], room: [.04, .18, .08], high: 5.2 });
+  await b.floor({ main: { kind: 'terrazzo', color: '#a0957f', joint: '#7d745f', gloss: 1.1, size: [40, 40], gap: .15 }, edge: .24, grooves: [], guide: [1.65, 2.1], middle: null, edgeFin: { kind: 'stone', color: '#cbc4b2', joint: '#8d8672', gloss: .5, size: [60, 24], gap: .2 }, guideFin: { ...GUIDE, color: '#cbc3ae', joint: '#5d574a' } });
+  await b.room(s => { const p = b.fin({ kind: 'tactile', color: '#77797a', size: [5, 5], gloss: .4 }); for (const q of S) { const x = b.at(q, { r: .24 }), y = b.at(q, { r: 1.05 }); s.floor(Math.min(x, y), -b.half, Math.max(x, y), b.half, .004, p); } }); await b.track({ bed: 'slab', mids: false });
+  await b.ceiling(5.2, { kind: 'concrete', color: '#4d4b47', size: [240, 0] }, { beams: { every: 5, h: .45, w: .35, f: { kind: 'concrete', color: '#3a3936', size: [0, 0] } } });
+  const green = e => { const r = e.b.P.sheet.put('meadow', 720, 276, meadow); for (let u = 0; u < e.w - .01; u += 6) { const w = Math.min(6, e.w - u); e.pic([r[0], r[1], r[0] + (r[2] - r[0]) * w / 6, r[3]], u, 0, w, 2.3, .01, .06); } return e; }, stone = e => e.layers([[0, 2.3, { kind: 'stone', color: '#b9aa94', joint: '#83775f', gloss: .5, size: [60, 60], gap: .2 }]], .03), bench = e => green(e).box(1, e.w - 1, .4, .48, .06, .56, { kind: 'stone', color: '#c4b793', joint: '#c4b793', gloss: .5, size: [400, 400] }).box(1.6, 1.8, 0, .4, .12, .45, 'black', 'yY').box(e.w - 1.8, e.w - 1.6, 0, .4, .12, .45, 'black', 'yY').sits(1.1, e.w - 1.1, .32, .48), info = (e, i) => { green(e); if (i % 3 === 0) e.plan(1, .75).help(4); else e.poster(1.5, .3, 1.25, 1.75, i, { d: .12 }).fire(4); };
+  for (const q of S) { await b.bays(q, [[7.4, bench], [1, stone], [6.2, info], [1, stone]]); await b.wall(b.at(q, { w: 0 }), [[2.3, 5.2, 'black']], -q.wall, { k: .35 }); await b.band(q, { y: 2.3, h: .34, d: .1, tilt: .14, top: .2, color: '#eda50c', ink: '#15130c', lit: .28 }); }
+  await b.room(s => { const c = b.fin({ kind: 'concrete', color: '#4a4844', size: [0, 0] }); for (const q of S) for (let z = -b.half + 2.5; z < b.half; z += 5) { const x = b.at(q, { w: 0 }), y = b.at(q, { w: .4 }); s.box(Math.min(x, y), 2.9, z - .2, Math.max(x, y), 5.2, z + .2, c, 'yY'); } });
+  await b.lamps(S.map(q => [b.at(q, { r: .35 }), 2.95, .1]), { tray: 'tray', posts: 2.6 }); await b.lamps(S.map(q => [b.at(q, { w: .32 }), 2.88, .07]), { tray: 'black', rod: false }); await b.pipes(S.flatMap(q => [[b.at(q, { r: 1.3 }), 3.5, .05, 'dull'], [b.at(q, { r: 1.6 }), 3.5, .03, 'iron']])); await b.wire({ y: 4.1, every: 7, arm: .5, r: .045 }); await b.ends({ f: { kind: 'concrete', color: '#55534e', size: [120, 120] }, top: 5.3, mouth: 3.8 }); await b.signs({ y: 2.46, x: 1.7 });
+}
+export const platform = clone((b, part) => (part.line === 'L2' ? l2 : l4)(b));
+
+const WALL = [{ from: 0, to: 3.4, ...SALMON }], GRID = { kind: 'panel', color: '#2a211a', joint: '#0b0806', gloss: .2, size: [15, 15], gap: 3 };
+/** The far track of L4 is no longer in the timetable: trains turn on this one. */
+export function facts(f) { const [a, b] = f.parts; a.high = 10.4; Object.assign(b, { high: 5.2, twin: -3.5, platform: [3.4, 3.4] }); for (const h of f.halls) Object.assign(h, { light: { ...DIM, amb: [.06, .058, .054] }, ceiling: GRID, floor: HONEY, wall: WALL, wide: 12, gates: 7, gateAt: .35 }); }
+/** Square lamps set in the brown grid. */
+const squares = (k, d, fin) => { const g = fin({ kind: 'glow', color: '#fff8ec', glow: 4.5 }); for (let x = d.x0 + 1.6; x < d.x1 - 1; x += 3.4) for (let z = -1.4; z > 1 - d.Lh; z -= 2.8) k.ceil(x, z - .6, x + .6, z, d.y + d.hh - .01, g); };
+export const dress = dressing({ '*': { more: squares } });
+
+/** Out of the south ends of L2 one flight up to the landing, level with L4 and open to it; from there the broad stair to the hall. */
+export const halls = plan({
+  look: { wall: WALL, floor: HONEY, roof: GRID, step: '#a08a5e' },
+  rooms: { mig: { at: [3001.6, -4055], dir: 160.5, size: [16.4, 5], y: ['L4', 0], high: 3.2 }, dalt: { at: [3006.3, -4041.9], dir: 160.5, size: [9, 2.6], y: -4.4, high: 2.85 }, guipuscoa: { hall: true, at: [3001.9, -4036.4], dir: 160.5, y: -4.4 } },
+  ways: [
+    { from: { part: 'L2', at: [2992.2, -4066], end: true }, to: 'mig:back:5.3', w: 1.9, esc: true, lead: .3 }, { from: { part: 'L2', at: [3002.2, -4069.5], end: true }, to: 'mig:back:-5.3', w: 1.9, esc: true, lead: .3 },
+    { from: 'mig:right:0', to: { part: 'L4', at: [2981.3, -4043.9], end: true }, w: 1.2 }, { from: 'mig:far:0', to: 'dalt:back:0', w: 3.2, esc: 2, lead: .3 }, { from: 'dalt:far', to: 'guipuscoa', w: 1.5 },
+  ],
+});

@@ -1,0 +1,45 @@
+{
+ "hall": {
+  "photo": "P131023016.jpg",
+  "hall": "h0",
+  "f": 22,
+  "far": 2,
+  "back": true
+ },
+ "gates": {
+  "photo": "P131023012.jpg",
+  "hall": "h0",
+  "f": 22,
+  "far": 6
+ },
+ "narrow": {
+  "photo": "P131023023.jpg",
+  "walk": 0,
+  "s": 11.5,
+  "back": true,
+  "pitch": -16,
+  "f": 24
+ },
+ "p13": {
+  "photo": "cm-Gràcia_metro_station_in_Barcelona_platform_3.jpg",
+  "part": 0,
+  "p": [
+   -2,
+   1.6,
+   -20
+  ],
+  "yaw": 0,
+  "f": 24
+ },
+ "p24": {
+  "photo": "cm-Gràcia_station_in_Barcelona.jpg",
+  "part": 1,
+  "p": [
+   0.9,
+   1.6,
+   10
+  ],
+  "yaw": 180,
+  "f": 24
+ }
+}

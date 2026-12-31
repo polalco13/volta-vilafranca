@@ -1,0 +1,414 @@
+{
+  "sources": {
+    "20a": {
+      "file": "p20/Passeig_de_Gràcia_20.jpg",
+      "title": "Passeig de Gràcia 20.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3APasseig_de_Gr%C3%A0cia_20.jpg",
+      "date": "2015-03-19",
+      "author": "Xavier Badia Castellà",
+      "licence": "CC BY-SA 3.0",
+      "camera": {
+        "s": 59.49,
+        "t": -9.51,
+        "above_sea": 24.59,
+        "yaw": 48.21,
+        "pitch": 12.82,
+        "fov": 29.5
+      },
+      "note": "The picture was squeezed by about 5 % in height when its author straightened it; the camera belongs to a copy stretched back by 1.05."
+    },
+    "20b": {
+      "file": "p20/028_Edifici_al_pg._de_Gràcia_20_Barcelona_.jpg",
+      "title": "028 Edifici al pg. de Gràcia, 20 (Barcelona).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3A028_Edifici_al_pg._de_Gr%C3%A0cia%2C_20_%28Barcelona%29.jpg",
+      "date": "2016-01-01 17:22:51",
+      "author": "Enric",
+      "licence": "CC BY-SA 4.0",
+      "camera": {
+        "s": 58.34,
+        "t": 13.66,
+        "above_sea": 24.98,
+        "yaw": 45.78,
+        "pitch": 18.41,
+        "fov": 59.06
+      }
+    },
+    "20c": {
+      "file": "p20/BCN_Passeig_de_Gràcia_20.jpg",
+      "title": "BCN Passeig de Gràcia, 20.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ABCN_Passeig_de_Gr%C3%A0cia%2C_20.jpg",
+      "date": "2017-03-09 16:22:32",
+      "author": "Jordiferrer",
+      "licence": "CC BY-SA 4.0",
+      "camera": {
+        "s": 65.74,
+        "t": 12.06,
+        "above_sea": 25.11,
+        "yaw": 62.3,
+        "pitch": 26.01,
+        "fov": 67.37
+      }
+    },
+    "20d": {
+      "file": "p20/029_Edifici_al_pg._de_Gràcia_20_Barcelona_balcó_i_fanal.jpg",
+      "title": "029 Edifici al pg. de Gràcia, 20 (Barcelona), balcó i fanal.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3A029_Edifici_al_pg._de_Gr%C3%A0cia%2C_20_%28Barcelona%29%2C_balc%C3%B3_i_fanal.jpg",
+      "date": "2016-01-01 17:23:04",
+      "author": "Enric",
+      "licence": "CC BY-SA 4.0"
+    },
+    "20e": {
+      "file": "p20/Passeig_de_Gràcia_20.detall_inicials..jpg",
+      "title": "Passeig de Gràcia 20.detall inicials..jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3APasseig_de_Gr%C3%A0cia_20.detall_inicials..jpg",
+      "date": "2015-04-07",
+      "author": "Xavier Badia Castellà",
+      "licence": "CC BY-SA 3.0"
+    },
+    "20f": {
+      "file": "p20/Consolat_de_Panamà_a_Barcelona_01.jpg",
+      "title": "Consolat de Panamà a Barcelona 01.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AConsolat_de_Panam%C3%A0_a_Barcelona_01.jpg",
+      "date": "2017-03-09 16:23:54",
+      "author": "Jordiferrer",
+      "licence": "CC BY-SA 4.0"
+    },
+    "20g": {
+      "file": "p20/Consolat_de_Panamà_a_Barcelona_02.jpg",
+      "title": "Consolat de Panamà a Barcelona 02.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AConsolat_de_Panam%C3%A0_a_Barcelona_02.jpg",
+      "date": "2017-03-09 16:23:17",
+      "author": "Jordiferrer",
+      "licence": "CC BY-SA 4.0"
+    },
+    "20h": {
+      "file": "p20/Passeig_de_Gràcia_20.vestíbul..jpg",
+      "title": "Passeig de Gràcia 20.vestíbul..jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3APasseig_de_Gr%C3%A0cia_20.vest%C3%ADbul..jpg",
+      "date": "2013-10-09",
+      "author": "Xavier Badia Castellà",
+      "licence": "CC BY-SA 3.0"
+    },
+    "20i": {
+      "url": "https://ovc.catastro.meh.es (front photograph of plot 0526614)",
+      "file": "cadastre/0526614.jpg",
+      "date": "about 2014 to 2017",
+      "licence": "Dirección General del Catastro",
+      "camera": {
+        "s": 58.78,
+        "t": 17.95,
+        "above_sea": 25.82,
+        "yaw": 50.4,
+        "pitch": 30.74,
+        "fov": 91.34
+      },
+      "note": "The only picture with the awnings rolled up."
+    },
+    "20j": {
+      "url": "https://ovc.catastro.meh.es (front photograph of plot 0526615, house 22)",
+      "file": "cadastre/0526615.jpg",
+      "date": "about 2014 to 2017",
+      "licence": "Dirección General del Catastro",
+      "note": "Kept aside. Its camera was solved for house 22 without any point of house 20; used only for the last comparison."
+    },
+    "20k": {
+      "url": "https://www.openstreetmap.org/node/11359951185",
+      "date": "edited 2023-11-18",
+      "licence": "ODbL",
+      "note": "BEL, shop=clothes, at s 64.5. No other shop is mapped on this front."
+    },
+    "20l": {
+      "url": "https://belycia.com/es/",
+      "date": "read on 2026-12-30",
+      "licence": "not stated; looked at, not copied",
+      "note": "The shop gives Passeig de Gràcia 20 as its address."
+    },
+    "20m": {
+      "url": "https://belycia.com/img/cms/Home/portada.jpg",
+      "date": "file of 2025-04-03",
+      "licence": "not stated; looked at, not copied",
+      "note": "The sales room. Which of the two fronts it lies behind is not said."
+    }
+  },
+  "plot": {
+    "name": "Passeig de Gràcia 20",
+    "model": "src/models/passeig_gracia_20.js",
+    "shop": "src/stores/bel.js",
+    "front": [
+      50.63,
+      67.29
+    ],
+    "width": 16.66,
+    "pavement_above_sea": 23.471,
+    "facts": [
+      {
+        "what": "five bays at -6.57, -3.68, -0.10, 3.47 and 6.51 m from the middle; floors at 4.80, 9.30, 13.16, 16.65 and 20.13 m; low top storey; cornice at 26.2 m, parapet piers at 27.2 m",
+        "grade": "B",
+        "sources": [
+          "20a",
+          "20b",
+          "20c",
+          "20i",
+          "lidar"
+        ]
+      },
+      {
+        "what": "a stone bay window at each end of the first floor, about 1.05 m deep, with five glazed faces, a carved band and a stone parapet on top",
+        "grade": "B",
+        "sources": [
+          "20a",
+          "20c",
+          "20i"
+        ]
+      },
+      {
+        "what": "stone parapet of the first floor: 13 + 19 + 13 balusters, sundials on its piers, the middle part standing forward",
+        "grade": "A",
+        "sources": [
+          "20a",
+          "20b",
+          "20d"
+        ]
+      },
+      {
+        "what": "depth of the balconies: 0.76 to 0.92 m on the first floor, 0.55 to 0.74 m on the second, 0.42 to 0.50 m above",
+        "grade": "C",
+        "sources": [
+          "20a",
+          "20b",
+          "20c"
+        ],
+        "note": "the cameras fix depths to about 0.2 m only"
+      },
+      {
+        "what": "stone balcony with 18 balusters in the middle of the second floor, iron balconies beside it, a grey timber gallery on the right-hand bay",
+        "grade": "A",
+        "sources": [
+          "20a",
+          "20b",
+          "20c"
+        ]
+      },
+      {
+        "what": "one iron balcony with 14 or 15 cast balusters before each window of the third to fifth floor",
+        "grade": "B",
+        "sources": [
+          "20a",
+          "20b",
+          "20c"
+        ]
+      },
+      {
+        "what": "position of the shutters and curtains",
+        "grade": "C",
+        "sources": [
+          "20a",
+          "20b"
+        ],
+        "note": "as in 2015 and 2016; it changes from day to day"
+      },
+      {
+        "what": "two cooling units on the middle balcony of the third floor",
+        "grade": "C",
+        "sources": [
+          "20a",
+          "20b",
+          "20c"
+        ],
+        "note": "seen from 2015 to 2017"
+      },
+      {
+        "what": "top storey: three segment-headed windows on the right and two on the left",
+        "grade": "B",
+        "sources": [
+          "20c",
+          "20i"
+        ]
+      },
+      {
+        "what": "top storey: third arched window on the left, and the two plain windows in the middle",
+        "grade": "C",
+        "sources": [
+          "20c"
+        ],
+        "note": "hidden by the plane tree; the third is taken from the right-hand group"
+      },
+      {
+        "what": "house door: iron leaves with scrolls, the light above, studs, frieze and keystone with the initials",
+        "grade": "A",
+        "sources": [
+          "20e",
+          "20f"
+        ]
+      },
+      {
+        "what": "wall in courses of 0.305 m with fine joints; pilasters and end strips of cushioned blocks with open joints of about 3 cm",
+        "grade": "A",
+        "sources": [
+          "20a",
+          "20b",
+          "20d"
+        ],
+        "note": "height of the courses measured on the pilasters; the upright joints of the wall are placed by rule"
+      },
+      {
+        "what": "door consoles of two hanging acanthus leaves, consoles under the balconies with a leaf or rows of pearls",
+        "grade": "B",
+        "sources": [
+          "20d",
+          "20e",
+          "20f"
+        ]
+      },
+      {
+        "what": "dark scalloped number plate with white figures on the right pier of the door",
+        "grade": "A",
+        "sources": [
+          "20b"
+        ]
+      },
+      {
+        "what": "dark brown openwork of brick between the parapet piers, above the projecting eave",
+        "grade": "B",
+        "sources": [
+          "20c"
+        ],
+        "note": "seen through branches; earlier drawn bright red"
+      },
+      {
+        "what": "plates of the consulate of Panama and of the practices on the door",
+        "grade": "B",
+        "sources": [
+          "20f",
+          "20g"
+        ],
+        "note": "as in March 2017; the consulate was still mapped here on 18 November 2023; small print is drawn as lines"
+      },
+      {
+        "what": "ground floor heights",
+        "grade": "C",
+        "sources": [
+          "20a",
+          "20b",
+          "20c"
+        ],
+        "note": "the solved cameras set the pavement 0.25 m higher than the LiDAR; heights below 4.4 m were brought down by that much"
+      },
+      {
+        "what": "storey set back on the roof, light wells, lift house: places and heights",
+        "grade": "B",
+        "sources": [
+          "lidar",
+          "map"
+        ]
+      },
+      {
+        "what": "windows of the set-back storey and the plain back and party walls",
+        "grade": "D",
+        "note": "no photograph found"
+      },
+      {
+        "what": "Bel y Cía in September 2024",
+        "grade": "B",
+        "sources": [
+          "20k",
+          "20l",
+          "20m"
+        ],
+        "note": "mapped in November 2023 and still at this address in 2026; no photograph of that month found"
+      },
+      {
+        "what": "Bel y Cía on both sides of the house door",
+        "grade": "B",
+        "sources": [
+          "20a",
+          "20b",
+          "20c",
+          "20i",
+          "20k"
+        ],
+        "note": "both fronts from 2015 to 2017; no later sign of another shop on the right"
+      },
+      {
+        "what": "fronts of the shop: navy awnings with gold letters, white shopfront with 1842 in lozenges, recessed entrance on the left",
+        "grade": "C",
+        "sources": [
+          "20a",
+          "20b",
+          "20c",
+          "20i"
+        ],
+        "note": "form of 2015 to 2017, taken over for 2024"
+      },
+      {
+        "what": "sales room: dark shelves, cream panels, brass chandeliers, round seat, tables",
+        "grade": "B",
+        "sources": [
+          "20m"
+        ],
+        "note": "furniture seen, its places in the plan inferred; the same room style is used on both sides"
+      },
+      {
+        "what": "goods in the show windows",
+        "grade": "C",
+        "sources": [
+          "20b",
+          "20i"
+        ]
+      }
+    ],
+    "roof": [
+      {
+        "what": "roofs at 26.2, 29.3, 32.2, 29.25 and 26.15 m",
+        "grade": "A",
+        "sources": [
+          "ortho",
+          "lidar"
+        ]
+      },
+      {
+        "what": "garden with winding path and hedges, greenhouse with a gable at 31 m",
+        "grade": "A",
+        "sources": [
+          "ortho",
+          "ortho24",
+          "lidar"
+        ],
+        "note": "kinds of plants not known"
+      },
+      {
+        "what": "beige and white canopies",
+        "grade": "B",
+        "sources": [
+          "ortho",
+          "ortho24",
+          "lidar"
+        ]
+      },
+      {
+        "what": "lift house with a steel frame, air conditioners",
+        "grade": "B",
+        "sources": [
+          "ortho",
+          "ortho24",
+          "lidar"
+        ]
+      },
+      {
+        "what": "tables on the lowest terrace",
+        "grade": "C",
+        "sources": [
+          "ortho24"
+        ]
+      },
+      {
+        "what": "parapets, thin railings, antennas and the look of the walls between the roofs",
+        "grade": "C",
+        "sources": [
+          "ortho"
+        ],
+        "note": "their run is read from shadows on the orthophotograph; heights of 0.3 to 1 m, profiles and colours of the walls are inferred"
+      }
+    ]
+  }
+}

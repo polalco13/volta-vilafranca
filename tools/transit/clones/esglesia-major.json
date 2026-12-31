@@ -1,0 +1,12 @@
+{
+ "1": {"part": 0, "p": [2.6, 1.62, 30], "yaw": -2, "pitch": 1, "f": 24, "photo": "2019-4.jpg"},
+ "2": {"part": 1, "p": [-2.9, 1.62, 30], "yaw": 14, "pitch": 4, "f": 24, "photo": "P091214224.jpg"},
+ "m1": {"zone": "w0", "along": true, "part": 0, "p": [30.74, 5.45, -9], "yaw": 270, "pitch": 6, "f": 24, "photo": "2025-3.jpg"},
+ "m2": {"zone": "w0", "along": true, "part": 0, "p": [25.74, 5.45, -9], "yaw": 95, "pitch": 55, "f": 20, "photo": "P091214197.jpg"},
+ "u1": {"zone": "a1", "along": true, "part": 0, "p": [7.24, 7.1, -7], "yaw": 92, "pitch": 3, "f": 24, "photo": "P091214191.jpg"},
+ "l1": {"zone": "a0", "along": true, "part": 0, "p": [12.24, 1.6, -12], "yaw": 260, "pitch": 2, "f": 24, "photo": "P091214194.jpg"},
+ "h1": {"zone": "h0", "along": true, "part": 0, "p": [23.74, 52.72, -12], "yaw": 110, "pitch": 6, "f": 24, "photo": "P091214218.jpg"},
+ "h2": {"zone": "h0", "along": true, "part": 0, "p": [29.74, 52.72, 16], "yaw": 30, "pitch": 4, "f": 24, "photo": "P091214213.jpg"},
+ "t1": {"zone": "h0", "along": true, "part": 0, "p": [30.74, 52.72, 8], "yaw": 130, "pitch": 4, "f": 24, "photo": "P091214202.jpg"},
+ "t2": {"zone": "t0", "along": true, "part": 0, "p": [38.24, 52.72, 13.4], "yaw": 88, "pitch": 4, "f": 24, "photo": "P091214203.jpg"}
+}

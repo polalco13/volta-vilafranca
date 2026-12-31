@@ -13,10 +13,15 @@ const W = { z0: -1.66, z1: 3.14, g: .3, r: .165, n: 22 };     // the flight: fir
 // Name and place of every station near the ride (OpenStreetMap). Each copy finds the nearest and shows its name.
 const STATIONS = !BCN ? Array(40).fill(['Vilafranca del Penedès', 41.34439, 1.7031]) : [['Hostafrancs', 41.3752, 2.1434], ['Camp de l’Arpa', 41.4147, 2.1810], ['Drassanes', 41.3767, 2.1758], ['Fontana', 41.4021, 2.1530], ['Hospital Clínic', 41.3882, 2.1505], ['Plaça del Centre', 41.3818, 2.1356], ['Tarragona', 41.3784, 2.1454], ['Vallcarca', 41.4119, 2.1445], ['Girona', 41.3950, 2.1710], ['Universitat', 41.3852, 2.1641], ['Sant Antoni', 41.3798, 2.1633], ['Arc de Triomf', 41.3921, 2.1809], ['Verdaguer', 41.3995, 2.1677], ['Diagonal', 41.3952, 2.1594], ['Provença', 41.3929, 2.1580], ['Plaça de Sants', 41.3755, 2.1366], ['Espanya', 41.3753, 2.1505], ['Rocafort', 41.3792, 2.1546], ['Gràcia', 41.3992, 2.1525], ['Sagrada Família', 41.4040, 2.1745], ['Catalunya', 41.3871, 2.1696], ['Liceu', 41.3814, 2.1731], ['Sants Estació', 41.3807, 2.1407], ['Poble Sec', 41.3750, 2.1606], ['Lesseps', 41.4062, 2.1500], ['Monumental', 41.4005, 2.1795], ['Encants', 41.4071, 2.1825], ['Bac de Roda', 41.4149, 2.1951], ['Urquinaona', 41.3889, 2.1739], ['Jaume I', 41.3840, 2.1787], ['Barceloneta', 41.3821, 2.1855], ['Ciutadella | Vila Olímpica', 41.3879, 2.1936], ['Bogatell', 41.3951, 2.1920], ['Llacuna', 41.3994, 2.1976], ['Poblenou', 41.4036, 2.2033], ['Clot', 41.4102, 2.1868], ['Tetuan', 41.3948, 2.1755], ['Sant Pau | Dos de Maig', 41.4107, 2.1760], ['Sant Gervasi', 41.4011, 2.1471], ['Muntaner', 41.3987, 2.1428], ['Joanic', 41.4063, 2.1632], ['Alfons X', 41.4121, 2.1655], ['Urgell', 41.3825, 2.1589], ['Marina', 41.3950, 2.1863], ['Glòries', 41.4022, 2.1875], ['Paral·lel', 41.3749, 2.1693], ['Passeig de Gràcia', 41.3903, 2.1672], ['Entença', 41.3844, 2.1455]];
 
-let well;                                                   // one shared material for every copy
-function wellMaterial(k) {
-  if (well) return well; const f = v => v.toFixed(4);
-  well = new k.THREE.MeshStandardMaterial({ roughness: 1, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }); well.userData.noShadow = true; well.name = 'stairwell';
+const wells = new Map();                                    // one shared material for every copy
+/**
+ * The painted steps for a flat card in the pavement: x across, steps down along +z, 0 where the model stands.
+ * flight: measures as W, half: half the width. walls: [height, colour below, colour above] in linear light instead of white tiles. lit: hand rails that shine. Other measures need a name of their own.
+ */
+export const wellMaterial = (k, { name = 'metro-stairwell', flight = W, half = IN, walls, lit } = {}) => paintedWell(k, name, flight, half, walls, lit);
+function paintedWell(k, name, W, half, walls, lit) {
+  if (wells.has(name)) return wells.get(name); const f = v => v.toFixed(4), rgb = c => `vec3(${c.map(f)})`, tiled = 'line < .2 ? vec3(.09) : line > 1.5 && line < 1.62 ? g : vec3(.66, .66, .63); c = tiles(H.zy, c, v)';
+  const well = new k.THREE.MeshStandardMaterial({ roughness: 1, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }); well.userData.noShadow = true; well.name = 'stairwell';
   well.onBeforeCompile = s => {
     s.uniforms.uNight = k.U.uNight; s.uniforms.uGone = GONE;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vQ, vEye; varying vec2 vMid;').replace('#include <begin_vertex>', `#include <begin_vertex>
@@ -27,7 +32,7 @@ function wellMaterial(k) {
       vMid = mm[3].xz; vQ = position; vEye = (inverse(mm) * vec4(cameraPosition, 1.)).xyz;`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
       varying vec3 vQ, vEye; uniform float uNight; vec3 lampLit;
-      const float HW = ${f(IN)}, Z0 = ${f(W.z0)}, Z1 = ${f(W.z1)}, G = ${f(W.g)}, R = ${f(W.r)}, DEEP = ${f(W.r * W.n)}, LINT = .36, END = 7.8; uniform vec4 uGone; varying vec2 vMid;
+      const float HW = ${f(half)}, Z0 = ${f(W.z0)}, Z1 = ${f(W.z1)}, G = ${f(W.g)}, R = ${f(W.r)}, DEEP = ${f(W.r * W.n)}, LINT = .36, END = ${f(W.z1 + 4.66)}, SIDE = ${f(half - .11)}; uniform vec4 uGone; varying vec2 vMid;
       float h2(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
       vec3 tiles(vec2 q, vec3 c, float v) { float row = floor(q.y / .076); vec2 u = vec2(q.x / .152 + mod(row, 2.) * .5, q.y / .076), e = fract(u); float j = min(min(e.x, 1. - e.x) * 2., min(e.y, 1. - e.y)); c *= 1. + (h2(floor(u)) - .5) * .22 * v; return mix(c, c * .45 + .02, (1. - smoothstep(.03, .09, j)) * .5 * v); }
       vec3 look(vec3 P, vec3 D, float away) {
@@ -40,23 +45,23 @@ function wellMaterial(k) {
           if (D.z < 0.) { a = (Z0 + i * G - P.z) / D.z; float y = D.y * a; if (a < t && a > 0. && y <= -i * R && y >= -(i + 1.) * R) { t = a; kind = 3.; id = i; } }
         }
         vec3 rn = vec3(0.); float bend = Z0 + G * ${W.n}.;                                              // handrails, carried on from the real ones
-        for (float i = 0.; i < 4.; i++) { float s = mod(i, 2.) * 2. - 1.; bool flat_ = i > 1.; vec3 ax = flat_ ? vec3(0., 0., 1.) : normalize(vec3(0., -R, G)), o = P - (flat_ ? vec3(s * .85, .9 - DEEP, bend) : vec3(s * .85, .9, Z0)); vec3 d = D - ax * dot(D, ax), m = o - ax * dot(o, ax); float A = dot(d, d), B = dot(d, m), C = dot(m, m) - .024 * .024, q = B * B - A * C; if (q > 0.) { a = (-B - sqrt(q)) / A; float z = P.z + D.z * a; if (a > 0. && a < t && (flat_ ? z >= bend && z < bend + 3. : z < bend)) { t = a; kind = 6.; rn = normalize(m + d * a); } } }
+        for (float i = 0.; i < 4.; i++) { float s = mod(i, 2.) * 2. - 1.; bool flat_ = i > 1.; vec3 ax = flat_ ? vec3(0., 0., 1.) : normalize(vec3(0., -R, G)), o = P - (flat_ ? vec3(s * SIDE, .9 - DEEP, bend) : vec3(s * SIDE, .9, Z0)); vec3 d = D - ax * dot(D, ax), m = o - ax * dot(o, ax); float A = dot(d, d), B = dot(d, m), C = dot(m, m) - .024 * .024, q = B * B - A * C; if (q > 0.) { a = (-B - sqrt(q)) / A; float z = P.z + D.z * a; if (a > 0. && a < t && (flat_ ? z >= bend && z < bend + 3. : z < bend)) { t = a; kind = 6.; rn = normalize(m + d * a); } } }
         vec3 H = P + D * t, c, n; float line = H.y + max(0., min(H.z, Z0 + G * ${W.n}.) - Z0) * R / G, v = 1. - smoothstep(7., 20., away + t), inside = smoothstep(Z1 - .3, Z1 + .5, H.z);
-        if (kind == 1.) { n = vec3(-sign(D.x), 0., 0.); vec3 g = vec3(.42, .02, .03); c = line < .2 ? vec3(.09) : line > 1.5 && line < 1.62 ? g : vec3(.66, .66, .63); c = tiles(H.zy, c, v); }
+        if (kind == 1.) { n = vec3(-sign(D.x), 0., 0.); vec3 g = vec3(.42, .02, .03); c = ${walls ? `line < ${f(walls[0])} ? ${rgb(walls[1])} : ${rgb(walls[2])}` : tiled}; }
         else if (kind == 2.) { n = vec3(0., 1., 0.); c = vec3(.21, .208, .2) * (.8 + .4 * h2(floor(H.xz * 60.)) * v); if (id > 90.) { vec2 u = H.xz / .3, w = abs(fract(u) - .5); c = (mod(floor(u.x) + floor(u.y), 2.) < .5 ? vec3(.3, .295, .28) : vec3(.27, .265, .25)) * (1. - .4 * smoothstep(.47, .5, max(w.x, w.y)) * v); } else { float e = (id + 1.) * G - (H.z - Z0); c = mix(c, vec3(.5, .4, .06), smoothstep(.045, .035, e)); c *= .55 + .45 * smoothstep(0., .1, H.z - Z0 - id * G); } c *= .6 + .4 * smoothstep(0., .22, HW - abs(H.x)); }
         else if (kind == 3.) { n = vec3(0., 0., 1.); c = vec3(.1, .098, .092) * (.7 + .3 * smoothstep(0., .1, H.y + (id + 1.) * R)); }
         else if (kind == 6.) { n = rn; c = vec3(.5, .52, .53); }
         else { n = vec3(0., 0., -1.); c = tiles(H.xy, kind == 5. && abs(H.y + DEEP - 1.56) < .06 ? vec3(.42, .02, .03) : vec3(.66, .66, .63), v); if (kind == 4. && H.y < -LINT + .05) c = vec3(.05); }
         float open = exp(H.y * .62) * (1. - inside) * (kind == 2. ? 1. : .72); open *= .72 + .28 * smoothstep(0., .5, HW + .12 - abs(H.x)) ;
-        vec3 l = vec3(0.); for (float i = 0.; i < 3.; i++) { vec3 q = vec3(0., -LINT - .12, 3.75 + i * 1.5) - H; float d = dot(q, q); l += max(dot(n, q) / sqrt(d), .12) / (d + .35); }
+        vec3 l = vec3(0.); for (float i = 0.; i < 3.; i++) { vec3 q = vec3(0., -LINT - .12, ${f(W.z1 + .61)} + i * 1.5) - H; float d = dot(q, q); l += max(dot(n, q) / sqrt(d), .12) / (d + .35); }
         if (kind == 4.) l *= .15;
         lampLit = c * l * vec3(1., .93, .8) * mix(1.5, .5, uNight) + c * vec3(1., .92, .78) * .16 * uNight * exp(H.y * .2);
-        return c * open;
+${lit ? '        if (kind == 6. && n.y < .2) lampLit += vec3(1.5, .72, .16);\n' : ''}        return c * open;
       }`).replace('#include <color_fragment>', '#include <color_fragment>\nif (uGone.w > .5 && distance(vMid, uGone.xy) < uGone.z) discard; diffuseColor.rgb = look(vec3(vQ.x, 0., vQ.z), normalize(vQ - vEye), distance(vQ, vEye));')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance = lampLit;')
       .replace('#include <opaque_fragment>', 'outgoingLight = reflectedLight.indirectDiffuse * 1.5 + totalEmissiveRadiance;\n#include <opaque_fragment>');  // no sun or railing shadows on the card: they would give it away
   };
-  well.customProgramCacheKey = () => 'metro-stairwell'; return well;
+  well.customProgramCacheKey = () => name; wells.set(name, well); return well;
 }
 
 

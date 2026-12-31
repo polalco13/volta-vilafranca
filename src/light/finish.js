@@ -16,8 +16,8 @@ export const MOOD = new THREE.Vector4(0, 0, 0, 0);
 const GLOW_HEIGHTS = [675, 337, 168, 84, 42, 21];
 const HF = THREE.HalfFloatType, NEAREST = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter };
 
-/** The look of the hour; the sky sets it. open: how far deep shade is opened, 0 not at all. level: 0 low, 1 medium, 2 high. near: her own hands and bars lie closer than the eye is looking, so they are a little soft; asked for anew each frame (src/feel.js). air: how thickly sunshine hangs in the air. mist: how much mist lies under the trees of the woods (mist.js). shutter: ms it stays open, 0 for the standard exposure, negative to disable motion blur; asked for anew each frame (src/drive/view.js). */
-export const LOOK = { con: 1.2, sat: 1.15, cool: 0, warm: 0, bloom: .05, key: .3, near: 0, open: 1, level: 2, air: 1, mist: 0, shutter: 0 };
+/** The look of the hour; the sky sets it. open: how far deep shade is opened, 0 not at all. level: 0 low, 1 medium, 2 high. near: her own hands and bars lie closer than the eye is looking, so they are a little soft; asked for anew each frame (src/feel.js). air: how thickly sunshine hangs in the air. mist: how much mist lies under the trees of the woods (mist.js). shutter: ms it stays open, 0 for the standard exposure, negative to disable motion blur; asked for anew each frame (src/drive/view.js). gain: how much longer the picture is exposed than the hour asks for, for rooms that are open to the street (src/linus/index.js). */
+export const LOOK = { con: 1.2, sat: 1.15, cool: 0, warm: 0, bloom: .05, key: .3, near: 0, open: 1, level: 2, air: 1, mist: 0, shutter: 0, gain: 1 };
 
 /** Lays corner shade, contact shadows, mirrors and lit air over the scene. A material's alpha says how much of its light comes from all round (the only light that corner shade takes away); below nought it brings a shade of its own. Smoke pulls the mirror below nought: no contact shadow lies on it. Writes light, and in a what the next step asks for: a note() for the memory (kept), else whether it is sky. */
 const compose = () => pass({ tC: v(null), tF: v(null), tA: v(null), tM: v(null), tS: v(null), tD: v(null), res: v2(), nf: v2(), ao: v(1), gloss: v(0), air: v(0), wet: v(0), night: U.uNight, kept: v(0) }, `uniform float kept; ${NOTE}
@@ -96,7 +96,7 @@ export class Finish {
   }
   /** high: how far the eye is above the street. */
   picture(scene, camera, ex, high) {
-    LOOK.level = this.level; const nice = this.ao, wet = U.uWet.value > .3, all = this.warm; this.world(scene, camera); const { rt, half, inner, outer, motion } = this, [color, face, go] = rt.textures, depth = rt.depthTexture, t = Math.tan(camera.fov * Math.PI / 360), P = (this.P ??= new THREE.Vector4()).set(t * camera.aspect, t, 0, 0), full = this.level > 1 || all, tick = this.remembers ? motion.frame % 32 : this.sliver;
+    LOOK.level = this.level; ex *= this.look.gain; const nice = this.ao, wet = U.uWet.value > .3, all = this.warm; this.world(scene, camera); const { rt, half, inner, outer, motion } = this, [color, face, go] = rt.textures, depth = rt.depthTexture, t = Math.tan(camera.fov * Math.PI / 360), P = (this.P ??= new THREE.Vector4()).set(t * camera.aspect, t, 0, 0), full = this.level > 1 || all, tick = this.remembers ? motion.frame % 32 : this.sliver;
     const gloss = nice && (full || wet), sun = L.lSun.value, mist = this.look.mist * Math.min(1, Math.max(0, (45 - high) / 30)), clouded = mist > 0 && misty(camera.position.x, camera.position.z), air = nice && full && !this.paint && high < 150 && (sun.w > .1 || clouded) || all, nf = (this.nf ??= new THREE.Vector2()).set(camera.near, camera.far), up = (this.above ??= new THREE.Vector3()).set(0, 1, 0).transformDirection(camera.matrixWorldInverse);
     if (nice || all) {
       this.draw(this.mZ, this.z, { tD: depth, nf }); const d = (this.d ??= new THREE.Vector3()).set(sun.x, sun.y, sun.z).transformDirection(camera.matrixWorldInverse);

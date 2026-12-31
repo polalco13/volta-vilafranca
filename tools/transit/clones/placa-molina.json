@@ -1,0 +1,8 @@
+{
+ "via1": {"photo": "fgc-IMG_3237.jpg", "p": [4.9, 1.6, 81], "yaw": -22, "pitch": 3, "f": 20},
+ "yellow": {"photo": "fgc-P101020005.jpg", "p": [5.0, 1.6, 36], "yaw": 160, "pitch": 3, "f": 20},
+ "tube": {"photo": "fgc-P101020012.jpg", "zone": "h4", "along": true, "p": [8.4, 1.6, 35.6], "yaw": 180, "pitch": 0, "f": 22},
+ "under": {"photo": "fgc-P101020073.jpg", "zone": "h5s0", "along": true, "p": [8.6, -3.87, 46.7], "yaw": -94, "pitch": 0, "f": 22},
+ "gates": {"photo": "fgc-P101020028.jpg", "zone": "h1", "along": true, "p": [14.6, 1.6, 55.8], "yaw": -40, "pitch": 0, "f": 20},
+ "corner": {"photo": "fgc-P101020070.jpg", "zone": "h9", "p": [-18.9, -3.87, 44.4], "yaw": 84, "pitch": 0, "f": 20}
+}

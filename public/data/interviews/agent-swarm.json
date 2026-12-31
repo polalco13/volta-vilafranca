@@ -1,0 +1,437 @@
+{
+ "id": "agent-swarm",
+ "name": "Agent Swarm",
+ "seen": "2026-12-31",
+ "site": "https://agent-swarm.dev/",
+ "room": "loft",
+ "gift": "mug",
+ "facts": [
+  "A lead agent takes requests from Slack, GitHub, email and other places and hands them to specialised workers (README on GitHub)",
+  "The workers run in containers of their own and share one memory (README on GitHub)",
+  "Some steps wait until a person has approved them (README on GitHub)",
+  "Open source under the MIT licence; made by Desplega Labs (github.com/desplega-ai/agent-swarm)"
+ ],
+ "slots": {
+  "product": "the lead agent",
+  "customer": "a bicycle workshop in Gràcia",
+  "customers": "small teams",
+  "mishap": "two agents do the same job and thank each other for it"
+ },
+ "people": {
+  "a": {
+   "name": "Ivet Torrebruna",
+   "title": "Decides who does what",
+   "voice": {
+    "gender": "f",
+    "age": 35,
+    "accent": "Sants",
+    "mood": "calm, dry, counts on her fingers"
+   }
+  },
+  "b": {
+   "name": "Blai Montcortès",
+   "title": "Reads what the agents wrote at night",
+   "voice": {
+    "gender": "m",
+    "age": 29,
+    "accent": "Lleida",
+    "mood": "sleepy, warm, notices everything"
+   }
+  }
+ },
+ "receptionist": {
+  "gender": "f",
+  "name": "Remei"
+ },
+ "posters": [
+  "Who has this one?",
+  "Write it down",
+  "Ask before you send"
+ ],
+ "board": "Who is doing what?",
+ "goals": [],
+ "hints": [
+  {
+   "id": "h_list",
+   "where": "desk",
+   "text": "Remei has a list of who waters the plant. Four names, four ticks, all from this morning. The plant is standing in a small lake."
+  },
+  {
+   "id": "h_send",
+   "where": "poster",
+   "text": "\"Ask before you send.\" Below it, in Ivet's handwriting: \"Reading: go on. Writing a draft: go on. Sending it to four hundred people: come and find me.\""
+  },
+  {
+   "id": "h_twice",
+   "where": "demo",
+   "text": "Two lines on the screen, one below the other. \"09:02, worker 3: I will order the brake pads.\" \"09:02, worker 5: I will order the brake pads.\" Blai has drawn a heart between them, and a question mark."
+  },
+  {
+   "id": "h_note",
+   "where": "bar",
+   "text": "At the bar somebody says: \"One of the agents left a note for the next one. 'The printer lies.' Nobody knows what happened. But since then nobody has believed the printer.\""
+  }
+ ],
+ "hello": {
+  "nodes": {
+   "q": {
+    "who": "b",
+    "say": "Good morning. I am reading what they did last night. Forty-one jobs done, one refused. It says: \"This is not a job, this is a wish.\" Sit down. What would you have refused last night?",
+    "do": "laugh",
+    "shot": "two",
+    "options": [
+     {
+      "text": "The second helping. Everything after that was a wish, too.",
+      "tone": "funny",
+      "add": {
+       "fit": 7
+      },
+      "sets": "laughed",
+      "then": "helping"
+     },
+     {
+      "text": "Nothing, and that is my trouble. I say yes, and at midnight I find out what to.",
+      "tone": "honest",
+      "add": {
+       "fit": 5,
+       "craft": 2
+      },
+      "then": "midnight"
+     },
+     {
+      "text": "I would rather know who sent the wish. Did anybody ask them what they meant?",
+      "tone": "bold",
+      "add": {
+       "nerve": 6,
+       "craft": 2
+      },
+      "then": "sender"
+     },
+     {
+      "text": "I never refuse work.",
+      "tone": "safe",
+      "add": {
+       "nerve": -3,
+       "fit": -2
+      },
+      "then": "never"
+     }
+    ]
+   },
+   "helping": {
+    "who": "a",
+    "say": "Blai had three. He has been talking about it since eight o'clock.",
+    "do": "laugh",
+    "shot": "close"
+   },
+   "midnight": {
+    "who": "a",
+    "say": "Then you know why we write down what \"finished\" means before anybody begins.",
+    "do": "nod",
+    "shot": "close"
+   },
+   "sender": {
+    "who": "b",
+    "say": "It was me. \"Make everything nicer.\" I was tired. It was right to refuse.",
+    "do": "laugh",
+    "shot": "close"
+   },
+   "never": {
+    "who": "b",
+    "say": "Then last night's machine has something on you.",
+    "do": "think",
+    "shot": "close"
+   }
+  }
+ },
+ "case": {
+  "goal": {
+   "text": "Find out why the box came twice",
+   "flag": "owner"
+  },
+  "nodes": {
+   "q": {
+    "who": "a",
+    "say": "A bicycle workshop. Five agents, one shared list. On Monday the brake pads run low, and on Tuesday two boxes arrive. Both agents did good work. The owner wants to switch one of them off. What do we do?",
+    "do": "point",
+    "shot": "screen",
+    "seconds": 20,
+    "options": [
+     {
+      "text": "Look at the moment before. Both saw the job, and nobody had put a name on it. First a name, then the work.",
+      "tone": "honest",
+      "add": {
+       "craft": 9,
+       "fit": 3
+      },
+      "sets": "owner",
+      "then": "name"
+     },
+     {
+      "text": "Both wrote at 09:02. Taking a job has to be one step that only one of them can win. The other one reads on.",
+      "tone": "bold",
+      "secret": "h_twice",
+      "add": {
+       "craft": 11,
+       "nerve": 1
+      },
+      "sets": [
+       "owner",
+       "homework"
+      ],
+      "then": "step"
+     },
+     {
+      "text": "Switch one off, as the owner wishes.",
+      "tone": "safe",
+      "add": {
+       "craft": -5,
+       "nerve": -1
+      },
+      "then": "off"
+     },
+     {
+      "text": "Add a sixth agent that watches the other five.",
+      "tone": "bluff",
+      "add": {
+       "craft": -4,
+       "fit": -3
+      },
+      "then": "sixth"
+     }
+    ]
+   },
+   "name": {
+    "who": "a",
+    "say": "A name on it. At my mother's it was a magnet on the fridge. Whoever had the magnet bought the milk. We never had two milks.",
+    "do": "nod",
+    "shot": "close"
+   },
+   "step": {
+    "who": "b",
+    "say": "You read my screen! Yes. One wins, the other finds something else to do. The heart is because they were so polite about it.",
+    "do": "nod",
+    "shot": "close"
+   },
+   "off": {
+    "who": "a",
+    "say": "Then there are four, and on Wednesday two of those order a pump.",
+    "do": "coffee",
+    "shot": "close"
+   },
+   "sixth": {
+    "who": "b",
+    "say": "We tried that at home, with my aunts. Now there are three boxes, and a report about them.",
+    "do": "frown",
+    "shot": "close"
+   }
+  }
+ },
+ "doubt": {
+  "nodes": {
+   "q": {
+    "who": "b",
+    "say": "In the morning I read what they did, and it is good. Then I think: I used to do that. My father repairs lifts. He asked me: \"And what do you do, when they do it?\" I said I had a meeting. What would you have said?",
+    "do": "think",
+    "shot": "close",
+    "options": [
+     {
+      "text": "That you decide what is worth doing, and that your name is under it when it goes wrong.",
+      "tone": "honest",
+      "add": {
+       "fit": 5,
+       "craft": 5
+      },
+      "then": "under"
+     },
+     {
+      "text": "That there are things they may not do without you. And I would show him the list, so that it is not just a sentence.",
+      "tone": "bold",
+      "secret": "h_send",
+      "add": {
+       "nerve": 7,
+       "craft": 3
+      },
+      "sets": "homework",
+      "then": "list"
+     },
+     {
+      "text": "That technology always creates new opportunities.",
+      "tone": "safe",
+      "add": {
+       "nerve": -3,
+       "fit": -4
+      },
+      "then": "technology"
+     },
+     {
+      "text": "Ask him who pushes the button in the lift.",
+      "tone": "funny",
+      "add": {
+       "fit": 7
+      },
+      "sets": "laughed",
+      "then": "button"
+     }
+    ]
+   },
+   "under": {
+    "who": "b",
+    "say": "He signs, too. On a small card inside every lift, where nobody looks. He would like that answer.",
+    "do": "nod",
+    "shot": "close"
+   },
+   "list": {
+    "who": "a",
+    "say": "He came by and read it. Then he asked why \"delete\" was not on it. It has been on it since that afternoon.",
+    "do": "nod",
+    "shot": "close"
+   },
+   "technology": {
+    "who": "b",
+    "say": "He would have taken the stairs.",
+    "do": "coffee",
+    "shot": "close"
+   },
+   "button": {
+    "who": "b",
+    "say": "He would laugh for a week. And then he would explain the button to you. Bring time.",
+    "do": "laugh",
+    "shot": "close"
+   }
+  }
+ },
+ "yours": {
+  "nodes": {
+   "q": {
+    "who": "a",
+    "say": "Your turn. Ask what you like. Blai writes it down, then the next one who sits there does not have to begin again.",
+    "do": "sit",
+    "shot": "two",
+    "options": [
+     {
+      "text": "When all of them agree and they are all wrong: who notices?",
+      "tone": "bold",
+      "add": {
+       "craft": 5,
+       "nerve": 5
+      },
+      "sets": "asked",
+      "then": "agree"
+     },
+     {
+      "text": "What did the printer do?",
+      "tone": "funny",
+      "secret": "h_note",
+      "add": {
+       "fit": 8
+      },
+      "sets": [
+       "asked",
+       "homework",
+       "laughed"
+      ],
+      "then": "printer"
+     },
+     {
+      "text": "May I take the plant home? Four people have watered it today.",
+      "tone": "honest",
+      "secret": "h_list",
+      "add": {
+       "fit": 7,
+       "craft": 2
+      },
+      "sets": [
+       "asked",
+       "homework"
+      ],
+      "then": "plant"
+     },
+     {
+      "text": "The code is open. What was the best thing that a stranger ever sent you?",
+      "tone": "honest",
+      "add": {
+       "fit": 5,
+       "craft": 2
+      },
+      "sets": "asked",
+      "then": "stranger"
+     },
+     {
+      "text": "No, everything is clear, thank you.",
+      "tone": "safe",
+      "add": {
+       "nerve": -6,
+       "fit": -1
+      },
+      "then": "clear"
+     }
+    ]
+   },
+   "agree": {
+    "who": "b",
+    "say": "Me, at seven in the morning, with coffee. It is not a good answer. It is the reason why there is a second chair at my table.",
+    "do": "nod",
+    "shot": "close"
+   },
+   "printer": {
+    "who": "a",
+    "say": "It said \"finished\". There was no paper in it. Since then \"finished\" is not enough for us, we want to see the page.",
+    "do": "laugh",
+    "shot": "close"
+   },
+   "plant": {
+    "who": "a",
+    "say": "Everybody saw the job, nobody saw the tick. We make the cure for that. Take the plant. Please.",
+    "do": "laugh",
+    "shot": "close"
+   },
+   "stranger": {
+    "who": "b",
+    "say": "One missing comma. With a letter, half a page long, about how sorry he was to bother us. I have kept the letter.",
+    "do": "nod",
+    "shot": "close"
+   },
+   "clear": {
+    "who": "a",
+    "say": "Everything? Blai, write that down. That has never happened here.",
+    "do": "think",
+    "shot": "close"
+   }
+  }
+ },
+ "hired": [
+  {
+   "who": "a",
+   "say": "There is a job on the list: \"Find somebody for the second chair.\" I am putting your name on it. Then nobody else can take it."
+  },
+  {
+   "who": "b",
+   "say": "And I am ticking it off. ... No, wait. First you say yes, then I tick. I have learnt that from the printer."
+  }
+ ],
+ "failed": {
+  "craft": {
+   "who": "a",
+   "say": "It is a no. Two boxes arrived, and you looked at the boxes. I would have liked you to look at the minute before. Try it at home with the milk. Then come back.",
+   "why": "They liked you, but you did not find out why the box came twice."
+  },
+  "fit": {
+   "who": "b",
+   "say": "No, I am sorry. You know a lot about the machines. But there is a man with a bicycle workshop and a father with a lift in this story, and you never asked about either of them.",
+   "why": "They believe that you can do the work. They missed an eye for the people around it."
+  },
+  "nerve": {
+   "who": "a",
+   "say": "It is a no. The owner said \"switch it off\", and you were already looking for the switch. Here somebody has to say: wait. That is most of the work. Come back when you have practised it.",
+   "why": "You suspected that the owner was wrong, and you kept it to yourself."
+  }
+ },
+ "open": [
+  "software",
+  "data",
+  "product"
+ ],
+ "jobs": [],
+ "color": "#a0710e"
+}

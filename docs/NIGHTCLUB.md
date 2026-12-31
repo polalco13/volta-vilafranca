@@ -1,6 +1,6 @@
-# The nightclub · Sala Almogàvers
+# The nightclub · Razzmatazz
 
-A club in an old industrial building at Carrer dels Almogàvers 122, Poblenou (41.39773, 2.19107). Find it on the map (**M**) by its name, or by "nightclub" or "discoteca". The door is open at any hour; the queue stands there after dark.
+Razzmatazz, a club in an old industrial building at Carrer dels Almogàvers 122, Poblenou (41.39773, 2.19107). Find it on the map (**M**) by its name, or by "nightclub" or "discoteca". The door is open at any hour; the queue stands there after dark.
 
 ![The hall](nightclub-look.webp)
 
@@ -29,6 +29,6 @@ The people are the street crowd's own bodies, grown-ups only, borrowed while one
 
 ## What is real and what is invented
 
-The place, the outline of the building, the light ground floor with a glass wall above it and the general layout of a big hall with balcony and side bar follow the building that stands there. The name, the signs, the drinks, all other details and the song are invented. The hall is larger than the real plot behind the front.
+The name, the place, the outline of the building, the light ground floor with a glass wall above it and the general layout of a big hall with balcony and side bar follow the building that stands there. The drawing of the signs, the drinks, all other details and the song are invented. The club has no part in this game. The hall is larger than the real plot behind the front.
 
 The dances are from the [Microsoft Rocketbox library](https://github.com/microsoft/Microsoft-Rocketbox) (MIT). To bake them again the tool needs an avatar of that library as FBX and the clips in the small format described at its top.

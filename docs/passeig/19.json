@@ -1,0 +1,402 @@
+{
+ "sources": {
+  "19a": {
+   "file": "p19/Borsa_de_Barcelona_febrer2018.jpg",
+   "title": "File:Borsa de Barcelona febrer2018.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABorsa_de_Barcelona_febrer2018.jpg",
+   "date": "2018-02-17 12:26:59",
+   "licence": "CC BY-SA 4.0",
+   "author": "Asolepascual",
+   "camera": {
+    "s": 92.73,
+    "t": 10.24,
+    "above_sea": 26.08,
+    "bearing": 253.5,
+    "pitch": 15.0,
+    "fov": 48.4
+   }
+  },
+  "19m": {
+   "file": "p19/Barcastockmarket.jpg",
+   "title": "File:Barcastockmarket.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABarcastockmarket.jpg",
+   "date": "2017-03-20 09:22:36",
+   "licence": "CC BY-SA 4.0",
+   "author": "AverageLooby",
+   "camera": {
+    "s": 101.64,
+    "t": -20.97,
+    "above_sea": 25.11,
+    "bearing": 272.3,
+    "pitch": 17.6,
+    "fov": 49.0
+   }
+  },
+  "19c": {
+   "file": "p19/Barcastockmarket_0_.jpg",
+   "title": "File:Barcastockmarket(0).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABarcastockmarket%280%29.jpg",
+   "date": "2017-03-20 09:22:51",
+   "licence": "CC BY-SA 4.0",
+   "author": "AverageLooby",
+   "camera": {
+    "s": 109.88,
+    "t": -12.6,
+    "above_sea": 25.87,
+    "bearing": 236.6,
+    "pitch": 29.0,
+    "fov": 64.8
+   }
+  },
+  "19d": {
+   "file": "p19/Façana_Borsa_de_Barcelona.JPG",
+   "title": "File:Façana Borsa de Barcelona.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File%3AFa%C3%A7ana_Borsa_de_Barcelona.JPG",
+   "licence": "CC BY-SA 3.0",
+   "author": "Kippelboy",
+   "camera": {
+    "s": 130.45,
+    "t": -11.7,
+    "above_sea": 26.07,
+    "bearing": 188.6,
+    "pitch": 31.9,
+    "fov": 51.8
+   }
+  },
+  "19e": {
+   "file": "cadastre/0425202.jpg",
+   "date": "about 2014 to 2017",
+   "author": "Direccion General del Catastro",
+   "camera": {
+    "s": 101.13,
+    "t": -19.69,
+    "above_sea": 27.06,
+    "bearing": 249.8,
+    "pitch": 23.6,
+    "fov": 85.2
+   }
+  },
+  "19f": {
+   "file": "cadastre/0425203.jpg",
+   "date": "about 2014 to 2017",
+   "author": "Direccion General del Catastro"
+  },
+  "19g": {
+   "file": "p19/Borsa_de_Barcelona_-_001.jpg",
+   "title": "File:Borsa de Barcelona - 001.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABorsa_de_Barcelona_-_001.jpg",
+   "date": "2008-08-05",
+   "licence": "Public domain",
+   "author": "Mutari",
+   "note": "square view of the doors; the letters were traced from it"
+  },
+  "19h": {
+   "file": "p19/Borsa_de_Barcelona.jpg",
+   "title": "File:Borsa de Barcelona.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABorsa_de_Barcelona.jpg",
+   "date": "2006-09-28 08:16",
+   "licence": "CC BY 2.0",
+   "author": "Kevin Hutchinson from Puerto Escondido, Mexico"
+  },
+  "19i": {
+   "file": "p19/151_Borsa_de_Barcelona_pg._de_Gràcia_19.jpg",
+   "title": "File:151 Borsa de Barcelona, pg. de Gràcia 19.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3A151_Borsa_de_Barcelona%2C_pg._de_Gr%C3%A0cia_19.jpg",
+   "date": "2016-01-04 12:40:00",
+   "licence": "CC BY-SA 4.0",
+   "author": "Enric",
+   "camera": {
+    "s": 115.41,
+    "t": -12.02,
+    "above_sea": 25.35,
+    "bearing": 222.0,
+    "pitch": 39.7,
+    "fov": 60.7
+   },
+   "note": "kept aside: not used for any measure, only for the last comparison"
+  },
+  "19j": {
+   "files": "mly/238825241331956, 294467015633747, 940261969880282, 121787263275369",
+   "date": "2017-11-18",
+   "author": "richlv (Mapillary)",
+   "licence": "CC BY-SA 4.0"
+  },
+  "19k": {
+   "files": "mly/1435780937650333, 1074906968134118, 1243888427422899, 1261917775384837",
+   "date": "2025-08-23",
+   "author": "m_esp_32 (Mapillary)",
+   "licence": "CC BY-SA 4.0"
+  },
+  "19l": {
+   "url": "https://overpass-api.de (OpenStreetMap as it stood on 2024-09-15)",
+   "date": "2024-09-15",
+   "licence": "ODbL"
+  },
+  "17a": {
+   "file": "p17/17_civity_front.jpg",
+   "title": "WeWork, Pg. de Gràcia 17: the front from across the street",
+   "page": "https://www.civitygroup.com/proyecto/wework-passeig-de-gracia-17/",
+   "date": "after the refit, about 2020; uploaded January 2021",
+   "author": "Civity Group",
+   "licence": "all rights reserved; looked at and measured, not part of the game",
+   "camera": {
+    "s": 68.65,
+    "t": 8.47,
+    "above_sea": 25.14,
+    "bearing": 261.8,
+    "pitch": -0.0,
+    "fov": 58.3,
+    "note": "shift lens: the horizon lies 187 dots below the middle of the 800 x 533 picture"
+   }
+  },
+  "17c": {
+   "file": "p17/17_wework_terrace.jpg",
+   "title": "WeWork Passeig de Gràcia 17: the roof terrace",
+   "page": "https://coworkingview.com/es/oficina/wework-passeig-de-gracia-eixample-barcelona",
+   "date": null,
+   "author": "WeWork, shown by CoworkingView",
+   "licence": "all rights reserved; looked at and measured, not part of the game"
+  }
+ },
+ "plot": {
+  "name": "Borsa de Barcelona",
+  "model": "src/models/borsa_barcelona.js",
+  "facts": [
+   {
+    "what": "two stone wings 7.69 and 7.52 m wide, a recess of 14.55 m between them; fascia from 7.13 to 9.41 m; wing parapets at 29.93 m, tower at 35.6 m",
+    "grade": "B",
+    "sources": [
+     "19a",
+     "19m",
+     "19c",
+     "19d",
+     "19e",
+     "lidar"
+    ],
+    "note": "four Commons photographs and the Cadastre's solved together, off by 14 dots at most at 1920 wide"
+   },
+   {
+    "what": "each wing: two columns of windows on six floors; upper edges of the beams at 12.2, 15.4, 18.53, 21.63, 24.83 and 28.0 m",
+    "grade": "A",
+    "sources": [
+     "19a",
+     "19c",
+     "19d",
+     "lidar"
+    ]
+   },
+   {
+    "what": "the middle: seven columns by eight rows of windows, mullions of unequal width, a fin at either side; floors 3.17 m apart",
+    "grade": "A",
+    "sources": [
+     "19a",
+     "19c",
+     "19d"
+    ]
+   },
+   {
+    "what": "stone: pale below, browned in clouds and runs from about 15 m up to the parapets, with little difference from slab to slab; metal of the middle a neutral light grey",
+    "grade": "B",
+    "sources": [
+     "19a",
+     "19d",
+     "19i"
+    ],
+    "note": "The strength of the brown differs from photograph to photograph; the place of each stain is not copied."
+   },
+   {
+    "what": "depth of the glass behind the stone, 1.27 m",
+    "grade": "B",
+    "sources": [
+     "19a",
+     "19c",
+     "19d"
+    ],
+    "note": "the first solved from three views, the second judged by eye"
+   },
+   {
+    "what": "depth of the wing windows, 0.46 m",
+    "grade": "C",
+    "sources": [
+     "19a",
+     "19c",
+     "19d"
+    ],
+    "note": "the first solved from three views, the second judged by eye"
+   },
+   {
+    "what": "portico: four pillars, soffit at 7.13 m, glass wall 5.4 m behind the front, two steel posts, steel transom from 4.46 to 4.95 m",
+    "grade": "B",
+    "sources": [
+     "19m",
+     "19c",
+     "19e"
+    ]
+   },
+   {
+    "what": "canopy with six steel doors, its letters, the temple sign on glass and doors",
+    "grade": "A",
+    "sources": [
+     "19g",
+     "19h"
+    ],
+    "note": "2006 and 2008; the same doors are seen in 2017 and 2018 Glass bronze-dark and mirroring, posts, transom and doors of polished steel (2017)."
+   },
+   {
+    "what": "platform about 0.45 m above the middle of the pavement, four steps in the middle bay",
+    "grade": "B",
+    "sources": [
+     "19m",
+     "19e"
+    ]
+   },
+   {
+    "what": "steps in the right bay: number and depth",
+    "grade": "C",
+    "sources": [
+     "19j"
+    ]
+   },
+   {
+    "what": "ramp and roller shutter of the garage in the left bay",
+    "grade": "A",
+    "sources": [
+     "19e",
+     "19f"
+    ],
+    "note": "how far the ramp rises is grade C"
+   },
+   {
+    "what": "the narrow bay on the right: window over a glazed door with a pale blind",
+    "grade": "C",
+    "sources": [
+     "19m",
+     "19c"
+    ],
+    "note": "mostly hidden by a pillar"
+   },
+   {
+    "what": "letters Borsa de Barcelona 13.6 m long on the fascia",
+    "grade": "A",
+    "sources": [
+     "19m",
+     "19c",
+     "19k"
+    ],
+    "note": "still there on 23 August 2025"
+   },
+   {
+    "what": "four flags: Barcelona, Spain, Catalonia, the exchange",
+    "grade": "A",
+    "sources": [
+     "19a",
+     "19m",
+     "19c",
+     "19j",
+     "19k"
+    ],
+    "note": "poles with cloth in the same colours in August 2025"
+   },
+   {
+    "what": "the exchange has the house in September 2024 under its old name",
+    "grade": "A",
+    "sources": [
+     "19l",
+     "19k"
+    ],
+    "note": "the name BME X on the open map is younger; no photograph of September 2024 was found"
+   },
+   {
+    "what": "the plates of the CNMV and beside it",
+    "grade": "D",
+    "sources": [
+     "19m"
+    ],
+    "note": "seen in 2013 and 2017; left out, as nothing shows them in 2024"
+   },
+   {
+    "what": "hall behind the doors: floor and desk",
+    "grade": "C",
+    "sources": [
+     "19h"
+    ],
+    "note": "only a pale desk is seen through the doors; the panes above them mirror the street and show nothing behind"
+   },
+   {
+    "what": "storeys that step back above the wings, roofs, lift houses, yard",
+    "grade": "B",
+    "sources": [
+     "19a",
+     "lidar"
+    ],
+    "note": "heights from LiDAR, their edges simplified"
+   },
+   {
+    "what": "back of the house",
+    "grade": "D",
+    "sources": [
+     "lidar"
+    ],
+    "note": "plain walls"
+   }
+  ],
+  "front": [
+   99.48,
+   129.24
+  ],
+  "width": 29.76,
+  "pavement_above_sea": 24.44,
+  "roof": [
+   {
+    "what": "steps at 28.6, 31.8, 35.1 and 31.6 m, yard down to 15.9 m, back terrace at 31.65 m",
+    "grade": "A",
+    "sources": [
+     "ortho",
+     "lidar"
+    ]
+   },
+   {
+    "what": "five large units, ribbed shed, chimney block, stair houses",
+    "grade": "A",
+    "sources": [
+     "ortho",
+     "ortho24",
+     "lidar"
+    ]
+   },
+   {
+    "what": "long units on the front roof, three dark stacks",
+    "grade": "B",
+    "sources": [
+     "ortho24",
+     "lidar"
+    ]
+   },
+   {
+    "what": "back terrace with wooden floor, lawn, loungers and tables",
+    "grade": "B",
+    "sources": [
+     "ortho24",
+     "ortho25"
+    ],
+    "note": "number and kind of the furniture inferred"
+   },
+   {
+    "what": "bar railings on the front edges",
+    "grade": "B",
+    "sources": [
+     "17a",
+     "17c"
+    ]
+   },
+   {
+    "what": "parapets, thin railings, antennas and the look of the walls between the roofs",
+    "grade": "C",
+    "sources": [
+     "ortho"
+    ],
+    "note": "their run is read from shadows on the orthophotograph; heights of 0.3 to 1 m, profiles and colours of the walls are inferred"
+   }
+  ]
+ }
+}

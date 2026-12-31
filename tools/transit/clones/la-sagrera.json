@@ -1,0 +1,46 @@
+{
+ "great": {
+  "photo": "P130517258.jpg",
+  "walk": 0,
+  "s": 0,
+  "back": true,
+  "f": 20
+ },
+ "great-gates": {
+  "photo": "P130517254.jpg",
+  "walk": 0,
+  "s": 2,
+  "f": 20
+ },
+ "hall": {
+  "photo": "P130517261.jpg",
+  "hall": "h1",
+  "f": 20,
+  "far": 6
+ },
+ "l1-stairs": {
+  "photo": "P100712128.jpg",
+  "part": 0,
+  "p": [
+   -1.5,
+   1.6,
+   38
+  ],
+  "yaw": 180,
+  "pitch": 4,
+  "f": 24
+ },
+ "felip": {
+  "photo": "P100628147.jpg",
+  "hall": "h4",
+  "f": 22,
+  "far": 5
+ },
+ "jardins": {
+  "photo": "P131202024.jpg",
+  "hall": "h3",
+  "f": 22,
+  "far": 2,
+  "back": true
+ }
+}

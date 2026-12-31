@@ -114,7 +114,7 @@ export class TunnelWalk {
     if (!S) return '';
     const L = this.choices(S);
     if (L.length > 1) return `${use} Choose a tunnel`;
-    if (L.length) return `${use} Walk along ${L[0].line} to ${clean(name(L[0].to))}`;
+    if (L.length) return [`${use} Walk along ${L[0].line} to ${clean(name(L[0].to))}`, this.below.trains.driver?.hint()].filter(Boolean).join(' · ');
     if (!this.exits(S).some(e => e.zone === S.floors.now)) return '';
     const train = this.below.trains.ride?.hint();
     return [train, 'Tunnel walks at the platform ends'].filter(Boolean).join(' · ');

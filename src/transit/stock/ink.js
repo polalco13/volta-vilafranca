@@ -3,16 +3,16 @@ import * as THREE from 'three';
 const lin = v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, B = v => Math.max(0, Math.min(255, Math.round(v * 255)));
 /** Lamps: what a vertex with this number shines with. src/transit/stock/paint.js reads them. */
 export const LAMP = { none: 0, strip: 1, head: 2, tail: 3, door: 4, desk: 5, button: 6, both: 7 };
-const PLAIN = { c: 0xffffff, ro: .5, me: 0, ao: 1, inside: 0, lamp: 0, leaf: 0, bend: 0 };
+const PLAIN = { c: 0xffffff, ro: .5, me: 0, ao: 1, inside: 0, lamp: 0, leaf: 0, bend: 0, cab: 0 };
 
 export class Ink {
   constructor(uv = false) { this.p = []; this.n = []; this.c = []; this.s = []; this.k = []; this.i = []; this.uv = uv ? [] : null; this.m = 0; this.set(PLAIN); }
-  /** The pen: c colour, ro roughness, me metal, ao light that reaches it (inside), inside 0 | 1, lamp, leaf 1..4 (door: left -z, left +z, right -z, right +z), bend -1..1 (front or rear gangway) */
-  set(o) { this.q = { ...(this.q || PLAIN), ...o }; const q = this.q, h = q.c; this.C = [B(Math.sqrt(lin(h >> 16))), B(Math.sqrt(lin(h >> 8 & 255))), B(Math.sqrt(lin(h & 255))), B(q.ao)]; this.S = [B(q.ro), B(q.me), q.inside * 255, 0]; this.K = [q.lamp * 20, q.leaf * 40, 0, 0]; return this; }
+  /** The pen: c colour, ro roughness, me metal, ao light that reaches it (inside), inside 0 | 1, lamp, leaf 1..4 (door: left -z, left +z, right -z, right +z), bend -1..1 (front or rear gangway), cab 1: gone while the player sits at the desk */
+  set(o) { this.q = { ...(this.q || PLAIN), ...o }; const q = this.q, h = q.c; this.C = [B(Math.sqrt(lin(h >> 16))), B(Math.sqrt(lin(h >> 8 & 255))), B(Math.sqrt(lin(h & 255))), B(q.ao)]; this.S = [B(q.ro), B(q.me), q.inside * 255, 0]; this.K = [q.lamp * 20, q.leaf * 40, 0, q.cab * 255]; return this; }
   fresh(o = {}) { this.q = null; return this.set({ ...PLAIN, ...o }); }
   /** All that fn draws is turned by yaw and pitch and set down at `at`. */
   placed(at, yaw, pitch, fn) { const was = this.M; this.M = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(pitch, yaw, 0, 'YXZ')).setPosition(...at); fn(); this.M = was; return this; }
-  v(x, y, z, nx, ny, nz, u, w) { if (this.M) { const e = this.M.elements, a = x, b = y, c = z, p = nx, q = ny, r = nz; x = e[0] * a + e[4] * b + e[8] * c + e[12]; y = e[1] * a + e[5] * b + e[9] * c + e[13]; z = e[2] * a + e[6] * b + e[10] * c + e[14]; nx = e[0] * p + e[4] * q + e[8] * r; ny = e[1] * p + e[5] * q + e[9] * r; nz = e[2] * p + e[6] * q + e[10] * r; } this.p.push(x, y, z); const l = 127 / (Math.hypot(nx, ny, nz) || 1); this.n.push(nx * l, ny * l, nz * l, 0); this.c.push(...this.C); this.s.push(...this.S); this.k.push(this.K[0], this.K[1], Math.round(127.5 + this.q.bend * 127), 0); if (this.uv) this.uv.push(u || 0, w || 0); return this.m++; }
+  v(x, y, z, nx, ny, nz, u, w) { if (this.M) { const e = this.M.elements, a = x, b = y, c = z, p = nx, q = ny, r = nz; x = e[0] * a + e[4] * b + e[8] * c + e[12]; y = e[1] * a + e[5] * b + e[9] * c + e[13]; z = e[2] * a + e[6] * b + e[10] * c + e[14]; nx = e[0] * p + e[4] * q + e[8] * r; ny = e[1] * p + e[5] * q + e[9] * r; nz = e[2] * p + e[6] * q + e[10] * r; } this.p.push(x, y, z); const l = 127 / (Math.hypot(nx, ny, nz) || 1); this.n.push(nx * l, ny * l, nz * l, 0); this.c.push(...this.C); this.s.push(...this.S); this.k.push(this.K[0], this.K[1], Math.round(127.5 + this.q.bend * 127), this.K[3]); if (this.uv) this.uv.push(u || 0, w || 0); return this.m++; }
   tri(a, b, c) { this.i.push(a, b, c); }
   /** Four corners, anticlockwise from outside; n: one normal, or four, or none (flat); t: [u0, v0, u1, v1] */
   quad(a, b, c, d, n, t) {
@@ -46,7 +46,7 @@ export class Ink {
   }
   /** The same again on the other side of x = 0 (doors change sides with it). from: first vertex and index to copy */
   mark() { return [this.m, this.i.length]; }
-  mirror([m0, i0]) { const n = this.m - m0, d = this.m - m0; for (let i = m0; i < m0 + n; i++) { this.p.push(-this.p[i * 3], this.p[i * 3 + 1], this.p[i * 3 + 2]); this.n.push(-this.n[i * 4], this.n[i * 4 + 1], this.n[i * 4 + 2], 0); this.c.push(...this.c.slice(i * 4, i * 4 + 4)); this.s.push(...this.s.slice(i * 4, i * 4 + 4)); const l = this.k[i * 4 + 1]; this.k.push(this.k[i * 4], l ? l > 80 ? l - 80 : l + 80 : 0, this.k[i * 4 + 2], 0); if (this.uv) this.uv.push(this.uv[i * 2], this.uv[i * 2 + 1]); this.m++; } for (let i = i0, e = this.i.length; i < e; i += 3) this.i.push(this.i[i] + d, this.i[i + 2] + d, this.i[i + 1] + d); return this; }
+  mirror([m0, i0]) { const n = this.m - m0, d = this.m - m0; for (let i = m0; i < m0 + n; i++) { this.p.push(-this.p[i * 3], this.p[i * 3 + 1], this.p[i * 3 + 2]); this.n.push(-this.n[i * 4], this.n[i * 4 + 1], this.n[i * 4 + 2], 0); this.c.push(...this.c.slice(i * 4, i * 4 + 4)); this.s.push(...this.s.slice(i * 4, i * 4 + 4)); const l = this.k[i * 4 + 1]; this.k.push(this.k[i * 4], l ? l > 80 ? l - 80 : l + 80 : 0, this.k[i * 4 + 2], this.k[i * 4 + 3]); if (this.uv) this.uv.push(this.uv[i * 2], this.uv[i * 2 + 1]); this.m++; } for (let i = i0, e = this.i.length; i < e; i += 3) this.i.push(this.i[i] + d, this.i[i + 2] + d, this.i[i + 1] + d); return this; }
   geometry() {
     const g = new THREE.BufferGeometry(), A = (n, a, T, s, norm) => g.setAttribute(n, new THREE.BufferAttribute(new T(a), s, norm)); A('position', this.p, Float32Array, 3); A('normal', this.n, Int8Array, 4, true); A('aC', this.c, Uint8Array, 4, true); A('aS', this.s, Uint8Array, 4, true); A('aK', this.k, Uint8Array, 4, true); if (this.uv) A('uv', this.uv, Float32Array, 2);
     g.setIndex(new THREE.BufferAttribute(this.m > 65535 ? new Uint32Array(this.i) : new Uint16Array(this.i), 1)); g.computeBoundingSphere(); return g;

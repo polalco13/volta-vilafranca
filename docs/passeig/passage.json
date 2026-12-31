@@ -1,0 +1,109 @@
+{
+ "sources": {
+  "24b": {
+   "url": "https://www.poblesdecatalunya.cat (Casa Pere Llibre)",
+   "date": "2021 and 2022",
+   "author": "Albert Esteves",
+   "licence": "not stated; looked at, not copied"
+  },
+  "26c": {
+   "file": "recent/Casa_Antoni_i_Marc_Rocamora.jpg",
+   "title": "Casa Antoni i Marc Rocamora.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3ACasa_Antoni_i_Marc_Rocamora.jpg",
+   "date": "2024-09-29",
+   "author": "Pere prlpz",
+   "licence": "CC BY-SA 3.0",
+   "camera": {
+    "s": 94.39,
+    "t": 22.69,
+    "above_sea": 26.17,
+    "bearing": 47.1,
+    "pitch": 31.6,
+    "fov": 99.8
+   }
+  },
+  "26f": {
+   "url": "https://www.mur-arq.com (page on the Arket shop)",
+   "files": "mur_05 to mur_08, mur_10 to mur_12",
+   "date": "July 2024",
+   "licence": "not stated; looked at, not copied",
+   "note": "Phone photographs. mur_00, mur_01 and mur_02 of the same page carry the tag \"Made with Google AI\" and were not used; mur_03, mur_04 and mur_09 have the same odd sizes and were not used either."
+  },
+  "gate": {
+   "file": "wide/Barcelona_-_El_Nacional.jpg",
+   "title": "Barcelona - El Nacional.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABarcelona_-_El_Nacional.jpg",
+   "date": "Taken on 29 May 2017, 11:34:57",
+   "author": "Fred Romero",
+   "licence": "CC BY 2.0"
+  },
+  "nac1": {
+   "file": "p24b/057_El_Nacional_antic_cobert_industrial_pg._de_Gràcia_24_bis_Barcelona_.jpg",
+   "title": "057 El Nacional, antic cobert industrial, pg. de Gràcia 24 bis (Barcelona).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3A057_El_Nacional%2C_antic_cobert_industrial%2C_pg._de_Gr%C3%A0cia_24_bis_%28Barcelona%29.jpg",
+   "date": "2016-02-13 14:37:41",
+   "author": "Enric",
+   "licence": "CC BY-SA 4.0"
+  },
+  "nac2": {
+   "file": "p24b/059_El_Nacional_antic_cobert_industrial_pg._de_Gràcia_24_bis_Barcelona_.jpg",
+   "title": "059 El Nacional, antic cobert industrial, pg. de Gràcia 24 bis (Barcelona).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3A059_El_Nacional%2C_antic_cobert_industrial%2C_pg._de_Gr%C3%A0cia_24_bis_%28Barcelona%29.jpg",
+   "date": "2016-02-13 14:44:21",
+   "author": "Enric",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ "plot": {
+  "name": "Passatge de Maria Canals",
+  "model": "src/models/passatge_canals.js",
+  "facts": [
+   {
+    "what": "gate, letters EL NACIONAL, bulbs, green cross",
+    "grade": "A",
+    "sources": [
+     "26c",
+     "26f",
+     "24b",
+     "gate"
+    ]
+   },
+   {
+    "what": "letters: cream by day, lit warm white at night",
+    "grade": "A",
+    "sources": [
+     "26c",
+     "24b"
+    ],
+    "note": "pale pink in the photograph of 2021"
+   },
+   {
+    "what": "front of El Nacional 50 m back",
+    "grade": "A",
+    "sources": [
+     "nac1",
+     "nac2"
+    ]
+   },
+   {
+    "what": "its height above the street",
+    "grade": "D",
+    "sources": [
+     "lidar"
+    ],
+    "note": "the real passage falls by about 2.7 m; the land of the game is level there, so the front stands about 2.4 m too high"
+   },
+   {
+    "what": "position and depth of the iron leaves",
+    "grade": "C",
+    "sources": [
+     "24b"
+    ]
+   }
+  ],
+  "front": [
+   85.61,
+   89.7
+  ]
+ }
+}

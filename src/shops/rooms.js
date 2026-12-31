@@ -247,7 +247,7 @@ export function build(door, ground) {
   }
   const room = {
     kind: door.kind, floors, root, print, lamps: plan.lamps, clerk: plan.clerk, people: plan.people, enter: plan.enter, aimed: null,
-    bag: big ? { title: 'SUPERMERCAT', line: 'B A R C E L O N A' } : { title: door.name.toUpperCase(), line: 'A L I M E N T A C I Ó' },
+    bag: big ? { title: door.name.toUpperCase(), line: 'S U P E R M E R C A T' } : { title: door.name.toUpperCase(), line: 'A L I M E N T A C I Ó' },
     local({ x, z }) {
       const dx = x - floors.fx, dz = z - floors.fz;
       return [dx * c + dz * s, dz * c - dx * s];

@@ -1,0 +1,42 @@
+{
+ "hall": {
+  "photo": "P160215222.jpg",
+  "hall": "h0",
+  "f": 22,
+  "far": 5
+ },
+ "way": {
+  "photo": "P160130036.jpg",
+  "walk": 0,
+  "s": 2,
+  "f": 22
+ },
+ "head": {
+  "photo": "P160215225.jpg",
+  "walk": 0,
+  "s": 999,
+  "f": 20
+ },
+ "l1": {
+  "photo": "Estaci-Torrassa-L1-01-2020.jpg",
+  "part": 0,
+  "p": [
+   5.4,
+   1.6,
+   20
+  ],
+  "yaw": -3,
+  "f": 26
+ },
+ "l9": {
+  "photo": "Estaci-Torrassa-L9-L10-01-2020.jpg",
+  "part": 1,
+  "p": [
+   -3.4,
+   1.6,
+   20
+  ],
+  "yaw": 4,
+  "f": 24
+ }
+}

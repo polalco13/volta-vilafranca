@@ -2,6 +2,8 @@ import { AT } from './gauge.js';
 import { Band, BLOCK, Slide, clamp, ease, sine, soft } from './dsp.js';
 
 const ENGINES = {
+  1: { firing: [1], bass: 142, pipe: 610, order: 1, growl: .12, edge: .82 }, // a scooter
+  2: { firing: [1.27, .75], bass: 112, pipe: 540, order: 1, growl: .3, edge: 1.1 }, // a motorbike
   3: { firing: [1.23, .79, .98], bass: 105, pipe: 465, order: 2, growl: .29, edge: .84 },
   4: { firing: [1.13, .87, 1.08, .92], bass: 118, pipe: 515, order: 2, growl: .2, edge: .95 },
   5: { firing: [1.26, .8, 1.21, .71, 1.02], bass: 110, pipe: 580, order: 3, growl: .37, edge: 1.08 },

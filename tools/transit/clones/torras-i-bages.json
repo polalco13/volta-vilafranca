@@ -1,0 +1,7 @@
+{
+ "1": { "part": 0, "p": [-0.4, 1.7, 42], "yaw": 28, "pitch": 6, "f": 25, "photo": "C_Torras-i-Bages-L1-2025_2025.jpg" },
+ "2": { "part": 0, "p": [8.6, 1.6, 26], "yaw": 6, "pitch": 6, "f": 24, "photo": "C_Estaci-de-Torras-i-Bages_2010.jpg" },
+ "3": { "part": 0, "p": [-0.9, 1.6, 31], "yaw": 14, "pitch": 6, "f": 23, "photo": "P4260041.jpg" },
+ "4": { "part": 0, "p": [-2.9, 1.6, 12], "yaw": -8, "pitch": 6, "f": 24, "photo": "P4260045.jpg" },
+ "h0": { "hall": "h0", "f": 20, "far": 3.6, "side": 2, "yaw": 16, "photo": "P4260039.jpg" }
+}

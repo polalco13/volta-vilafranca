@@ -1,0 +1,45 @@
+{
+ "shared": {
+  "part": 0,
+  "p": [
+   -4.6,
+   1.6,
+   30
+  ],
+  "yaw": -4,
+  "f": 24,
+  "photo": "P050505030.jpg"
+ },
+ "l2": {
+  "part": 1,
+  "p": [
+   4.9,
+   1.6,
+   20
+  ],
+  "yaw": -4,
+  "f": 24,
+  "photo": "Estaci__Paral_lel_L2_01_2020.jpg"
+ },
+ "funicular": {
+  "part": 2,
+  "p": [
+   2.6,
+   1.6,
+   20
+  ],
+  "yaw": -4,
+  "f": 22,
+  "photo": "Funiculaire_Parallel_Station.jpg"
+ },
+ "passage": {
+  "walk": 0,
+  "s": 14,
+  "f": 22
+ },
+ "hall": {
+  "hall": "h0",
+  "f": 22,
+  "far": 6
+ }
+}

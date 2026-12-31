@@ -13,7 +13,7 @@ export const RUN_OUT = 95;
 /** Asks for the way from point to point and joins it to one: a way as ways.js gives it, with `gates`. ask(what): the worker of the maps. heading: where the cars look already. A race has `at` ([lat, lon]) or `points` ([x, z]). */
 export async function layRoute(race, ask, heading) {
   const points = race.points || race.at.map(p => project(...p)), way = { mode: 'car', pts: [], len: 0, seconds: 0, climb: 0, lane: 0, steps: [], hills: [] }, gates = [];
-  const legs = [], sectors = race.elimination ? points.length : points.length - 1, total = sectors * (race.elimination ? race.rivals : 1);
+  const legs = [], laps = race.laps ?? (race.elimination ? race.rivals : 0), sectors = laps ? points.length : points.length - 1, total = sectors * (laps || 1);
   for (let i = 0; i < total; i++) {
     const j = i % sectors, w = legs[j] ??= await ask('way', { from: points[j], to: points[j + 1] ?? points[0], mode: 'car', heading }); if (!w) throw new Error(`no way to gate ${i + 1} of the race ${race.id}`);
     const n = w.pts.length / 4, last = i + 1 === total, e = (n - 2) * 4; heading = Math.atan2(w.pts[e + 4] - w.pts[e], w.pts[e + 1] - w.pts[e + 5]);
@@ -21,7 +21,7 @@ export async function layRoute(race, ask, heading) {
     way.steps.push(...w.steps.filter(s => !s.there || last).map(s => ({ ...s, m: s.m + way.len }))); way.hills.push(...w.hills.map(h => ({ ...h, m: h.m + way.len })));
     way.len += w.len; way.seconds += w.seconds; way.climb += w.climb; gates.push({ m: way.len });
   }
-  if (race.elimination) {
+  if (laps) {
     const end = spotOn(way, RUN_OUT), pts = way.pts;
     for (let k = 4; k <= end.i * 4; k += 4) pts.push(pts[k], pts[k + 1], pts[k + 2], way.len + pts[k + 3]);
     way.len += RUN_OUT; pts.push(end.x, end.z, end.o, way.len);
@@ -48,9 +48,9 @@ export function racingLine(way, streets) {
   return L;
 }
 
-/** Places for the cars at the start, the first one in front: rows of two, or one behind the other where the street is narrow. free(outline): is there room? */
-export function grid(line, count, free, body) {
-  const out = []; for (let i = 14; out.length < count && i > 0 || out.length < count && i > -20; i -= 1) {
+/** Places for the cars at the start, the first one in front: rows of two, or one behind the other where the street is narrow. free(outline): is there room? first: where on the line the front row stands. */
+export function grid(line, count, free, body, first = 14) {
+  const out = []; for (let i = first; out.length < count && i > 0 || out.length < count && i > -20; i -= 1) {
     const q = line[Math.max(0, i)], back = i < 0 ? -i * STEP : 0, wide = q.left + q.right > 2.9, mid = (q.right - q.left) / 2, spread = Math.min(1.75, (q.left + q.right) / 2);
     for (const k of wide ? [-spread, spread] : [0]) {
       if (out.length >= count) break; const s = mid + k, p = { x: q.x - q.dz * s - q.dx * back, z: q.z + q.dx * s - q.dz * back, fx: q.dx, fz: q.dz, hl: body.hl + .35, hw: body.hw + .12 };

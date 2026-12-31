@@ -1,0 +1,516 @@
+{
+  "sources": {
+    "18a": {
+      "file": "mly/236109564975264.jpg",
+      "title": "Mapillary 236109564975264",
+      "page": "https://www.mapillary.com/app/?pKey=236109564975264",
+      "date": "2017-03-14",
+      "author": "ccossio",
+      "licence": "CC BY-SA 4.0",
+      "camera": {
+        "s": -18.46,
+        "t": 5.08,
+        "above_sea": 23.49,
+        "bearing": 355.4,
+        "pitch": 13.0,
+        "fov": 38.0
+      },
+      "note": "The camera is that of the picture freed of its lens distortion and turned to the house. Shops behind a hoarding, before Uniqlo opened."
+    },
+    "18b": {
+      "file": "mly/758343548799799.jpg",
+      "title": "Mapillary 758343548799799",
+      "page": "https://www.mapillary.com/app/?pKey=758343548799799",
+      "date": "2022-09-10",
+      "author": "rubencarbonero",
+      "licence": "CC BY-SA 4.0",
+      "camera": {
+        "s": -22.31,
+        "t": 22.58,
+        "above_sea": 26.07,
+        "bearing": 339.7,
+        "pitch": 12.0,
+        "fov": 35.3
+      },
+      "note": "Kept aside: not used for any measurement of the house, only for the last comparison and for the red signs."
+    },
+    "18c": {
+      "file": "mly/10054446104622405.jpg",
+      "title": "Mapillary 10054446104622405",
+      "page": "https://www.mapillary.com/app/?pKey=10054446104622405",
+      "date": "2025-05-27",
+      "author": "m_esp_32",
+      "licence": "CC BY-SA 4.0",
+      "camera": {
+        "s": -22.64,
+        "t": -22.55,
+        "above_sea": 26.81,
+        "bearing": 13.2,
+        "pitch": 7.3,
+        "fov": 46.7
+      },
+      "note": "Shows the lit name of Swatch, the signs of Uniqlo and the lit first floor. Its camera was solved from the finished measurements."
+    },
+    "18d": {
+      "file": "mly/10089828384443299.jpg",
+      "title": "Mapillary 10089828384443299",
+      "page": "https://www.mapillary.com/app/?pKey=10089828384443299",
+      "date": "2025-05-27",
+      "author": "m_esp_32",
+      "licence": "CC BY-SA 4.0",
+      "note": "The openings of Uniqlo on Gran Via; no camera solved, the file is a square cut."
+    },
+    "18e": {
+      "file": "p18/Joieria_Roca_P1450583.jpg",
+      "title": "Joieria Roca P1450583.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Joieria_Roca_P1450583.jpg",
+      "date": "2013-05-19 11:10",
+      "author": "pere prlpz",
+      "licence": "CC BY-SA 3.0",
+      "camera": {
+        "s": -15.31,
+        "t": -42.25,
+        "above_sea": 25.25,
+        "bearing": 11.7,
+        "pitch": 3.4,
+        "fov": 12.7
+      }
+    },
+    "18g": {
+      "file": "p18/027_Antiga_Joieria_Roca_pg._de_Gràcia_-_Gran_Via_Barcelona_.jpg",
+      "title": "027 Antiga Joieria Roca, pg. de Gràcia - Gran Via (Barcelona).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:027_Antiga_Joieria_Roca,_pg._de_Gr%C3%A0cia_-_Gran_Via_(Barcelona).jpg",
+      "date": "2016-01-01 17:22:26",
+      "author": "Enric",
+      "licence": "CC BY-SA 4.0",
+      "camera": {
+        "s": 43.24,
+        "t": 11.36,
+        "above_sea": 24.98,
+        "bearing": 54.1,
+        "pitch": 4.9,
+        "fov": 26.4
+      }
+    },
+    "18h": {
+      "file": "p18/Joieria_Roca_P1340804.JPG",
+      "title": "Joieria Roca P1340804.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Joieria_Roca_P1340804.JPG",
+      "date": "2011-09-09 12:18:51",
+      "author": "Pere López",
+      "licence": "CC BY-SA 3.0",
+      "camera": {
+        "s": 29.62,
+        "t": 27.32,
+        "above_sea": 25.36,
+        "bearing": 349.6,
+        "pitch": 1.9,
+        "fov": 53.7
+      }
+    },
+    "18j": {
+      "file": "p18/Joieria_Roca.jpg",
+      "title": "Joieria Roca.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Joieria_Roca.jpg",
+      "date": "2011-09-09",
+      "author": "Pere López",
+      "licence": "CC BY-SA 3.0",
+      "camera": {
+        "s": 46.66,
+        "t": 7.62,
+        "above_sea": 24.84,
+        "bearing": 54.6,
+        "pitch": 3.7,
+        "fov": 17.9
+      }
+    },
+    "18i": {
+      "file": "p18/Joieria_Roca_P1160276.JPG",
+      "title": "Joieria Roca P1160276.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Joieria_Roca_P1160276.JPG",
+      "date": "2012-09-11 20:04:51",
+      "author": "Pere prlpz",
+      "licence": "CC BY-SA 3.0"
+    },
+    "18l": {
+      "file": "p18/01_Antiga_joieria_Roca_passeig_de_Gràcia.jpg",
+      "title": "01 Antiga joieria Roca, passeig de Gràcia.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:01_Antiga_joieria_Roca,_passeig_de_Gr%C3%A0cia.jpg",
+      "date": "2013-01-02 18:52:36",
+      "author": "Enfo",
+      "licence": "CC BY-SA 3.0"
+    },
+    "18n": {
+      "file": "wide/Barcelona_-_Passeig_de_Gràcia_-_View_NW_II.jpg",
+      "title": "Barcelona - Passeig de Gràcia - View NW II.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ABarcelona_-_Passeig_de_Gr%C3%A0cia_-_View_NW_II.jpg",
+      "date": "2009-10-05 02:35:09",
+      "author": "Txllxt TxllxT",
+      "licence": "CC BY-SA 4.0",
+      "camera": {
+        "s": -42.84,
+        "t": -22.59,
+        "above_sea": 24.88,
+        "bearing": 328.8,
+        "pitch": 5.7,
+        "fov": 45.3
+      }
+    },
+    "18k": {
+      "file": "cadastre/0526613.jpg",
+      "title": "Front photograph of parcel 0526613",
+      "page": "https://www.sedecatastro.gob.es/",
+      "date": "about 2015",
+      "author": "Dirección General del Catastro",
+      "licence": "Cadastre, used to measure only",
+      "camera": {
+        "s": 18.58,
+        "t": 33.06,
+        "above_sea": 25.1,
+        "bearing": 350.1,
+        "pitch": 30.5,
+        "fov": 98.3
+      }
+    },
+    "18p": {
+      "file": "p18/Joieria_Roca_-_pavés.jpg",
+      "title": "Joieria Roca - pavés.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Joieria_Roca_-_pav%C3%A9s.jpg",
+      "date": "2011-09-09",
+      "author": "Pere López",
+      "licence": "CC BY-SA 3.0"
+    },
+    "18q": {
+      "file": "p18/Joieria_Roca_P1160240.JPG",
+      "title": "Joieria Roca P1160240.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Joieria_Roca_P1160240.JPG",
+      "date": "2012-09-11 19:58:15",
+      "author": "Pere prlpz",
+      "licence": "CC BY-SA 3.0"
+    },
+    "18osm1": {
+      "title": "OpenStreetMap node 6970913485",
+      "page": "https://www.openstreetmap.org/node/6970913485/history",
+      "note": "13 November 2019 Rolex; 27 October 2023 Swatch; edited 24 February and 30 May 2024; opening hours checked 23 October 2026, still Swatch."
+    },
+    "18osm2": {
+      "title": "OpenStreetMap node 11021974621",
+      "page": "https://www.openstreetmap.org/node/11021974621/history",
+      "note": "Created 3 July 2023 as Uniqlo, Gran Via 611; checked 28 October 2023; edited 5 May 2024; checked 23 October 2026."
+    },
+    "18wiki": {
+      "title": "Joieria J. Roca, Viquipèdia",
+      "page": "https://ca.wikipedia.org/wiki/Joieria_J._Roca",
+      "note": "Josep Lluís Sert, designed 1933, opened 1934; protected shop, category E2. Names the canopy, the frame of granite, the wall of glass blocks and the pink granite with its show windows."
+    }
+  },
+  "plot": {
+    "name": "Passeig de Gràcia 18 / Gran Via 611",
+    "model": "src/models/passeig_gracia_18.js",
+    "shops": [
+      {
+        "name": "Swatch",
+        "store": "src/stores/swatch.js",
+        "facts": [
+          {
+            "what": "Swatch in the former jeweller's shop in September 2024",
+            "grade": "A",
+            "sources": [
+              "18osm1",
+              "18c"
+            ],
+            "note": "on the map before (May 2024) and after (October 2026), lit name photographed in May 2025"
+          },
+          {
+            "what": "lit white name on the black granite of the cut corner, 2.3 m wide",
+            "grade": "B",
+            "sources": [
+              "18c"
+            ],
+            "note": "place and size measured, letters blurred; drawn after the mark of the firm; whether a red flag stands beside it cannot be seen"
+          },
+          {
+            "what": "signs on the Passeig side and in the round corner",
+            "grade": "D",
+            "sources": [],
+            "note": "Tous and Rolex had names there; nothing seen for Swatch, nothing drawn"
+          },
+          {
+            "what": "goods in the show windows and the room behind the porch",
+            "grade": "C",
+            "sources": [],
+            "note": "no photograph found; watches on stands before plain panels are an assumption"
+          }
+        ]
+      },
+      {
+        "name": "Uniqlo",
+        "store": "src/stores/uniqlo.js",
+        "facts": [
+          {
+            "what": "Uniqlo in September 2024 in the five arches right of the house door",
+            "grade": "A",
+            "sources": [
+              "18b",
+              "18c",
+              "18d",
+              "18osm2"
+            ],
+            "note": "photographed in September 2022 and May 2025"
+          },
+          {
+            "what": "red squares, 1.08 m, in the arch of the cut corner and in the pavilion; a pair in Japanese and Latin letters in the last arch",
+            "grade": "A",
+            "sources": [
+              "18b",
+              "18c",
+              "18d"
+            ]
+          },
+          {
+            "what": "Uniqlo also on the first floor",
+            "grade": "B",
+            "sources": [
+              "18c"
+            ],
+            "note": "lit shop ceilings behind its windows in May 2025; how far it goes is not known"
+          },
+          {
+            "what": "dark frames with a bar at 2.6 m and glass doors in the first two arches",
+            "grade": "B",
+            "sources": [
+              "18b"
+            ],
+            "note": "division of the doors assumed"
+          },
+          {
+            "what": "two show windows on Gran Via, warm above and white below",
+            "grade": "B",
+            "sources": [
+              "18d"
+            ],
+            "note": "state of May 2025; figures assumed"
+          },
+          {
+            "what": "the room: shelves of folded knitwear, tables, rails",
+            "grade": "C",
+            "sources": [],
+            "note": "no photograph found"
+          }
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "what": "plan of the front: Passeig 9.8 m, left pavilion 4.0 m, cut corner 15.2 m, right pavilion 3.8 m, Gran Via 16.1 m",
+        "grade": "A",
+        "sources": [
+          "18a",
+          "18e",
+          "18k",
+          "18n"
+        ],
+        "note": "four cameras, five corners and the windows solved together; median error 1.0 to 2.0 dots; the corners lie within 0.8 m of the Cadastre, whose outline simplifies the pavilions"
+      },
+      {
+        "what": "floors at 6.07, 11.23, 15.75, 19.22 and 22.82 m, cornice 26.1 m, slate to 30.15 m, towers to 32.1 m above the pavement",
+        "grade": "A",
+        "sources": [
+          "18a",
+          "18e",
+          "18k",
+          "18n",
+          "lidar"
+        ],
+        "note": "LiDAR: balcony 5.82 m, roof edge 30.2 m"
+      },
+      {
+        "what": "window axes, stone surrounds, balustrades (7, 6 and 3 + 15 + 3 balusters), iron balconies, strings, corner strips",
+        "grade": "A",
+        "sources": [
+          "18a",
+          "18e",
+          "18g",
+          "18i",
+          "18n"
+        ]
+      },
+      {
+        "what": "depth of the balconies: 0.36 m, 0.65 m in the middle of the cut corner, 0.85 m on its first floor",
+        "grade": "B",
+        "sources": [
+          "18a",
+          "18e"
+        ],
+        "note": "from the shift between two photographs"
+      },
+      {
+        "what": "pattern of the cast iron",
+        "grade": "C",
+        "sources": [
+          "18e",
+          "18g"
+        ],
+        "note": "spacing counted, drawing of the bars simplified"
+      },
+      {
+        "what": "left window of the first floor on the Passeig",
+        "grade": "B",
+        "sources": [
+          "18j",
+          "18n"
+        ],
+        "note": "balcony seen, head hidden by trees"
+      },
+      {
+        "what": "front of the former jeweller Roca by Sert, 1934: black granite, 64 by 10 glass blocks, steel canopy, pink granite, six show windows, porch on the left",
+        "grade": "A",
+        "sources": [
+          "18e",
+          "18g",
+          "18h",
+          "18j",
+          "18wiki"
+        ],
+        "note": "window edges along the round front agree within about 0.15 m in three photographs"
+      },
+      {
+        "what": "black granite is neutral with fine bright grains, the granite below the glass blocks brown with grains of about 1 cm, the steel plain dark grey",
+        "grade": "B",
+        "sources": [
+          "18g",
+          "18h",
+          "18p"
+        ],
+        "note": "the hue of the brown granite differs between the photographs, from orange (2016) to brown pink (2011)"
+      },
+      {
+        "what": "glass blocks: light grey-green ribbed faces in pale joints of about 1.6 cm",
+        "grade": "A",
+        "sources": [
+          "18p",
+          "18q"
+        ]
+      },
+      {
+        "what": "slate roof of an even dark grey",
+        "grade": "B",
+        "sources": [
+          "18b"
+        ],
+        "note": "size of the slates inferred"
+      },
+      {
+        "what": "the glass blocks are lit from behind at night",
+        "grade": "B",
+        "sources": [
+          "18l",
+          "18i"
+        ],
+        "note": "seen in 2012 and 2013 in changing colours; drawn in a faint warm white, the colour under Swatch is not known"
+      },
+      {
+        "what": "house door with the number 18, moulded arch, leaves in its corners",
+        "grade": "B",
+        "sources": [
+          "18e",
+          "18k"
+        ],
+        "note": "the carving is simplified"
+      },
+      {
+        "what": "dormers, slate, towers with lattice lights, roof railing, mast",
+        "grade": "B",
+        "sources": [
+          "18a",
+          "18n",
+          "lidar"
+        ],
+        "note": "the dormers on Gran Via are seen at a slant only"
+      },
+      {
+        "what": "blinds, curtains and lit rooms above the shops",
+        "grade": "C",
+        "sources": [
+          "18a",
+          "18b"
+        ],
+        "note": "they change with the day; spread at random"
+      },
+      {
+        "what": "flat roof, light well, back and party walls",
+        "grade": "C",
+        "sources": [
+          "lidar"
+        ],
+        "note": "heights from LiDAR, simplified to one level at 29.8 m; surfaces not seen"
+      },
+      {
+        "what": "height of the pavement along the front",
+        "grade": "D",
+        "sources": [
+          "lidar"
+        ],
+        "note": "the land of the game falls by 0.6 m from the middle of the Passeig front to the end on Gran Via, about 0.3 m more at the corner than LiDAR shows; the stone stands at its true height and doors and plinths go further down"
+      },
+      {
+        "what": "architect and year of the house",
+        "grade": "D",
+        "sources": [],
+        "note": "not found"
+      }
+    ],
+    "roof": [
+      {
+        "what": "ring of tiled roof at 29.8 m behind the slate, inner floors at 28.4 and 26.6 m",
+        "grade": "A",
+        "sources": [
+          "ortho24",
+          "lidar"
+        ]
+      },
+      {
+        "what": "glass over the light well and a second glass roof",
+        "grade": "B",
+        "sources": [
+          "ortho24",
+          "lidar"
+        ],
+        "note": "the glass over the well is a hip in reality and a gable here"
+      },
+      {
+        "what": "white air ducts and the white box at their end",
+        "grade": "A",
+        "sources": [
+          "ortho",
+          "ortho24",
+          "lidar"
+        ]
+      },
+      {
+        "what": "rows of units at the back and beside the well",
+        "grade": "B",
+        "sources": [
+          "ortho",
+          "ortho24"
+        ]
+      },
+      {
+        "what": "small units, frame and mast on the back roofs",
+        "grade": "C",
+        "sources": [
+          "ortho"
+        ],
+        "note": "of 2020; the roof was renewed before 2024"
+      },
+      {
+        "what": "parapets, thin railings, antennas and the look of the walls between the roofs",
+        "grade": "C",
+        "sources": [
+          "ortho"
+        ],
+        "note": "their run is read from shadows on the orthophotograph; heights of 0.3 to 1 m, profiles and colours of the walls are inferred"
+      }
+    ]
+  }
+}

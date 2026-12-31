@@ -1,0 +1,8 @@
+{
+ "left": { "part": 0, "p": [5.0, 1.55, -11.5], "yaw": 188, "pitch": 2, "f": 22, "photo": "C_Torre-Bar-Vallbona-L11-2025_2025.jpg" },
+ "right": { "part": 0, "p": [5.2, 1.6, 13.5], "yaw": -2, "pitch": 1, "f": 21, "photo": "C_Torre-Bar-L11-2025-2-_2025.jpg" },
+ "bridge": { "zone": "h1", "p": [6.6, 6.95, 34.2], "yaw": 262, "pitch": 1, "f": 21, "photo": "C_302-Estaci-de-metro-de-Torre-Bar-Vallbona-L11-Barcelona_2023.jpg" },
+ "corridor": { "zone": "h1", "p": [-7.6, 6.95, 34.6], "yaw": 94, "pitch": -1, "f": 21, "photo": "C_Corridor-Torre-Bar-L11-2025_2025.jpg" },
+ "gates": { "zone": "h1", "p": [-7.4, 7.0, 34.6], "yaw": 268, "pitch": -2, "f": 22, "photo": "C_Fare-gates-Torre-Bar-L11-2025_2025.jpg" },
+ "south": { "hall": "h0", "f": 24, "far": 6, "photo": "P050531002.jpg" }
+}

@@ -13,7 +13,7 @@ const ease = (a, b, t) => { const k = clamp((t - a) / (b - a), 0, 1); return k *
 export class Nightclub {
   constructor(below) {
     this.b = below; this.G = below.G; this.foot = below.foot; this.foot.more.push(this); const [x, z] = toWorld(0, 2.4);
-    const pin = this.G.gps?.add({ id: 'nightclub', x, z, icon: 'door', label: NAME, data: { text: 'Walk up to the door and press E. Open at any hour.', address: ADDRESS, search: ['nightclub', 'discoteca', 'club', 'dance'] } });
+    const pin = this.G.gps?.add({ id: 'nightclub', x, z, icon: 'door', label: NAME, data: { text: 'Walk up to the door and press E. Open at any hour.', address: ADDRESS, search: ['razzmatazz', 'nightclub', 'discoteca', 'club', 'dance'] } });
     if (pin?.data) pin.data.visit = inside => this.visit(inside);
   }
   get on() { return !!this.room && this.foot.floor === this.room.floors; }
@@ -101,7 +101,7 @@ export class Nightclub {
   action() {
     if (!this.on) return this.near() && ['Enter ' + NAME, () => this.enter()];
     const f = this.foot, F = this.room.floors, dx = f.pos.x - F.fx, dz = f.pos.z - F.fz, x = dx * F.c + dz * F.s, z = dz * F.c - dx * F.s; if (f.act || f.shot || f.ask.open || f.y > F.fy + 1) return;
-    if (z > 12.2 && Math.abs(x) < 2.6) return ['Leave · Almogàvers', () => this.leave()];
+    if (z > 12.2 && Math.abs(x) < 2.6) return ['Leave · ' + NAME, () => this.leave()];
     if (x > 15.2 && z > -5.4 && z < 8.4) return ['Order at the bar', () => this.order()];
     if (Math.abs(x) < 14.6 && z < 10.6) return ['Dance', () => this.start()];
   }

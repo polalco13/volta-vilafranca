@@ -3,10 +3,12 @@ import { Vector4 } from 'three';
 import { U, clamp } from '../data.js';
 import { H } from '../land.js';
 import { L } from '../light/chunks.js';
+import { YOURS, homeOf, owns, sleep, visited } from '../agency/homes.js';
 import { FLAT, FRAME, LIFT, DOOR, ROOF, inward, level, step, toOwn, toWorld } from './place.js';
 
 const NEAR = 45,
   FAR = 260,
+  HOME = 'atic-gracia',
   RIDE = 3.4, // seconds in the lift
   BOX = 19; // half of the shadow box: it holds the flat and the terrace, so that shadows stand still when she walks
 const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
@@ -199,7 +201,10 @@ export class Penthouse {
     if (up) {
       this.ride = null;
       this.G.sound.ping(880, 0.5, 0.05);
-      this.ui.toast('The penthouse', 'Two floors, a terrace and a pool over the roofs of the Eixample.', 'The terrace is behind the dining table. The lift takes you back down.', 5000);
+      const { saved } = this.G.play;
+      if (visited(saved, HOME)) this.ui.save();
+      const text = owns(saved, HOME) ? YOURS : ['Two floors, a terrace and a pool over the roofs of the Eixample.', 'The terrace is behind the dining table. The lift takes you back down.'];
+      this.ui.toast('The penthouse', ...text, 5000);
       return;
     }
     this.busy = 'Going down…';
@@ -258,6 +263,8 @@ export class Penthouse {
     if (F.act || F.sat) return null;
     const [x, z] = this.own;
     if (!this.up && Math.hypot(x - LIFT.x0, z - LIFT.z) < 1.9) return ['Take the lift down to the street', () => this.leave()];
+    const { bed } = homeOf(HOME);
+    if (this.up && owns(this.G.play.saved, HOME) && Math.hypot(x - bed[0], z - bed[1]) < 1.15) return ['Sleep until morning', () => sleep(this.G, HOME)];
     let best = null,
       range = 1.35;
     for (const seat of this.seats) {

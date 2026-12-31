@@ -1,0 +1,8 @@
+{
+ "wall": {"part": 1, "p": [2.4, 1.5, -34], "yaw": 166, "pitch": 6, "f": 25, "photo": "2018-4.jpg"},
+ "lower": {"part": 0, "p": [-2.6, 1.5, -36], "yaw": -172, "pitch": 3, "f": 25, "photo": "2025-1.jpg"},
+ "bench": {"part": 0, "p": [-2.4, 1.6, -30], "yaw": -166, "pitch": 4, "f": 25, "photo": "2018-2.jpg"},
+ "mouth": {"part": 1, "p": [2.7, 1.6, 22], "yaw": 168, "pitch": 2, "f": 25, "photo": "P180914129.jpg"},
+ "well": {"zone": "w0", "p": [-40, 16.9, -46], "yaw": 160, "pitch": 10, "f": 25, "photo": "P180914130.jpg"},
+ "hall": {"hall": "h7", "f": 25, "far": 5.5, "side": 0, "photo": "P180914159.jpg"}
+}

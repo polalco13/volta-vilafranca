@@ -1,0 +1,9 @@
+{
+ "upper": {"part": 1, "p": [2.8, 1.6, 42], "yaw": 0, "pitch": 4, "f": 25, "photo": "P191127149.jpg"},
+ "lower": {"part": 0, "p": [-2.7, 1.6, -38], "yaw": -176, "pitch": 3, "f": 25, "photo": "2025-2.jpg"},
+ "mouth": {"part": 0, "p": [-2.4, 1.6, 13], "yaw": -20, "pitch": 2, "f": 25, "photo": "P191127183.jpg"},
+ "lifts": {"zone": "w0", "p": [-22, 4.5, 6.2], "yaw": -90, "pitch": 8, "f": 25, "photo": "P191127134.jpg"},
+ "stairs": {"zone": "w0", "p": [-28, 4.4, 6.2], "yaw": 90, "pitch": 4, "f": 25, "photo": "P191127203.jpg"},
+ "head": {"zone": "w0", "p": [-25, 43.6, 6.2], "yaw": -90, "pitch": 6, "f": 25, "photo": "P191127122.jpg"},
+ "hall": {"hall": "h7", "f": 25, "far": 7.4, "side": -1, "photo": "P191127089.jpg"}
+}

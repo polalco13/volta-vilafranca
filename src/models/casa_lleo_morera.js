@@ -138,8 +138,8 @@ function fronts(B, far) {
   return { wall, window_, sweep, cor, roll, carve, drum, col, cage, figure, quatre, line, head };
 }
 // rooms behind the panes: dark by day with a hint of curtain, at night a lamp near the ceiling and warm walls, some rooms unlit
-const ROOMS = (w = 2.6, h = 3.9, y0 = 0) => `float rh = kh(vec3(floor((kP.x + 20.) / ${w.toFixed(2)}), floor((kP.y - ${y0.toFixed(2)}) / ${h.toFixed(2)}), floor(kP.z / 6.))), ry = fract((kP.y - ${y0.toFixed(2)}) / ${h.toFixed(2)}), rx = fract((kP.x + 20.) / ${w.toFixed(2)}) - .5; diffuseColor.rgb *= .8 + .7 * smoothstep(.3, .36, abs(rx)) * step(.4, rh);`;
-const LAMPS = 'if (uNight > .01) { float on = step(.42, rh), lamp = exp(-dot(vec2(rx * 2.6, (ry - .8) * 3.9), vec2(rx * 2.6, (ry - .8) * 3.9)) * 5.); totalEmissiveRadiance += (vec3(.5, .3, .13) * (.25 + .75 * ry) + vec3(1.3, .95, .55) * lamp + vec3(.16, .1, .05) * smoothstep(.3, .36, abs(rx))) * on * (.2 + .22 * rh) * uNight; }';
+const ROOMS = (w = 2.6, h = 3.9, y0 = 0) => `float rh = kh(vec3(floor((kP.x + 20.) / ${w.toFixed(2)}), floor((kP.y - ${y0.toFixed(2)}) / ${h.toFixed(2)}), floor(kP.z / 6.))), ry = fract((kP.y - ${y0.toFixed(2)}) / ${h.toFixed(2)}), rx = fract((kP.x + 20.) / ${w.toFixed(2)}) - .5, rs = floor((kP.y - ${y0.toFixed(2)}) / ${h.toFixed(2)}), rf = floor((kP.x + 20.) / ${(w * 3).toFixed(2)}); diffuseColor.rgb *= .8 + .7 * smoothstep(.3, .36, abs(rx)) * step(.4, rh);`;
+const LAMPS = 'if (uNight > .01) { float on = inUse(kUse, rs, rf, rh), lamp = exp(-dot(vec2(rx * 2.6, (ry - .8) * 3.9), vec2(rx * 2.6, (ry - .8) * 3.9)) * 5.); totalEmissiveRadiance += (vec3(.5, .3, .13) * (.25 + .75 * ry) + vec3(1.3, .95, .55) * lamp + vec3(.16, .1, .05) * smoothstep(.3, .36, abs(rx))) * on * (.2 + .22 * rh) * uNight; }';
 const WASH = (a, y, w, b = .04) => `if (uNight > .01) totalEmissiveRadiance += diffuseColor.rgb * vec3(1., .79, .52) * (${b} + ${a} * exp(-abs(kP.y - ${y.toFixed(1)}) * ${w})) * clamp(.75 + .45 * kN.z - .45 * kN.y, .08, 1.3) * step(-8., kP.z) * uNight;`;
 export async function build(k, detail) {
   await M.figures();

@@ -1,0 +1,51 @@
+{
+ "l4": {
+  "photo": "P050602017.jpg",
+  "part": 0,
+  "p": [
+   5.4,
+   1.6,
+   -36
+  ],
+  "yaw": 0,
+  "pitch": 2,
+  "f": 26
+ },
+ "landing4": {
+  "photo": "P050602023.jpg",
+  "walk": 0,
+  "s": 10.5,
+  "f": 24,
+  "yaw": -30
+ },
+ "passage": {
+  "photo": "P050602024.jpg",
+  "walk": 4,
+  "s": 14,
+  "back": true,
+  "side": 0.4,
+  "f": 24
+ },
+ "start": {
+  "photo": "P050607271.jpg",
+  "hall": "h4",
+  "f": 24,
+  "far": 2,
+  "back": true,
+  "yaw": -50
+ },
+ "landing5": {
+  "photo": "P050607272.jpg",
+  "walk": 8,
+  "s": 0,
+  "f": 22,
+  "yaw": 8
+ },
+ "l5": {
+  "photo": "P050607273.jpg",
+  "walk": 9,
+  "s": 13.5,
+  "yaw": 40,
+  "f": 22
+ }
+}

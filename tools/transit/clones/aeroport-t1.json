@@ -1,0 +1,9 @@
+{
+ "2": {"part": 0, "p": [-6.3, 1.6, 30], "yaw": -8, "f": 24, "photo": "Barcelona-metro-Aeroport-T1-L9.jpg"},
+ "4": {"part": 0, "p": [4.6, 1.6, 46], "yaw": -38, "pitch": 0, "f": 22, "photo": "Estaci-metro-Aeroport-T1-01-2018.jpg"},
+ "8": {"part": 0, "p": [6.7, 1.6, 24], "yaw": -8, "pitch": 5, "f": 22, "photo": "P160130115.jpg"},
+ "9": {"part": 0, "p": [-2.4, 1.6, 36], "yaw": 8, "pitch": 4, "f": 22, "photo": "P160130196.jpg"},
+ "s1": {"part": 0, "p": [1.2, 1.6, 25.4], "yaw": -4, "pitch": 6, "f": 22, "photo": "P160130197.jpg"},
+ "h1": {"zone": "h0", "along": true, "part": 0, "p": [-1.4, 7.6, 6.4], "yaw": 176, "pitch": -4, "f": 22, "photo": "P160130160.jpg"},
+ "h2": {"zone": "h0", "along": true, "part": 0, "p": [19, 7.6, 3], "yaw": -98, "pitch": 1, "f": 22, "photo": "P160130170.jpg"}
+}

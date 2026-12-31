@@ -1,0 +1,7 @@
+{ "1": { "part": 0, "p": [1.1, 1.62, 31], "yaw": -8, "pitch": 6, "f": 24, "photo": "Estaci__Canyelles_octubre_2023.jpg" },
+  "2": { "part": 0, "p": [0.5, 1.62, 29.2], "yaw": 0, "pitch": 6, "f": 26, "photo": "Barcelona_Metro_-_Canyelles_platform.jpg" },
+  "3": { "zone": "h1", "p": [-7.4, 6.9, -61.6], "yaw": 170, "pitch": -14, "f": 24, "photo": "P050510192.jpg" },
+  "4": { "zone": "h1", "p": [-8.8, 6.8, -68.6], "yaw": 40, "pitch": 2, "f": 24, "photo": "P050510194.jpg" },
+  "5": { "zone": "h0", "p": [-4.6, 6.8, 75.2], "yaw": 12, "pitch": 3, "f": 24, "photo": "P050510218.jpg" },
+  "6": { "zone": "h1", "p": [-3.4, 6.9, -62.6], "yaw": 184, "pitch": -12, "f": 24, "photo": "P050510216.jpg" },
+  "7": { "part": 0, "p": [0.3, 1.62, 40], "yaw": 180, "pitch": 9, "f": 22 } }

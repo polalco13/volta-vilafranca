@@ -1,0 +1,43 @@
+{
+ "lobby": {
+  "photo": "P091214278.jpg",
+  "walk": 1,
+  "s": 4.5,
+  "f": 22
+ },
+ "down": {
+  "photo": "P091214283.jpg",
+  "walk": 0,
+  "s": 0,
+  "f": 20
+ },
+ "hall": {
+  "photo": "P091214282.jpg",
+  "hall": "h1",
+  "f": 22,
+  "far": 3,
+  "back": true
+ },
+ "l1": {
+  "photo": "C_Estaci-Fondo-2019-01_2019.jpg",
+  "part": 0,
+  "p": [
+   6,
+   1.6,
+   20
+  ],
+  "yaw": -5,
+  "f": 26
+ },
+ "across": {
+  "photo": "C_Estaci-de-Fondo-L1_2026.jpg",
+  "part": 0,
+  "p": [
+   -6,
+   1.6,
+   10
+  ],
+  "yaw": 30,
+  "f": 24
+ }
+}

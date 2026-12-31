@@ -1,0 +1,484 @@
+{
+ "sources": {
+  "street_a": {
+   "file": "mly/602260747843747.jpg",
+   "title": "Mapillary 602260747843747",
+   "page": "https://www.mapillary.com/app/?pKey=602260747843747",
+   "date": "2017-11-18",
+   "licence": "CC BY-SA 4.0",
+   "camera": {
+    "s": 148.8,
+    "t": -25.2,
+    "above_pavement": 1.66
+   }
+  },
+  "street_b": {
+   "file": "mly/821951061860888.jpg",
+   "title": "Mapillary 821951061860888",
+   "page": "https://www.mapillary.com/app/?pKey=821951061860888",
+   "date": "2017-11-18",
+   "licence": "CC BY-SA 4.0"
+  },
+  "street_c": {
+   "file": "mly/2854349674815344.jpg",
+   "title": "Mapillary 2854349674815344",
+   "page": "https://www.mapillary.com/app/?pKey=2854349674815344",
+   "date": "2017-11-18",
+   "licence": "CC BY-SA 4.0",
+   "camera": {
+    "s": 64.0,
+    "t": -29.4,
+    "above_pavement": 1.49
+   }
+  },
+  "street_d": {
+   "file": "mly/586647045629625.jpg",
+   "title": "Mapillary 586647045629625",
+   "page": "https://www.mapillary.com/app/?pKey=586647045629625",
+   "date": "2017-11-18",
+   "licence": "CC BY-SA 4.0",
+   "camera": {
+    "s": 93.1,
+    "t": -29.2,
+    "above_pavement": 1.5
+   }
+  },
+  "street_e": {
+   "file": "mly/467745631116178.jpg",
+   "title": "Mapillary 467745631116178",
+   "page": "https://www.mapillary.com/app/?pKey=467745631116178",
+   "date": "2017-11-18",
+   "licence": "CC BY-SA 4.0",
+   "camera": {
+    "s": 90.7,
+    "t": -29.6,
+    "above_pavement": 1.57
+   }
+  },
+  "street_f": {
+   "file": "mly/477025486946110.jpg",
+   "title": "Mapillary 477025486946110",
+   "page": "https://www.mapillary.com/app/?pKey=477025486946110",
+   "date": "2017-05-07",
+   "licence": "CC BY-SA 4.0",
+   "camera": {
+    "s": 74.0,
+    "t": -4.6,
+    "above_pavement": 1.47
+   }
+  },
+  "street_g": {
+   "file": "mly/161312319261148.jpg",
+   "title": "Mapillary 161312319261148",
+   "page": "https://www.mapillary.com/app/?pKey=161312319261148",
+   "date": "2017-11-18",
+   "licence": "CC BY-SA 4.0",
+   "camera": {
+    "s": 54.0,
+    "t": -28.4,
+    "above_pavement": 1.67
+   }
+  },
+  "street_h": {
+   "file": "mly/1069338362071658.jpg",
+   "title": "Mapillary 1069338362071658",
+   "page": "https://www.mapillary.com/app/?pKey=1069338362071658",
+   "date": "2025-08-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "street_i": {
+   "file": "mly/1079002377665909.jpg",
+   "title": "Mapillary 1079002377665909",
+   "page": "https://www.mapillary.com/app/?pKey=1079002377665909",
+   "date": "2025-08-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "street_j": {
+   "file": "mly/25059193457002137.jpg",
+   "title": "Mapillary 25059193457002137",
+   "page": "https://www.mapillary.com/app/?pKey=25059193457002137",
+   "date": "2025-08-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "street_k": {
+   "file": "mly/1119379413451080.jpg",
+   "title": "Mapillary 1119379413451080",
+   "page": "https://www.mapillary.com/app/?pKey=1119379413451080",
+   "date": "2025-08-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "street_l": {
+   "file": "mly/1030037259309063.jpg",
+   "title": "Mapillary 1030037259309063",
+   "page": "https://www.mapillary.com/app/?pKey=1030037259309063",
+   "date": "2025-05-27",
+   "licence": "CC BY-SA 4.0"
+  },
+  "street_m": {
+   "file": "mly/1087833980229640.jpg",
+   "title": "Mapillary 1087833980229640",
+   "page": "https://www.mapillary.com/app/?pKey=1087833980229640",
+   "date": "2025-08-23",
+   "licence": "CC BY-SA 4.0"
+  },
+  "street_n": {
+   "file": "mly/1120567316765862.jpg",
+   "title": "Mapillary 1120567316765862",
+   "page": "https://www.mapillary.com/app/?pKey=1120567316765862",
+   "date": "2025-05-27",
+   "licence": "CC BY-SA 4.0"
+  },
+  "street_2018": {
+   "file": "p19/Borsa_de_Barcelona_febrer2018.jpg",
+   "title": "File:Borsa de Barcelona febrer2018.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABorsa_de_Barcelona_febrer2018.jpg",
+   "date": "2018-02-17 12:26:59",
+   "licence": "CC BY-SA 4.0",
+   "author": "Asolepascual",
+   "camera": {
+    "s": 92.73,
+    "t": 10.24,
+    "above_sea": 26.08,
+    "bearing": 253.5,
+    "pitch": 15.0,
+    "fov": 48.4
+   }
+  },
+  "street_2015": {
+   "file": "p20/Passeig_de_Gràcia_20.jpg",
+   "title": "Passeig de Gràcia 20.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3APasseig_de_Gr%C3%A0cia_20.jpg",
+   "date": "2015-03-19",
+   "author": "Xavier Badia Castellà",
+   "licence": "CC BY-SA 3.0",
+   "camera": {
+    "s": 59.49,
+    "t": -9.51,
+    "above_sea": 24.59,
+    "yaw": 48.21,
+    "pitch": 12.82,
+    "fov": 29.5
+   },
+   "note": "The picture was squeezed by about 5 % in height when its author straightened it; the camera belongs to a copy stretched back by 1.05."
+  },
+  "street_2017": {
+   "file": "p20/BCN_Passeig_de_Gràcia_20.jpg",
+   "title": "BCN Passeig de Gràcia, 20.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABCN_Passeig_de_Gr%C3%A0cia%2C_20.jpg",
+   "date": "2017-03-09 16:22:32",
+   "author": "Jordiferrer",
+   "licence": "CC BY-SA 4.0",
+   "camera": {
+    "s": 65.74,
+    "t": 12.06,
+    "above_sea": 25.11,
+    "yaw": 62.3,
+    "pitch": 26.01,
+    "fov": 67.37
+   }
+  },
+  "street_map": {
+   "title": "Map 1:500 of the metropolitan area, edition 2026",
+   "author": "ICGC and AMB",
+   "licence": "CC BY 4.0"
+  },
+  "street_ortho20": {
+   "title": "Orthophotograph of 2020, 10 cm",
+   "author": "ICGC",
+   "licence": "CC BY 4.0"
+  },
+  "street_ortho24": {
+   "title": "Orthophotograph of 2024, 25 cm",
+   "author": "ICGC",
+   "licence": "CC BY 4.0"
+  },
+  "street_guys": {
+   "file": "web/fiveguys/c162-Restaurant-Five-Guys-Passeig-de-Gracia-facade.jpg",
+   "title": "Picture of Five Guys, Passeig de Gràcia 28, on a page about the restaurant",
+   "use": "looked at, not copied"
+  },
+  "lead20b": {
+   "file": "p20/028_Edifici_al_pg._de_Gràcia_20_Barcelona_.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:028_Edifici_al_pg._de_Gr%C3%A0cia,_20_(Barcelona).jpg",
+   "date": "2016-01-01",
+   "author": "Enric",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ "plot": {
+  "name": "Things on the pavements between Gran Via and Diputació",
+  "models": [
+   "quiosc_gracia",
+   "quiosc_once_gracia",
+   "jardinera_rodona",
+   "senyal_direccio",
+   "senyal_prioritat",
+   "placa_bus_taxi",
+   "armari_formigo",
+   "aparcabicis_parell",
+   "motos_gracia",
+   "tapa_quadrada",
+   "tapa_rodona"
+  ],
+  "facts": [
+   {
+    "what": "Newspaper kiosk at s 115.6 to 121.7, t -24.3 to -21.3",
+    "grade": "B",
+    "sources": [
+     "street_map",
+     "street_ortho20",
+     "street_ortho24",
+     "street_a",
+     "street_2018",
+     "street_h",
+     "street_i"
+    ],
+    "note": "Drawn on the 2026 map, seen in both orthophotographs; in 2024 the awning is out over the front. The first photograph of August 2025 shows its roof, a post and its posters behind the glare of the windscreen, the second does not reach it."
+   },
+   {
+    "what": "Measures of the kiosk: walls 2.58 m, roof 3.0 to 3.17 m, posters 0.78 to 2.47 m high, three on the long wall and one on each end, red bands 2.95 m long",
+    "grade": "B",
+    "sources": [
+     "street_a",
+     "street_2018"
+    ],
+    "note": "Two solved cameras agree to about 5 cm. The red bands hang about 5 cm lower than photograph a gives. The red edge at the front corner of the end up the street is about 5 cm wide and covers only the upper part (2017)."
+   },
+   {
+    "what": "Pictures in the poster cases, prints behind the glass, goods on the shelves",
+    "grade": "C",
+    "sources": [
+     "street_a",
+     "street_b"
+    ],
+    "note": "Neutral pictures of our own instead of the advertisements. Kinds of goods as in 2017, numbers and colours free."
+   },
+   {
+    "what": "Four turning racks and the folding board",
+    "grade": "C",
+    "sources": [
+     "street_a",
+     "street_b",
+     "street_2018"
+    ],
+    "note": "One rack and the board measured in 2017. They are moved every day."
+   },
+   {
+    "what": "Front of the counter between the racks",
+    "grade": "C",
+    "sources": [
+     "street_b"
+    ],
+    "note": "No photograph shows it straight on."
+   },
+   {
+    "what": "Lottery booth at s 53.7 to 54.8, t 20.5 to 21.6: blue, white below, under a curved pale green roof",
+    "grade": "B",
+    "sources": [
+     "street_map",
+     "street_2015"
+    ],
+    "note": "Form of 19 March 2015: a poster over the whole road side, on the upper side a window with a board of six tickets above, counter about 1.1 m up, a vault in white pipes close above the booth with blue slats in the gap. The words of the poster are read only in part and completed. Its place and its 1.1 m come from the 2026 map; heights follow from that width. That the booth is ONCE's follows from its poster and form. No photograph of 2024. Its back and lower side are inferred."
+   },
+   {
+    "what": "Round planters at s 36.9 and 39.8, t -15.5",
+    "grade": "B",
+    "sources": [
+     "street_ortho20",
+     "street_g",
+     "street_c",
+     "street_ortho24"
+    ],
+    "note": "2017 and 2020; in 2024 one shows inside the building site, which is left out here."
+   },
+   {
+    "what": "Round planters at s 93.6 and 95.0, t -15.9",
+    "grade": "B",
+    "sources": [
+     "street_2018",
+     "street_ortho20",
+     "street_j"
+    ],
+    "note": "2018, 2020 and among the planters of August 2025. 1.3 m wide and 0.72 m high after the photograph of 2018. The two stand almost touching in 2018, about 1.4 m from middle to middle."
+   },
+   {
+    "what": "Round planters at s 82.0 and 87.2, t -15.3",
+    "grade": "C",
+    "sources": [
+     "street_ortho24",
+     "street_j"
+    ],
+    "note": "Round dark spots of 1.5 m in 2024, vans stood there in 2020. August 2025 shows several planters on this stretch."
+   },
+   {
+    "what": "Round planter at s 125.6, t 15.1",
+    "grade": "A",
+    "sources": [
+     "street_ortho24"
+    ],
+    "note": "In 2020 it stood 1.6 m further down."
+   },
+   {
+    "what": "Round planter at s 128.1, t -15.7",
+    "grade": "C",
+    "sources": [
+     "street_ortho20"
+    ],
+    "note": "Seen in 2020; under a tree's shadow in 2024."
+   },
+   {
+    "what": "Round planters at s 91.0 and 93.6, t 14.8",
+    "grade": "C",
+    "sources": [
+     "street_guys"
+    ],
+    "note": "The picture shows two near the terrace of number 28; their place is estimated, under leaves in both orthophotographs."
+   },
+   {
+    "what": "Direction sign at s 64.2, t -11.2",
+    "grade": "B",
+    "sources": [
+     "street_f",
+     "street_d",
+     "street_k"
+    ],
+    "note": "2017 from two sides, and August 2025. Two cameras put it within 1.5 m."
+   },
+   {
+    "what": "Bus and taxi plate on the lamp post at s 120.2, t -10.0",
+    "grade": "B",
+    "sources": [
+     "street_h",
+     "street_i"
+    ],
+    "note": "August 2025, two photographs. Height 3.3 to 4.3 m is estimated."
+   },
+   {
+    "what": "Bus and taxi plate on the lamp post at s 59.9, t 9.5",
+    "grade": "C",
+    "sources": [
+     "street_l"
+    ],
+    "note": "May 2025; which post it is follows from the order of the posts."
+   },
+   {
+    "what": "Sign of the priority zone at s 138.5, t -19.9",
+    "grade": "C",
+    "sources": [
+     "street_a"
+    ],
+    "note": "Measured in 2017 only. A rule of the road, so it is kept."
+   },
+   {
+    "what": "Concrete cabinet at s 51.1, t -20.8, 1.1 m high",
+    "grade": "C",
+    "sources": [
+     "street_c"
+    ],
+    "note": "Measured in 2017 only; under leaves in both orthophotographs. A fixed box, so it is kept. It stands at s 51, not 60: the pose Mapillary gives is wrong by several metres. The scrawls are our own."
+   },
+   {
+    "what": "Eight bicycle stands from s 37.3 to 45.2, t -10.4, and the litter bin at their lower end",
+    "grade": "B",
+    "sources": [
+     "street_ortho20",
+     "street_g",
+     "street_f",
+     "street_m"
+    ],
+    "note": "2017, 2020, and August 2025 for the lower end. The open data puts twelve in this row, 1 to 3 m further up."
+   },
+   {
+    "what": "Litter bin at s 80.2, t -21.0, between lantern and bench",
+    "grade": "C",
+    "sources": [
+     "street_d",
+     "street_e"
+    ],
+    "note": "2017, two solved cameras. This one hangs between two posts; the game has the bin on one post here too."
+   },
+   {
+    "what": "Litter bin at s 140.8, t -25.0",
+    "grade": "C",
+    "sources": [
+     "street_a"
+    ],
+    "note": "Measured at s 141.5 in 2017, set at the end of the surveyed area."
+   },
+   {
+    "what": "Benches on the odd side",
+    "grade": "C",
+    "sources": [
+     "street_d",
+     "street_e",
+     "street_2018",
+     "street_ortho20"
+    ],
+    "note": "Beside the lanterns at s 64.5, 79.8, 95.6, 111.2 and 126.6. Six measured in photographs of 2017 and 2018, the bench at 128.2 seen in 2020. Those at 62.7, 66.2 and 78.1 rest partly on the open data, shifted by 6.8 m as the measured ones demand."
+   },
+   {
+    "what": "Bench at s 57.4, t 21.4",
+    "grade": "C",
+    "sources": [
+     "street_2017"
+    ],
+    "note": "Seen from behind in 2017, place along the street about 1 m."
+   },
+   {
+    "what": "Motorbikes at s 99.8 to 107.8, t 9.8",
+    "grade": "B",
+    "sources": [
+     "street_ortho24",
+     "street_h",
+     "street_i"
+    ],
+    "note": "A row of dark shapes in 2024 and in 2025. Kinds and colours free."
+   },
+   {
+    "what": "Motorbikes on the odd side at s 66 to 72, 106 and 113",
+    "grade": "C",
+    "sources": [
+     "street_ortho24",
+     "street_d",
+     "street_j",
+     "street_k"
+    ],
+    "note": "Rows in 2017 and 2025, single machines in 2024."
+   },
+   {
+    "what": "Covers in the pavement: 22 square, 5 round",
+    "grade": "B",
+    "sources": [
+     "street_ortho20",
+     "street_d",
+     "street_c"
+    ],
+    "note": "Read from the orthophotograph of 2020 to about 0.2 m; those under trees are missing. The long grates at s 41, t 12, s 104, t 9.6 and s 108, t 12.4 are not drawn."
+   },
+   {
+    "what": "form of the benches: three slats in the back, four in the seat, flat legs of cast aluminium that end in arm rests, 1.8 m long",
+    "grade": "A",
+    "sources": [
+     "lead20b",
+     "street_a"
+    ],
+    "note": "model src/models/banc_liviano.js; depth and thickness of the parts are inferred (C)"
+   },
+   {
+    "what": "form of the bin: dark drum of pierced sheet, wider at the top, on one post",
+    "grade": "A",
+    "sources": [
+     "street_a"
+    ],
+    "note": "model src/models/paperera_passeig.js; height 1.02 m and width 0.42 m are read from one picture (C)"
+   }
+  ],
+  "left_out": [
+   "Telephone kiosk near s 64, t -21 and advertising column near s 69, t -20: 2017 only.",
+   "Blue cabinet near s 40, t -21.7: 2017 only, no trace in 2020.",
+   "Bicycle parking plate on the lamp post at s 41.3, t -9.7: 2017 only.",
+   "Building site at s 36 to 55 on both sides, 2024 and 2025: temporary.",
+   "Lift, stairs and signs of the car park at s 64 to 73, t 9 to 12: not part of this task."
+  ]
+ }
+}

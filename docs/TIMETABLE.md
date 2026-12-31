@@ -23,6 +23,7 @@ A line that is new or has a new end needs its two relations of OpenStreetMap in 
 - **A bus** has only the moment it leaves in its timetable: it arrives up to 14 s before. Between two timed stops of TMB the others are shared out by distance.
 - **Times no train can keep.** FGC rounds to half minutes (la Bonanova to Muntaner, 577 m in 30 s). There the train leaves on time and arrives later, taking it from its stand of at least 8 s. That is 4 % of the arrivals on rails, 34 s at most; about 0.3 % of the stops are also left late.
 - **The funicular of Montjuïc** runs "every 13 minutes" in the timetable, without exact times; ours are counted from the first.
+- **A stop on request** stands in no timetable. Carretera de les Aigües, on the funicular of Vallvidrera, comes from `CALLS` in `tools/transit.py`: every car calls there for 9 s, inside the printed 180 s, and the two cars pass in the loop. `python3 tools/transit.py calls` puts such stops into finished files.
 - **Trains appear** at their first platform up to a minute before they leave and go from their last one after 25 to 40 s: the timetable does not say which train turns into which.
 - **Stops** are the middle of the platform where OpenStreetMap has it (464 of 898), else the point it gives.
 

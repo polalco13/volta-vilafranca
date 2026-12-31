@@ -60,12 +60,12 @@ export function yieldToTraffic(drive, path, m) {
   }
 
   for (const v of traffic.v) {
-    if (v === drive.car || v.loose === body) continue;
+    if (v.below || v === drive.car || v.loose === body) continue;
     const kind = traffic.types[v.t];
     watch(v, Math.sin(v.yaw), -Math.cos(v.yaw), kind.L / 2, kind.w);
   }
   for (const r of traffic.riders) {
-    if (r !== drive.outline && r !== traffic.bike && r.body !== body) watch(r, r.fx, r.fz, r.hl, r.hw, r.hl < .5);
+    if (!r.below && r !== drive.outline && r !== traffic.bike && r.body !== body) watch(r, r.fx, r.fz, r.hl, r.hw, r.hl < .5);
   }
   const crossing = new Set(traffic.people.walkingOver);
   for (const p of traffic.people.p) if (p.road || p.over || p.lead?.over) crossing.add(p);

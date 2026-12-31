@@ -1,0 +1,48 @@
+{
+ "passage": {
+  "photo": "P050608181.jpg",
+  "walk": 3,
+  "s": 50,
+  "f": 24
+ },
+ "landing": {
+  "photo": "P050511124.jpg",
+  "walk": 3,
+  "s": -1,
+  "back": true,
+  "f": 20
+ },
+ "l3": {
+  "photo": "Sants_Estacio_Line3.jpg",
+  "part": 0,
+  "p": [
+   5.2,
+   1.6,
+   30
+  ],
+  "yaw": -3,
+  "f": 24
+ },
+ "l5": {
+  "photo": "Sants_Estacio_Line5.jpg",
+  "part": 1,
+  "p": [
+   -5.4,
+   1.6,
+   20
+  ],
+  "yaw": 4,
+  "f": 24
+ },
+ "under": {
+  "photo": "P050608171.jpg",
+  "walk": 5,
+  "s": 20,
+  "f": 22
+ },
+ "hall": {
+  "hall": "h0",
+  "f": 22,
+  "far": 6
+ }
+}

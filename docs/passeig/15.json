@@ -1,0 +1,469 @@
+{
+  "sources": {
+    "15a": {
+      "file": "p15/Passeig_de_Gràcia_15.jpg",
+      "title": "Passeig de Gràcia 15.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3APasseig_de_Gr%C3%A0cia_15.jpg",
+      "date": "2017-04-02",
+      "author": "Xavier Badia Castellà",
+      "licence": "CC BY-SA 3.0",
+      "camera": {
+        "s": 68.61,
+        "t": 9.05,
+        "above_sea": 25.67,
+        "bearing": 226.7,
+        "pitch": 2.9,
+        "fov": 44.9
+      },
+      "note": "Its verticals were straightened, which squeezed it: solved on a copy made 1.065 times taller (1920 x 2767), centre of projection at row 2181. Trees hide much of the second to fourth bay between 10 and 20 m."
+    },
+    "15b": {
+      "file": "p15/Passeig_de_Gràcia_15_portal.jpg",
+      "title": "Passeig de Gràcia 15 portal.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3APasseig_de_Gr%C3%A0cia_15_portal.jpg",
+      "date": "2017-04-06",
+      "author": "Xavier Badia Castellà",
+      "licence": "CC BY-SA 3.0",
+      "camera": {
+        "s": 67.41,
+        "t": -22.31,
+        "above_sea": 25.43,
+        "bearing": 229.5,
+        "pitch": 10.6,
+        "fov": 60.7
+      }
+    },
+    "15c": {
+      "file": "cadastre/0425204.jpg",
+      "url": "https://ovc.catastro.meh.es (front photograph)",
+      "date": "about 2014 to 2017; the left shop is still a bakery",
+      "licence": "Dirección General del Catastro",
+      "camera": {
+        "s": 66.51,
+        "t": -17.47,
+        "above_sea": 25.58,
+        "bearing": 229.4,
+        "pitch": 18.7,
+        "fov": 84.0
+      }
+    },
+    "15d": {
+      "file": "mly/386879802462920.jpg",
+      "url": "https://www.mapillary.com/app/?pKey=386879802462920",
+      "date": "2017-11-18",
+      "licence": "CC BY-SA 4.0",
+      "camera": {
+        "s": 84.39,
+        "t": -28.12,
+        "above_sea": 25.45,
+        "bearing": 139.3,
+        "pitch": 1.0,
+        "fov": 46.8
+      },
+      "note": "Kept aside: nothing was measured from it. Its camera was fitted to ten points of the finished model, mean error 8.4 dots of 2048. The fuller body of the consoles and the pale left wall of the right shop were corrected after looking at it."
+    },
+    "15e": {
+      "file": "mly/136514441851127.jpg",
+      "url": "https://www.mapillary.com/app/?pKey=136514441851127",
+      "date": "2017-11-18",
+      "licence": "CC BY-SA 4.0",
+      "note": "looked at for the depth of the jambs, the plinths and the consoles; not solved"
+    },
+    "15f": {
+      "file": "mly/1588430278033252.jpg",
+      "url": "https://www.mapillary.com/app/?pKey=1588430278033252",
+      "date": "2015-01-14",
+      "licence": "CC BY-SA 4.0",
+      "note": "the upper storeys, the terraces and the penthouse from the other side of Gran Via; looked at, not solved"
+    },
+    "15g": {
+      "url": "https://www.openstreetmap.org/node/5607365623/history",
+      "date": "checked on the spot 2023-10-28 and 2026-05-24",
+      "licence": "ODbL",
+      "note": "FC Barcelona Official Store, number 15, since 2018-05-09"
+    },
+    "15h": {
+      "url": "https://www.openstreetmap.org/node/2968921893/history",
+      "date": "checked on the spot 2023-10-28 and 2026-05-24",
+      "licence": "ODbL",
+      "note": "Tommy Hilfiger, since 2014-07-18"
+    },
+    "15s1": {
+      "file": "p13/Passeig_de_Gràcia_13.jpg",
+      "title": "Passeig de Gràcia 13.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3APasseig_de_Gr%C3%A0cia_13.jpg",
+      "date": "2016-08-03",
+      "author": "Xavier Badia Castellà",
+      "licence": "CC BY-SA 3.0",
+      "camera": {
+        "s": -23.51,
+        "t": 6.68,
+        "above_sea": 25.1,
+        "bearing": 275.1,
+        "pitch": 8.4,
+        "fov": 30.8
+      }
+    },
+    "15s2": {
+      "file": "p13/154_Cinema_Comèdia_antic_Palau_Marcet_pg._de_Gràcia_-_Gran_Via_Barcelona_.jpg",
+      "title": "154 Cinema Comèdia, antic Palau Marcet, pg. de Gràcia - Gran Via (Barcelona).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3A154_Cinema_Com%C3%A8dia%2C_antic_Palau_Marcet%2C_pg._de_Gr%C3%A0cia_-_Gran_Via_%28Barcelona%29.jpg",
+      "date": "2016-01-04 12:41:47",
+      "author": "Enric",
+      "licence": "CC BY-SA 4.0",
+      "camera": {
+        "s": 15.55,
+        "t": -8.79,
+        "above_sea": 24.52,
+        "bearing": 257.1,
+        "pitch": 18.2,
+        "fov": 46.2
+      }
+    },
+    "15s3": {
+      "file": "p13/Comedia_de_Barcelona.jpg",
+      "title": "Comedia de Barcelona.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AComedia_de_Barcelona.jpg",
+      "date": "02/09/2019 (according to Exif data)",
+      "author": "exilexi",
+      "licence": "CC BY 4.0",
+      "camera": {
+        "s": -5.91,
+        "t": 20.34,
+        "above_sea": 25.6,
+        "bearing": 263.1,
+        "pitch": 5.0,
+        "fov": 44.6
+      },
+      "note": "kept aside: used for no measurement, only to check the finished model"
+    },
+    "15s4": {
+      "file": "p13/Palau_Marcet_P1340801.JPG",
+      "title": "Palau Marcet P1340801.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File%3APalau_Marcet_P1340801.JPG",
+      "date": "2011-09-09 12:17:47",
+      "author": "Pere López",
+      "licence": "CC BY-SA 3.0",
+      "camera": {
+        "s": 37.19,
+        "t": -13.66,
+        "above_sea": 25.65,
+        "bearing": 252.1,
+        "pitch": 29.9,
+        "fov": 29.7
+      }
+    },
+    "wall15": {
+      "file": "p13/Passeig_de_Gràcia_13.jpg",
+      "title": "File:Passeig de Gràcia 13.jpg", "page": "https://commons.wikimedia.org/wiki/File%3APasseig_de_Gr%C3%A0cia_13.jpg", "date": "2016-08-03", "author": "Xavier Badia Castellà", "licence": "CC BY-SA 3.0",
+      "note": "the party walls of nos. 15 and 17 above Palau Marcet"
+    }
+  },
+  "plot": {
+    "name": "Passeig de Gràcia 15",
+    "model": "src/models/passeig_gracia_15.js",
+    "shops": [
+      "src/stores/barca.js",
+      "src/stores/tommy.js"
+    ],
+    "facts": [
+      {
+        "what": "five bays at -6.34, -3.16, 0.02, 3.20 and 6.38 m from the middle; floors at 5.66, 10.11, 14.20, 17.75, 21.17 and 24.16 m; roof terrace at 27.15 m",
+        "grade": "B",
+        "sources": [
+          "15a",
+          "15b",
+          "15c",
+          "lidar"
+        ],
+        "note": "the axes of two cameras agree within 5 cm, those at the left end within 10 cm"
+      },
+      {
+        "what": "ground floor: raised courses, granite plinth 0.95 m high, two shop openings 3.8 m wide and 4.12 m high in flat frames, arched house door 2.12 m wide",
+        "grade": "A",
+        "sources": [
+          "15b",
+          "15c"
+        ]
+      },
+      {
+        "what": "twelve consoles under the first balcony, six of them with a rosette block; keystone with a monogram and the year 1890",
+        "grade": "A",
+        "sources": [
+          "15b"
+        ]
+      },
+      {
+        "what": "reading of the monogram as JMD over JYE",
+        "grade": "C",
+        "sources": [
+          "15b"
+        ],
+        "note": "worn; the first line is clear, the second is not"
+      },
+      {
+        "what": "ironwork of the house door: rows of scales 0.19 m apart, crest, steel frame with PG. DE GRÀCIA, 15, leaf with four groups of three bars",
+        "grade": "A",
+        "sources": [
+          "15b"
+        ]
+      },
+      {
+        "what": "hall behind the house door: lantern",
+        "grade": "B",
+        "sources": [
+          "15a",
+          "15b"
+        ]
+      },
+      {
+        "what": "hall behind the house door: walls and steps",
+        "grade": "D",
+        "sources": [],
+        "note": "only darkness and reflections are seen; drawn plain and dark"
+      },
+      {
+        "what": "long marble balcony of the first floor: 13 + 7 + 14 + 7 + 13 balusters, two pieces 0.12 m further out with ten discs each",
+        "grade": "A",
+        "sources": [
+          "15b",
+          "15c"
+        ]
+      },
+      {
+        "what": "long balcony of the second floor: the same division",
+        "grade": "B",
+        "sources": [
+          "15a",
+          "15c"
+        ],
+        "note": "the middle is behind leaves in 15a and small in 15c"
+      },
+      {
+        "what": "third floor: deep balconies at the second and fourth window, guards of ten balusters at the first, third and fifth",
+        "grade": "B",
+        "sources": [
+          "15a",
+          "15c"
+        ]
+      },
+      {
+        "what": "coved underside of the deep balconies: its profile",
+        "grade": "C",
+        "sources": [
+          "15c"
+        ]
+      },
+      {
+        "what": "fourth floor: a small balcony on five consoles at each window, eleven balusters",
+        "grade": "B",
+        "sources": [
+          "15a",
+          "15c"
+        ],
+        "note": "counted on the first and fifth; the second to fourth are seen in part"
+      },
+      {
+        "what": "fifth-floor balcony with 11 + 20 + 11 balusters; dentils under it; five windows in the middle and one on each side; sixth floor with five windows, scrolls under the outer two",
+        "grade": "B",
+        "sources": [
+          "15a",
+          "15f"
+        ]
+      },
+      {
+        "what": "side terraces with 17 balusters, corner piers and dark steel pergolas of seven bars",
+        "grade": "A",
+        "sources": [
+          "15a",
+          "15f"
+        ]
+      },
+      {
+        "what": "set-back wall of the terraces 2.65 m behind the front and its balustrade",
+        "grade": "B",
+        "sources": [
+          "15a",
+          "lidar"
+        ]
+      },
+      {
+        "what": "doors in the set-back wall and in the penthouse: number and size",
+        "grade": "C",
+        "sources": [
+          "15f"
+        ],
+        "note": "glass is seen, not its division"
+      },
+      {
+        "what": "penthouse with broken corners, front 3.6 m behind the building line, roof at 30.4 m, balustrade to 31.3 m",
+        "grade": "B",
+        "sources": [
+          "15a",
+          "15f",
+          "lidar"
+        ]
+      },
+      {
+        "what": "blocks behind (33.4, 35.7 and 36.9 m), side yard, back wing, chimney on the left",
+        "grade": "B",
+        "sources": [
+          "cad",
+          "lidar"
+        ],
+        "note": "their sides to the yard and to no. 17 are drawn plain: no photograph shows them"
+      },
+      {
+        "what": "south wall over no. 13, 28.1 m high: ochre fields in red frames, ladders of painted ashlar at the edges, bands of red lines at 11.3, 20.8 and 24.5 m",
+        "grade": "B",
+        "sources": [
+          "15s1",
+          "15s2",
+          "15s3",
+          "15s4",
+          "lidar"
+        ],
+        "note": "squared up from three photographs of 2016 to 2019, which agree within about 0.3 m"
+      },
+      {
+        "what": "painted fields behind the first two of each row",
+        "grade": "C",
+        "sources": [
+          "15s1"
+        ],
+        "note": "the roofs of no. 13 hide most of them; carried on at the same spacing"
+      },
+      {
+        "what": "long opening in the painted wall between 11.5 and 17.3 m behind the front",
+        "grade": "B",
+        "sources": [
+          "15s1",
+          "15s3"
+        ],
+        "note": "half hidden by the roof of no. 13; what lies in it is drawn as a plain back wall"
+      },
+      {
+        "what": "upper block set back 1.5 m: four tall and two small windows, a lower row of six, white flues in groups of one, four and two, a bent pipe and a duct",
+        "grade": "B",
+        "sources": [
+          "15s1",
+          "15s2",
+          "15s3"
+        ],
+        "note": "places squared up from 15s1; feet of the lower row are hidden by the painted wall"
+      },
+      {
+        "what": "state of the shutters: each window as on 2 or 6 April 2017 where it is seen",
+        "grade": "B",
+        "sources": [
+          "15a",
+          "15b",
+          "15c"
+        ],
+        "note": "windows behind leaves are taken from 15c or chosen"
+      },
+      {
+        "what": "FC Barcelona Official Store in the left opening in September 2024",
+        "grade": "A",
+        "sources": [
+          "15g"
+        ],
+        "note": "the same shop on the spot before and after"
+      },
+      {
+        "what": "its look: crest, board with FCBARCELONA and OFFICIAL STORE, strips of light, three posts, ticket poster, pink pillar, footballer on green",
+        "grade": "C",
+        "sources": [
+          "15a",
+          "15b"
+        ],
+        "note": "seen in April 2017; no photograph of the front of 2024 was found"
+      },
+      {
+        "what": "the back of its room: shelves, tables",
+        "grade": "D",
+        "sources": []
+      },
+      {
+        "what": "Tommy Hilfiger in the right opening in September 2024",
+        "grade": "A",
+        "sources": [
+          "15h"
+        ],
+        "note": "the same shop on the spot before and after"
+      },
+      {
+        "what": "its look: black panel with set-off letters and flag, slanted window on the right, open way in on the left, red shelves",
+        "grade": "C",
+        "sources": [
+          "15b",
+          "15d"
+        ],
+        "note": "seen in April and November 2017; no photograph of the front of 2024 was found"
+      },
+      {
+        "what": "its goods, dummies, picture and the back of the room",
+        "grade": "D",
+        "sources": []
+      }
+    ],
+    "front": [
+      59.6,
+      76.65
+    ],
+    "width": 17.05,
+    "pavement_above_sea": 23.789,
+    "roof": [
+      {
+        "what": "terraces at 27.2 m, roof of the penthouse at 30.4 m, main roof at 33.4 m",
+        "grade": "A",
+        "sources": [
+          "ortho",
+          "lidar"
+        ]
+      },
+      {
+        "what": "machine house at 35.9 m, louvred block at 36.7 m, glass roof, white dividing wall",
+        "grade": "B",
+        "sources": [
+          "ortho",
+          "ortho24",
+          "lidar"
+        ]
+      },
+      {
+        "what": "air conditioners, steel frame, duct",
+        "grade": "B",
+        "sources": [
+          "ortho",
+          "ortho24"
+        ]
+      },
+      {
+        "what": "party wall above Palau Marcet: four painted fields, windows and white flues of the block above, railing, dishes, chimney",
+        "grade": "B",
+        "sources": [
+          "wall15",
+          "ortho"
+        ],
+        "note": "seen on a photograph of 2016; the lower edge of the lower fields and the windows hidden by the palace are inferred; whether the paint was the same in 2024 is not known"
+      },
+      {
+        "what": "parasols, seats and plants",
+        "grade": "C",
+        "sources": [
+          "ortho24"
+        ],
+        "note": "kind inferred from outline and colour"
+      },
+      {
+        "what": "parapets, thin railings, antennas and the look of the walls between the roofs",
+        "grade": "C",
+        "sources": [
+          "ortho"
+        ],
+        "note": "their run is read from shadows on the orthophotograph; heights of 0.3 to 1 m, profiles and colours of the walls are inferred"
+      }
+    ]
+  }
+}

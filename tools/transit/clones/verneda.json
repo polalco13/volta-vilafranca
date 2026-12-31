@@ -1,0 +1,8 @@
+{
+  "1": { "part": 0, "p": [-4.7, 1.6, 34], "yaw": 12, "pitch": 0, "f": 24, "photo": "s3-03.jpg" },
+  "2": { "part": 0, "p": [-5.0, 1.6, 30], "yaw": 14, "pitch": 4, "f": 26, "photo": "s3-02.jpg" },
+  "3": { "part": 0, "p": [-4.4, 1.6, 11], "yaw": 72, "pitch": 5, "f": 28, "photo": "tc-02verneda-03.jpg" },
+  "4": { "part": 0, "p": [5.0, 1.7, 40], "yaw": -14, "pitch": 9, "f": 24, "photo": "tc-02verneda-06.jpg" },
+  "h0": { "zone": "h0", "along": 1, "part": 0, "p": [5.6, 6.9, -4.6], "yaw": 205, "pitch": 2, "f": 24, "photo": "tc-02verneda-00.jpg" },
+  "h1": { "zone": "h0", "along": 1, "part": 0, "p": [-4.6, 6.9, 4.4], "yaw": 24, "pitch": 2, "f": 24, "photo": "tc-02verneda-01.jpg" }
+}

@@ -67,7 +67,7 @@ export class Boost {
     this.was = null;
     c.damage?.feel(c);
   }
-  flames() { const D = this.drive, { bits } = D.extras[0].air || {}, c = D.body; if (!bits) return; for (const s of [-1, 1]) for (let i = 0; i < 2; i++) { const b = s * c.hw * .55, x = c.x - c.fx * (c.hl + .05) - c.fz * b, z = c.z - c.fz * (c.hl + .05) + c.fx * b; bits.add(SPARK, x, .3, z, c.vx * .72 - c.fx * 3 + (Math.random() - .5) * 1.2, .2 + Math.random() * .5, c.vz * .72 - c.fz * 3 + (Math.random() - .5) * 1.2, .016 + Math.random() * .012, .1 + Math.random() * .12, 3, 9, 26); } }
+  flames() { const D = this.drive; if (D.body.light) return; const { bits } = D.extras[0].air || {}, c = D.body; if (!bits) return; for (const s of [-1, 1]) for (let i = 0; i < 2; i++) { const b = s * c.hw * .55, x = c.x - c.fx * (c.hl + .05) - c.fz * b, z = c.z - c.fz * (c.hl + .05) + c.fx * b; bits.add(SPARK, x, .3, z, c.vx * .72 - c.fx * 3 + (Math.random() - .5) * 1.2, .2 + Math.random() * .5, c.vz * .72 - c.fz * 3 + (Math.random() - .5) * 1.2, .016 + Math.random() * .012, .1 + Math.random() * .12, 3, 9, 26); } }
   /** The colours of the picture, once a frame. */
   grade(dt) {
     const D = this.drive, active = this.mood && this.active, still = active && D.view.still;

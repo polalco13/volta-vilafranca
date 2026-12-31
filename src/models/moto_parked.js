@@ -6,8 +6,10 @@ export const meta = {
   about: 'The cut corners of the Eixample, made so that trams could turn, now hold long rows of parked motorbikes.',
 };
 /** The scooter of moto_scooter.js without its rider; big: with a tall see-through screen. */
-function scooter(k, far, big) {
-  const m = bare(k, far ? 1 : 0, { bare: true }), n = far ? 3 : 8; m.clear = []; if (!big) return m;
+function scooter(k, far, big) { const m = bare(k, far ? 1 : 0, { bare: true }); m.clear = []; return big ? screen(k, m, far) : m; }
+/** Puts the tall screen on the pieces m of a scooter. */
+export function screen(k, m, far) {
+  const n = far ? 3 : 8; m.clear ??= [];
   const at = (t, i) => { const a = (i / n - .5) * 1.7, w = .2 + .03 * Math.sin(t * 3); return [Math.sin(a) * w, 1.0 + t * .46, -.34 - Math.cos(a) * .17 + t * .17]; }, rows = [0, .35, .7, 1].map(t => Array.from({ length: n + 1 }, (_, i) => at(t, i))), tint = g => { const c = g.attributes.color; for (let i = 0; i < c.count; i++) c.setXYZ(i, .0104, .34 / 20, .0104); return g; };
   m.clear.push(tint(k.skin(rows, 0xffffff)), tint(k.skin(rows.slice().reverse(), 0xffffff))); if (!far) m.matte.push(k.tube([...rows.map(q => q[0]), ...rows[3].slice(1, -1), ...rows.map(q => q[n]).reverse()], .006, 0x17191b, 26, 4)); return m;
 }
@@ -23,9 +25,12 @@ function motorbike(k, far) {
   metal.push(rod([.17, .27, .28], [.2, .42, .74], .05, 0x9da1a3, .056, far ? 6 : 14));
   return { tint, matte, metal };
 }
-export function build(k, detail) {
+/** Where the three stand in the row: [right, back, turned, leaning]. */
+export const STAND = [[-.82, .04, .07, .05], [0, -.05, -.03, .04], [.84, .02, .05, .11]];
+/** o.without: places of STAND that are empty, because somebody rides that one (src/drive/moto). */
+export function build(k, detail, { without = [] } = {}) {
   const far = detail > 0, P = { tint: [], paint: [], matte: [], metal: [], cloth: [], glass: [], clear: [] }, pl = [], col = new k.THREE.Color();
-  const place = (m, x, z, yaw, lean, hex, s, tail) => { const o = { at: [x, 0, z], rot: [0, yaw, lean], scale: s }; for (const n in m) if (n !== 'tint') P[n].push(...k.put(m[n].flat(3).filter(Boolean), o)); for (const g of k.put(m.tint.flat(3), o)) { if (hex === null) { P.tint.push(g); continue; } col.set(hex); const a = g.attributes.color.array; for (let i = 0; i < a.length; i += 3) { a[i] *= col.r; a[i + 1] *= col.g; a[i + 2] *= col.b; } P.paint.push(g); } const [y, q, t] = tail; if (far) P.matte.push(k.put(k.box(.22, .16, .012, 0xdcdcd6, 0, y, q, t), o)); else { const i = pl.length, c = k.card(.22, .16, 0, y, q, t), u = c.attributes.uv; for (let j = 0; j < u.count; j++) u.setXY(j, (u.getX(j) + i) / 3, u.getY(j)); pl.push(k.put(c, o)); } };
-  place(scooter(k, far, false), -.82, .04, .07, .05, null, 1, [.5, .8875, -.12]); place(scooter(k, far, true), 0, -.05, -.03, .04, 0x46525c, [1.1, 1.07, 1.1], [.5, .8875, -.12]); place(motorbike(k, far), .84, .02, .05, .11, 0x9c1a1c, 1, [.66, .942, .3]);
-  return { parts: P, contact: far ? false : [1.15, .8, .35, .55], extra: far ? [] : [k.decal(k.merge(pl), 660, 160, c => { for (let i = 0; i < 3; i++) squarePlate(c, number(k, i + 6), i * 220, 0, 1); }, { key: 'moto-parked-plates', rough: .45 })] };
+  const place = (n, make, hex, s, tail) => { if (without.includes(n)) return; const m = make(), [x, z, yaw, lean] = STAND[n], o = { at: [x, 0, z], rot: [0, yaw, lean], scale: s }; for (const q in m) if (q !== 'tint') P[q].push(...k.put(m[q].flat(3).filter(Boolean), o)); for (const g of k.put(m.tint.flat(3), o)) { if (hex === null) { P.tint.push(g); continue; } col.set(hex); const a = g.attributes.color.array; for (let i = 0; i < a.length; i += 3) { a[i] *= col.r; a[i + 1] *= col.g; a[i + 2] *= col.b; } P.paint.push(g); } const [y, q, t] = tail; if (far) P.matte.push(k.put(k.box(.22, .16, .012, 0xdcdcd6, 0, y, q, t), o)); else { const i = n, c = k.card(.22, .16, 0, y, q, t), u = c.attributes.uv; for (let j = 0; j < u.count; j++) u.setXY(j, (u.getX(j) + i) / 3, u.getY(j)); pl.push(k.put(c, o)); } };
+  place(0, () => scooter(k, far, false), null, 1, [.5, .8875, -.12]); place(1, () => scooter(k, far, true), 0x46525c, [1.1, 1.07, 1.1], [.5, .8875, -.12]); place(2, () => motorbike(k, far), 0x9c1a1c, 1, [.66, .942, .3]);
+  return { parts: P, contact: far || without.length ? false : [1.15, .8, .35, .55], extra: far ? [] : [k.decal(k.merge(pl), 660, 160, c => { for (let i = 0; i < 3; i++) squarePlate(c, number(k, i + 6), i * 220, 0, 1); }, { key: 'moto-parked-plates', rough: .45 })] };
 }

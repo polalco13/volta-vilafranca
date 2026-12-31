@@ -1,0 +1,45 @@
+{
+ "1": {
+  "part": 0,
+  "p": [
+   5.4,
+   1.6,
+   36
+  ],
+  "yaw": -15,
+  "pitch": 5,
+  "f": 23,
+  "photo": "C_Estaci-Rambla-Just-Oliveras-octubre-2023_2023.jpg"
+ },
+ "2": {
+  "part": 0,
+  "p": [
+   -5.0,
+   1.5,
+   -34
+  ],
+  "yaw": 146,
+  "pitch": 6,
+  "f": 25,
+  "photo": "P4250117.jpg"
+ },
+ "g": {
+  "zone": "h1",
+  "along": true,
+  "p": [
+   4.2,
+   7.6,
+   -6.6
+  ],
+  "yaw": -62,
+  "pitch": 0,
+  "f": 18
+ },
+ "h0": {
+  "hall": "h0",
+  "f": 20,
+  "far": 1.6,
+  "back": true,
+  "photo": "P4250115.jpg"
+ }
+}

@@ -38,13 +38,14 @@ export async function requests(drive, batch) {
   return offers;
 }
 
-export function waitingPassenger(drive, { pickup, passenger }) {
-  const people = drive.traffic.people, { x, z, dx, dz, half } = pickup;
-  if (!people.crowd || !people.B[passenger.model]) return;
-  for (const side of [1, -1]) for (const along of [0, 3, -3, 6, -6]) {
+/** Somebody on the pavement beside a stop; side: 1 for its right, -1 for its left, neither for whichever has room. */
+export function waitingPassenger(drive, { x, z, dx, dz, half, side: only }, model) {
+  const people = drive.traffic.people;
+  if (!people.crowd || !people.B[model]) return;
+  for (const side of only ? [only] : [1, -1]) for (const along of [0, 3, -3, 6, -6]) {
     const u = x + dx * along - dz * side * (half + .9), v = z + dz * along + dx * side * (half + .9);
     if (drive.streets.surface(u, v) !== 1 || drive.streets.bumpPosts({ x: u, z: v }, .35)) continue;
     const yaw = Math.atan2(x - u, v - z);
-    return people.make({ id: passenger.model, x: u, z: v, yaw, mode: 'stand', home: [u, v, yaw] });
+    return people.make({ id: model, x: u, z: v, yaw, mode: 'stand', home: [u, v, yaw] });
   }
 }

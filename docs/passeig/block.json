@@ -1,0 +1,208 @@
+{
+ "about": "Passeig de Gràcia between Gran Via and Carrer de la Diputació. s: metres up the street from the middle of the Gran Via fountain, t: metres to the right of its axis, heights above the pavement before each house.",
+ "reference_date": "September 2024",
+ "grades": {
+  "A": "observed",
+  "B": "confirmed by a second source",
+  "C": "inferred",
+  "D": "unknown or known to differ"
+ },
+ "frame": {
+  "origin": [
+   -144,
+   -271
+  ],
+  "up": [
+   -0.67983528,
+   -0.73336484
+  ],
+  "across": [
+   0.73336484,
+   -0.67983528
+  ]
+ },
+ "sources": {
+  "cad": {
+   "url": "https://ovc.catastro.meh.es (front photographs and plots)",
+   "date": "about 2014 to 2017",
+   "licence": "Dirección General del Catastro"
+  },
+  "lidar": {
+   "url": "https://www.icgc.cat (LiDAR of Catalonia, third coverage)",
+   "date": "file of 2025",
+   "licence": "CC BY 4.0"
+  },
+  "map": {
+   "url": "https://www.icgc.cat (city map 1:500 with AMB)",
+   "date": "edition of 2026",
+   "licence": "CC BY 4.0"
+  },
+  "ortho": {
+   "url": "https://www.icgc.cat (orthophoto 10 cm)",
+   "date": "2020",
+   "licence": "CC BY 4.0"
+  },
+  "dash": {
+   "url": "https://www.mapillary.com",
+   "ids": [
+    "1221638713062380",
+    "1120567316765862",
+    "1030037259309063",
+    "1034564205228611"
+   ],
+   "date": "March to August 2025",
+   "licence": "CC BY-SA 4.0"
+  },
+  "ortho24": {
+   "url": "https://www.icgc.cat (orthophoto 25 cm)",
+   "date": "2024",
+   "licence": "CC BY 4.0",
+   "note": "Shows the terraces of nos. 24 and 28, and a temporary building site at s 36 to 55 on both sides, which is left out of the game."
+  },
+  "ortho25": {
+   "url": "https://www.icgc.cat (orthophoto 25 cm)",
+   "date": "2025",
+   "licence": "CC BY 4.0"
+  }
+ },
+ "files": {
+  "13": "13.json",
+  "15": "15.json",
+  "17": "17.json",
+  "18": "18.json",
+  "19": "19.json",
+  "19b": "19b.json",
+  "20": "20.json",
+  "22": "22.json",
+  "24": "24.json",
+  "26": "26.json",
+  "28": "28.json",
+  "30": "30.json",
+  "passage": "passage.json",
+  "street": "street.json",
+  "kiosk": "street_kiosk.json",
+  "metro": "street_metro.json",
+  "lamp": "street_lamp.json"
+ },
+ "sections": [
+  {
+   "s": [
+    40,
+    50
+   ],
+   "even": [
+    "18"
+   ],
+   "odd": [
+    "13"
+   ]
+  },
+  {
+   "s": [
+    50,
+    60
+   ],
+   "even": [
+    "18",
+    "20"
+   ],
+   "odd": [
+    "15",
+    "13"
+   ]
+  },
+  {
+   "s": [
+    60,
+    70
+   ],
+   "even": [
+    "20",
+    "22"
+   ],
+   "odd": [
+    "15"
+   ]
+  },
+  {
+   "s": [
+    70,
+    80
+   ],
+   "even": [
+    "22",
+    "24"
+   ],
+   "odd": [
+    "17",
+    "15"
+   ]
+  },
+  {
+   "s": [
+    80,
+    90
+   ],
+   "even": [
+    "24",
+    "26",
+    "passage"
+   ],
+   "odd": [
+    "17"
+   ]
+  },
+  {
+   "s": [
+    90,
+    100
+   ],
+   "even": [
+    "26",
+    "28"
+   ],
+   "odd": [
+    "19",
+    "17"
+   ]
+  },
+  {
+   "s": [
+    100,
+    110
+   ],
+   "even": [
+    "28"
+   ],
+   "odd": [
+    "19"
+   ]
+  },
+  {
+   "s": [
+    110,
+    120
+   ],
+   "even": [
+    "28",
+    "30"
+   ],
+   "odd": [
+    "19"
+   ]
+  },
+  {
+   "s": [
+    120,
+    130
+   ],
+   "even": [
+    "30"
+   ],
+   "odd": [
+    "19b",
+    "19"
+   ]
+  }
+ ]
+}

@@ -13,7 +13,7 @@ Every model hands back `parts: { slot: [shapes] }`. The slot decides how a shape
 | `paint`, `tint` | painted metal or wood; `tint` is multiplied by the colour of each copy | clear coat, slight orange peel, dust near the ground, beads of rain, small chips |
 | `metal`, `gold` | bare metal; polished brass, gilding | wear, soft street reflection |
 | `matte`, `cloth` | plastic and anything dull; cloth, fur, moss | fine grain; weave |
-| `glass`, `window`, `curtain`, `clear` | dark glass; windows lit at night; office towers; see-through glass | street reflection, stronger at a glancing angle |
+| `glass`, `window`, `curtain`, `clear` | dark glass; windows lit by the hours of the house (landmarks: `src/models/_purpose.js`); office towers, the same; see-through glass | street reflection, stronger at a glancing angle |
 | `glow`, `signal` | lamps lit at night; lamps lit always | pale lamps become ribbed glass by day |
 | `gel`, `hull`, `canvas`, `teak`, `pane` | boats: clean gloss paint, the same in the colour of the copy, cloth in the colour of the copy, laid deck with caulking, dark cabin glass | shine shows sea, sky and far shore instead of the street; no road dust; `pane` lit in some cabins at night, never when darker than 0x0c0c0c |
 | `chrome`, `rubber`, `leather`, `flesh`, `timber` | new, optional | mirror finish; dull black with dust; creases and sheen; soft warm shading; grain and chipped edges |

@@ -1,0 +1,312 @@
+{
+ "sources": {
+  "24b": {
+   "url": "https://www.poblesdecatalunya.cat (Casa Pere Llibre)",
+   "date": "2021 and 2022",
+   "author": "Albert Esteves",
+   "licence": "not stated; looked at, not copied"
+  },
+  "26f": {
+   "url": "https://www.mur-arq.com (page on the Arket shop)",
+   "files": "mur_05 to mur_08, mur_10 to mur_12",
+   "date": "July 2024",
+   "licence": "not stated; looked at, not copied",
+   "note": "Phone photographs. mur_00, mur_01 and mur_02 of the same page carry the tag \"Made with Google AI\" and were not used; mur_03, mur_04 and mur_09 have the same odd sizes and were not used either."
+  },
+  "28d": {
+   "file": "recent/180_Passeig_de_Gràcia_Barcelona_Sant_Jordi_2025_banc_fanal_i_parada_d_Abacus.jpg",
+   "title": "180 Passeig de Gràcia (Barcelona), Sant Jordi 2025, banc fanal i parada d'Abacus.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3A180_Passeig_de_Gr%C3%A0cia_%28Barcelona%29%2C_Sant_Jordi_2025%2C_banc_fanal_i_parada_d%27Abacus.jpg",
+   "date": "2025-04-23 19:00:26",
+   "author": "Enric",
+   "licence": "CC BY-SA 4.0",
+   "note": "Taken beside the bench-lamp at s 126.9; shows gable, parapets and attic. Kept aside until the house was built, then used for the crown."
+  },
+  "lamp1": {
+   "file": "lamp/Pere_Falqués_1906_Straßenlaterne_1.JPG",
+   "title": "Pere Falqués 1906 Straßenlaterne 1.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Pere_Falqu%C3%A9s_1906_Stra%C3%9Fenlaterne_1.JPG",
+   "date": "2008-10-11",
+   "author": "böhringer friedrich",
+   "licence": "CC BY-SA 2.5"
+  },
+  "lamp2": {
+   "file": "lamp/093_Banc_fanal_del_passeig_de_Gràcia_Barcelona_al_fons_Fundació_Suñol_i_Casa_Ramon_Casas.jpg",
+   "title": "093 Banc fanal del passeig de Gràcia (Barcelona), al fons Fundació Suñol i Casa Ramon Casas.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:093_Banc_fanal_del_passeig_de_Gr%C3%A0cia_(Barcelona),_al_fons_Fundaci%C3%B3_Su%C3%B1ol_i_Casa_Ramon_Casas.jpg",
+   "date": "2016-01-01 17:57:30",
+   "author": "Enric",
+   "licence": "CC BY-SA 4.0"
+  },
+  "lamp3": {
+   "file": "lamp/Barcelona_-_Bancs-fanals.jpg",
+   "title": "Barcelona - Bancs-fanals.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Bancs-fanals.jpg",
+   "date": "Taken on 29 May 2017, 10:50:57",
+   "author": "Fred Romero",
+   "licence": "CC BY 2.0"
+  },
+  "tile": {
+   "file": "tiles/Andreu_ledoux_bcn-2009_131.jpg",
+   "title": "Andreu ledoux bcn-2009 131.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAndreu_ledoux_bcn-2009_131.jpg",
+   "date": "2012-06-15",
+   "author": "Andreuledoux",
+   "licence": "CC BY-SA 3.0"
+  },
+  "tile2": {
+   "file": "tiles/Barcelona_2015_10_12_3627_22816749489_.jpg",
+   "title": "Barcelona 2015 10 12 3627 (22816749489).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABarcelona_2015_10_12_3627_%2822816749489%29.jpg",
+   "date": "Taken on 12 October 2015, 09:54",
+   "author": "Harvey Barrison from Massapequa, NY, USA",
+   "licence": "CC BY-SA 2.0"
+  },
+  "nov17": {
+   "url": "https://www.mapillary.com",
+   "ids": [
+    "586647045629625",
+    "528310545242633",
+    "587827095528132",
+    "1088858274938665",
+    "900213577486392",
+    "265120405347167"
+   ],
+   "date": "18 November 2017",
+   "author": "one walk along the odd side",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ "street": {
+  "paving": [
+   {
+    "what": "Gaudí tiles from the kerb to the house fronts, 25 cm wide, neutral grey, worn",
+    "grade": "A",
+    "sources": [
+     "tile",
+     "tile2",
+     "26f",
+     "dash"
+    ]
+   },
+   {
+    "what": "relief of the tile traced stroke by stroke",
+    "grade": "A",
+    "sources": [
+     "tile"
+    ]
+   },
+   {
+    "what": "which tiles are worn",
+    "grade": "C",
+    "sources": [
+     "tile2"
+    ]
+   },
+   {
+    "what": "a strip of granite slabs 0.34 m wide along the odd pavement at t -23.7, between older greyer tiles near the houses and newer ones",
+    "grade": "A",
+    "sources": [
+     "ortho",
+     "nov17"
+    ]
+   },
+   {
+    "what": "ribbed bands that lead to crossings and bus stops at s 32, 82, 88 and 134",
+    "grade": "A",
+    "sources": [
+     "ortho",
+     "nov17"
+    ],
+    "note": "parts under trees are inferred (C): the odd end at Diputació and the even band at s 82 beyond the side lane"
+   },
+   {
+    "what": "ribbed tiles behind the dropped kerbs",
+    "grade": "A",
+    "sources": [
+     "ortho"
+    ],
+    "note": "those along Gran Via and Diputació outside the picture are inferred (C)"
+   },
+   {
+    "what": "pattern of the older tile near the houses",
+    "grade": "D",
+    "note": "seen only as a tone from above; drawn with the same relief"
+   },
+   {
+    "what": "temporary works at s 82 to 88 (2020) and s 36 to 55 (2024, 2025)",
+    "grade": "A",
+    "sources": [
+     "ortho",
+     "ortho24"
+    ],
+    "note": "left out of the game"
+   }
+  ],
+  "kerbs": [
+   {
+    "what": "kerbs of both pavements from Gran Via to Diputació, with their round corners, laid from the city map; main road at t -9.0 and 8.8 m near Gran Via, -9.37 and 8.4 m at Diputació",
+    "grade": "B",
+    "sources": [
+     "map",
+     "ortho"
+    ]
+   },
+   {
+    "what": "side lanes of asphalt level with the pavement: t -19.86 to -17.05 on the odd side, 16.45 to 20.0 on the even side",
+    "grade": "B",
+    "sources": [
+     "map",
+     "ortho",
+     "nov17"
+    ]
+   },
+   {
+    "what": "white granite ramps where the side lanes meet Gran Via",
+    "grade": "A",
+    "sources": [
+     "ortho"
+    ],
+    "note": "those at Diputació lie under trees and are inferred (C)"
+   },
+   {
+    "what": "a wide granite border behind the kerbstone",
+    "grade": "A",
+    "sources": [
+     "ortho"
+    ]
+   },
+   {
+    "what": "dropped kerbs at the two crossings of the main road",
+    "grade": "A",
+    "sources": [
+     "ortho"
+    ],
+    "note": "the game drops 2.6 m, the street about 4.8 m"
+   }
+  ],
+  "trees": [
+   {
+    "what": "55 trees at their places",
+    "grade": "B",
+    "sources": [
+     "map",
+     "ortho"
+    ]
+   },
+   {
+    "what": "shape of each crown",
+    "grade": "C",
+    "sources": [
+     "dash"
+    ]
+   }
+  ],
+  "lamps": [
+   {
+    "what": "32 lanterns, 10 posts and 2 candelabra at their places",
+    "grade": "B",
+    "sources": [
+     "map"
+    ]
+   },
+   {
+    "what": "three bench-lamps at s 51.9, 92.1 and 126.9, iron doors to the road",
+    "grade": "B",
+    "sources": [
+     "map",
+     "dash",
+     "26f",
+     "28d"
+    ]
+   },
+   {
+    "what": "form of the bench-lamp",
+    "grade": "A",
+    "sources": [
+     "lamp1",
+     "lamp2",
+     "lamp3"
+    ]
+   },
+   {
+    "what": "its height of 7.8 m",
+    "grade": "C",
+    "sources": [
+     "lamp1"
+    ],
+    "note": "from the height of its seat"
+   }
+  ],
+  "terraces": [
+   {
+    "what": "three sage-green parasols of 4 m, troughs of grey wood with rusty lattices and ivy before nos. 22 and 24",
+    "grade": "B",
+    "sources": [
+     "24b",
+     "ortho24"
+    ],
+    "note": "photographs of 2021 and 2022; the cloth is seen again in 2024"
+   },
+   {
+    "what": "tables and chairs under them",
+    "grade": "C",
+    "sources": [
+     "24b"
+    ]
+   }
+  ],
+  "markings": [
+   {
+    "what": "six lanes: buses and taxis down, one down, three up, buses and taxis up, with solid, double and broken lines at their places",
+    "grade": "B",
+    "sources": [
+     "ortho",
+     "ortho24"
+    ],
+    "note": "the orthophotographs of 2020, 2024 and 2025 agree"
+   },
+   {
+    "what": "two crossings between rows of white squares, stop lines, nine arrows, the hatched wedge at Gran Via",
+    "grade": "B",
+    "sources": [
+     "ortho",
+     "ortho24"
+    ]
+   },
+   {
+    "what": "BUS TAXI at s 51, 103 and 125",
+    "grade": "A",
+    "sources": [
+     "ortho",
+     "ortho24"
+    ],
+    "note": "the word on the up lane at s 103 is half hidden by a tree"
+   },
+   {
+    "what": "eight closed trenches and patches of darker asphalt",
+    "grade": "A",
+    "sources": [
+     "ortho",
+     "ortho24"
+    ]
+   },
+   {
+    "what": "bicycle lane and islands of the Gran Via junction as rebuilt after 2020",
+    "grade": "D",
+    "sources": [
+     "ortho24"
+    ],
+    "note": "outside the block; the game keeps its own junction there"
+   },
+   {
+    "what": "yellow marks of the two loading bays on the side lanes",
+    "grade": "D",
+    "sources": [
+     "ortho"
+    ],
+    "note": "mostly hidden by vans; not drawn"
+   }
+  ]
+ }
+}

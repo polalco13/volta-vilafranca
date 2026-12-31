@@ -1,0 +1,7 @@
+{
+ "upper": {"part": 1, "p": [-2.7, 1.6, 40], "yaw": 0, "pitch": 4, "f": 25, "photo": "P190306012.jpg"},
+ "mouth": {"part": 1, "p": [-2.4, 1.6, -8], "yaw": -156, "pitch": 2, "f": 25, "photo": "P190306019.jpg"},
+ "escalators": {"zone": "w0", "p": [21.3, 16.3, -18], "yaw": 176, "pitch": 12, "f": 25, "photo": "P190306037.jpg"},
+ "head": {"zone": "w0", "p": [17, 34.6, -15.5], "yaw": 130, "pitch": 2, "f": 25, "photo": "P190306041.jpg"},
+ "hall": {"hall": "h7", "f": 25, "far": 6, "side": 0, "photo": "P190306047.jpg"}
+}

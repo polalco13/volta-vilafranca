@@ -1,0 +1,7 @@
+{
+ "1": { "part": 0, "p": [5.7, 1.5, 11], "yaw": -11, "pitch": -1, "f": 26, "photo": "cm-Estació_Gornal_octubre_2023_2.jpg" },
+ "2": { "part": 0, "p": [0.3, 6.6, -22.4], "yaw": 181, "pitch": -12, "f": 26, "photo": "cm-Estació_Gornal_octubre_2023_1.jpg", "zone": "h0", "along": true },
+ "3": { "part": 0, "p": [10.6, 1.5, -13.6], "yaw": -14, "pitch": 0, "f": 25, "photo": "fgc-P160714035.jpg" },
+ "4": { "part": 0, "p": [5.2, 1.6, -22.4], "yaw": -90, "pitch": 1, "f": 26, "photo": "fgc-P181122041.jpg" },
+ "h": { "part": 0, "p": [20.8, 6.5, -36.2], "yaw": -62, "pitch": -5, "f": 25, "photo": "fgc-P080204026.jpg", "zone": "h0", "along": true }
+}

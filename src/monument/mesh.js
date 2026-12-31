@@ -3,10 +3,10 @@
 import * as THREE from 'three';
 import { hash } from '../data.js';
 export const V = (x, y, z) => new THREE.Vector3(x, y, z), PI = Math.PI, TAU = PI * 2;
-/** How fine the helpers work: 0 near, 1 far, 2 middle. mason() sets it. */
-export const LOD = { level: 0 };
+/** How fine the helpers work. level: 0 near, 1 far, 2 middle; mason() sets it. fine: below 1 for a near version with hundreds of like ornaments, which then get fewer steps round their curves and no broken edges under 11 mm. */
+export const LOD = { level: 0, fine: 1 };
 /** Number of steps round a curve: n near, fewer in the middle and far versions. */
-export const seg = (n, least = 3) => Math.max(least, Math.round(n * [1, .3, .55][LOD.level]));
+export const seg = (n, least = 3) => Math.max(least, Math.round(n * [1, .3, .55][LOD.level] * LOD.fine));
 export const near = () => LOD.level === 0, far = () => LOD.level === 1;
 const rgb = h => [h >> 16 & 255, h >> 8 & 255, h & 255];
 
@@ -51,7 +51,7 @@ const nrm = (a, b) => { const x = b[1] - a[1], y = a[0] - b[0], l = Math.hypot(x
 /** A slab with this outline: front face at z = 0, going back d. holes, bevel (broken edge), back: true closes it behind. */
 export function slab(outline, d, o = {}) { const P = ccw(clean(outline)), b = o.bevel || 0, H = (o.holes || []).map(h => ccw(clean(h))), g = [face(b ? offset(P, -b) : P, { ...o, holes: H.map(h => b ? offset(h, b) : h) }), sides(P, -b, -d, o), ...H.map(h => sides(h, -b, -d, { ...o, inside: true }))]; if (b) { const ring = (Q, s, inside) => surface([Q.map(p => [...p, -b]), offset(Q, s * b).map(p => [...p, 0])], { closeU: true, crease: 32, ...o, flip: inside }); g.push(ring(P, -1, false), ...H.map(h => ring(h, 1, true))); } if (o.back) g.push(put(face(P, { ...o, holes: H }), { scale: [1, 1, -1], at: [0, 0, -d] })); return join(g); }
 /** A squared stone: base centre at 0,0,0. bevel breaks the edges. */
-export function block(w, h, d, o = {}) { const b = Math.min(o.bevel ?? 0, w / 3, h / 3, d / 3), x = w / 2, z = d / 2, g = new Mesh({ blocks: 0, ...o });
+export function block(w, h, d, o = {}) { const b = LOD.fine < 1 && o.bevel < .011 ? 0 : Math.min(o.bevel ?? 0, w / 3, h / 3, d / 3), x = w / 2, z = d / 2, g = new Mesh({ blocks: 0, ...o });
   if (!b || LOD.level) { const q = (...p) => g.quad(...p); q([-x, 0, z], [x, 0, z], [x, h, z], [-x, h, z]); q([x, 0, -z], [-x, 0, -z], [-x, h, -z], [x, h, -z]); q([x, 0, z], [x, 0, -z], [x, h, -z], [x, h, z]); q([-x, 0, -z], [-x, 0, z], [-x, h, z], [-x, h, -z]); q([-x, h, z], [x, h, z], [x, h, -z], [-x, h, -z]); if (!o.open) q([-x, 0, -z], [x, 0, -z], [x, 0, z], [-x, 0, z]); return g.done(); }
   const ring = (e, y) => [[-x + e, z], [x - e, z], [x, z - e], [x, -z + e], [x - e, -z], [-x + e, -z], [-x, -z + e], [-x, z - e]].map(([a, c]) => [a, y, c]), inn = y => [[-x + b, z - b], [x - b, z - b], [x - b, z - b], [x - b, -z + b], [x - b, -z + b], [-x + b, -z + b], [-x + b, -z + b], [-x + b, z - b]].map(([a, c]) => [a, y, c]); const s = surface([inn(0), ring(b, b), ring(b, h - b), inn(h)], { closeU: true, crease: 20, blocks: 0, ...o, uv: null }), t = inn(h), u = inn(0); g.poly([t[0], t[1], t[3], t[5]]); g.poly([u[5], u[3], u[1], u[0]]); return join([s, g.done()]); }
 /** Turned body: profile [[radius, height], ...] from below. n sides; flat: true for a polygon (then a flat side faces +z). a0, a1: only a sector, measured from +z towards +x. */
