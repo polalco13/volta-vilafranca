@@ -1,0 +1,7 @@
+{
+ "1": {"part": 0, "p": [5.2, 1.5, -12], "yaw": 186, "pitch": 2, "f": 22, "photo": "tc-04jaumei-06.jpg"},
+ "2": {"part": 0, "p": [4.8, 1.5, 21], "yaw": 168, "pitch": 4, "f": 20, "photo": "tc-04jaumei-12.jpg"},
+ "3": {"part": 0, "p": [-4.6, 1.5, -30], "yaw": 176, "pitch": 3, "f": 22, "photo": "tc-04jaumei-34.jpg"},
+ "4": {"part": 0, "p": [4.4, 1.5, 16], "yaw": -8, "pitch": 3, "f": 24, "photo": "tc-04jaumei-20.jpg"},
+ "5": {"part": 0, "p": [4.9, 1.5, -34], "yaw": 4, "pitch": 2, "f": 22, "photo": "tc-04jaumei-07.jpg"}
+}

@@ -9,6 +9,7 @@ function shove(p, r, ax, az, bx, bz) {
   if (d >= r || d < 1e-6) return false; p.x += qx / d * (r - d); p.z += qz / d * (r - d); return true;
 }
 
+const PIECE = .6, LAP = .2; // metres of a floor in a bend, and how far each reaches into the next
 export class Floors {
   constructor(frame = {}) { this.fx = frame.x || 0; this.fz = frame.z || 0; this.fy = frame.y || 0; this.fa = frame.yaw || 0; this.c = Math.cos(this.fa); this.s = Math.sin(this.fa); this.pieces = []; this.walls = []; this.gates = []; this.P = new Grid(8); this.W = new Grid(8); this.zone = null; this.now = null; this.links = new Map(); }
   /** A point of the frame in the world. yaw turns like a compass, as everywhere in the game. */
@@ -20,8 +21,8 @@ export class Floors {
   /** Zones that can be seen from one: those at most n doors away. */
   round(zone, n = 2) { const S = new Set([zone]); let L = [zone]; for (let i = 0; i < n; i++) { const M = []; for (const z of L) for (const q of this.links.get(z) || []) if (!S.has(q)) { S.add(q); M.push(q); } L = M; } return S; }
   open(z) { return !z || !this.now || z === this.now || this.links.get(this.now)?.has(z); }
-  /** The same along a way (kit/shape.js), x to its right, z = -s, cut into short pieces where it bends. */
-  lay(way, x0, z0, x1, z1, y0, y1 = y0, o = {}) { const n = way.bends(-Math.max(z0, z1), -Math.min(z0, z1)) ? Math.ceil(Math.abs(z1 - z0) / 1.5) : 1, x = (x0 + x1) / 2, w = Math.abs(x1 - x0), e = n > 1 ? .12 * Math.sign(z1 - z0) : 0; for (let i = 0; i < n; i++) { const a = z0 + (z1 - z0) * i / n - (i ? e : 0), b = z0 + (z1 - z0) * (i + 1) / n + (i < n - 1 ? e : 0), h = z => y0 + (y1 - y0) * (z - z0) / (z1 - z0); this.run(way.out(x, a), way.out(x, b), w, h(a), h(b), o); } }
+  /** The same along a way (kit/shape.js), x to its right, z = -s, cut into short pieces where it bends, which lap over each other: on the outer side of a tight corner a wedge would else stay open between them. */
+  lay(way, x0, z0, x1, z1, y0, y1 = y0, o = {}) { const n = way.bends(-Math.max(z0, z1), -Math.min(z0, z1)) ? Math.ceil(Math.abs(z1 - z0) / PIECE) : 1, x = (x0 + x1) / 2, across = z => { const p = way.out(x0, z), q = way.out(x1, z); return { mid: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], w: Math.hypot(q[0] - p[0], q[1] - p[1]) }; }, e = n > 1 ? LAP * Math.sign(z1 - z0) : 0; for (let i = 0; i < n; i++) { const a = z0 + (z1 - z0) * i / n - (i ? e : 0), b = z0 + (z1 - z0) * (i + 1) / n + (i < n - 1 ? e : 0), h = z => y0 + (y1 - y0) * (z - z0) / (z1 - z0); const p = across(a), q = across(b); this.run(p.mid, q.mid, (p.w + q.w) / 2, h(a), h(b), o); } }
   fence(way, a, b, y0, y1, o) { const n = Math.abs(a[1] - b[1]) > 1 && way.bends(-Math.max(a[1], b[1]), -Math.min(a[1], b[1])) ? Math.ceil(Math.abs(a[1] - b[1]) / 1.5) : 1, L = t => way.out(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t); for (let i = 0; i < n; i++) this.wall(L(i / n), L((i + 1) / n), y0, y1, o); }
 
   // ---- what there is to stand on
@@ -47,7 +48,7 @@ export class Floors {
 
   // ---- what is asked
   /** Height of one piece at x, z, or null beside it. */
-  on(q, x, z, slack = .02) {
+  on(q, x, z, slack = .04) {
     const dx = x - q.ax, dz = z - q.az, s = dx * q.ux + dz * q.uz, t = dz * q.ux - dx * q.uz; if (s < -slack || s > q.l + slack || t < -q.h - slack || t > q.h + slack) return null; if (q.y0 === q.y1) return q.y0 + (q.lift || 0);
     let u = q.flat ? (s - q.flat) / (q.l - 2 * q.flat) : s / q.l; u = Math.max(0, Math.min(1, u)); if (q.steps) u = q.y1 > q.y0 ? Math.min(1, Math.floor(u * q.steps + 1.001) / q.steps) * (u > 0 ? 1 : 0) : Math.floor(u * q.steps + .001) / q.steps; return q.y0 + (q.y1 - q.y0) * u;
   }

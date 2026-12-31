@@ -1,0 +1,6 @@
+{
+ "up": { "part": 0, "p": [2.75, 1.55, 7.6], "yaw": 1, "pitch": 1, "f": 24, "photo": "fgc-P101013115.jpg" },
+ "stop": { "part": 0, "p": [2.6, 1.5, 7.0], "yaw": -4, "pitch": 0, "f": 22, "photo": "cm-Estación_de_Carretera_de_les_Aigües.jpg" },
+ "wall": { "part": 0, "p": [2.3, 1.75, -5.4], "yaw": 140, "pitch": -3, "f": 22, "photo": "fgc-P101013118.jpg" },
+ "door": { "part": 0, "p": [3.4, 1.7, -3.9], "yaw": 208, "pitch": 1, "f": 24, "photo": "cm-FGC_Carretera_de_les_Aigües.jpg" }
+}

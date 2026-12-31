@@ -1,0 +1,74 @@
+{
+  "platform": {
+    "photo": "fgc-P160721042.jpg",
+    "p": [
+      -3.6,
+      1.6,
+      27
+    ],
+    "yaw": 6,
+    "pitch": 1,
+    "f": 20
+  },
+  "west": {
+    "photo": "fgc-P160721037.jpg",
+    "p": [
+      -3.2,
+      1.6,
+      -36
+    ],
+    "yaw": 172,
+    "pitch": 1,
+    "f": 20
+  },
+  "stairs": {
+    "photo": "fgc-P150515027.jpg",
+    "p": [
+      -3.9,
+      1.6,
+      -35
+    ],
+    "yaw": 6,
+    "pitch": 2,
+    "f": 20
+  },
+  "hall": {
+    "photo": "fgc-P161128026.jpg",
+    "zone": "h0",
+    "along": true,
+    "p": [
+      -6.2,
+      11.55,
+      -39.5
+    ],
+    "yaw": -62,
+    "pitch": -2,
+    "f": 20
+  },
+  "landing": {
+    "photo": "fgc-P161128025.jpg",
+    "zone": "h2",
+    "along": true,
+    "p": [
+      -7.2,
+      6.65,
+      -56
+    ],
+    "yaw": 0,
+    "pitch": -2,
+    "f": 18
+  },
+  "shaft": {
+    "photo": "fgc-P161128043.jpg",
+    "zone": "h1",
+    "along": true,
+    "p": [
+      -5.9,
+      11.55,
+      51.2
+    ],
+    "yaw": -112,
+    "pitch": -26,
+    "f": 20
+  }
+}

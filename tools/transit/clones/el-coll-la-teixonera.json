@@ -1,0 +1,12 @@
+{
+  "1": {"part": 0, "p": [0, 1.7, 24], "yaw": 0, "pitch": 4, "f": 22, "photo": "2021-3.jpg"},
+  "2": {"part": 0, "p": [0.9, 1.6, 15.6], "yaw": -2, "pitch": 5, "f": 22, "photo": "2024-1.jpg"},
+  "3": {"part": 0, "p": [1.6, 1.6, 30], "yaw": 6, "pitch": 4, "f": 24, "photo": "t-P100730055.jpg"},
+  "g": {"walk": 0, "s": 14, "f": 20, "photo": "c-El-Coll---La-Teixonera--cintes-mecànique.jpg"},
+  "g2": {"walk": 1, "s": 30, "f": 20, "photo": "c-L5-Vall-d-Hebron-Horta-007.jpg"},
+  "w0": {"zone": "w0", "p": [-61.6, 7.2, 113], "yaw": -125, "f": 20, "photo": "t-P101004115.jpg"},
+  "h0": {"hall": "h0", "f": 20, "far": 6, "photo": "t-P101004132.jpg"},
+  "4": {"part": 0, "p": [0.6, 1.6, 38], "yaw": 180, "pitch": 6, "f": 22, "photo": "t-P101004148.jpg"},
+  "h0b": {"hall": "h0", "f": 18, "far": 3, "yaw": 80, "photo": "t-P101004125.jpg"},
+  "h0c": {"hall": "h0", "f": 18, "far": 3, "yaw": -80, "photo": "t-P101004134.jpg"}
+}

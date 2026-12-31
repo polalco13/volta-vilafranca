@@ -1,0 +1,8 @@
+{
+  "1": {"part": 0, "p": [5.2, 1.62, 27], "yaw": -3, "pitch": 1, "f": 26, "photo": "2022-1.jpg"},
+  "2": {"part": 0, "p": [4.7, 1.6, 30], "yaw": -16, "pitch": 1, "f": 26, "photo": "2020-3.jpg"},
+  "3": {"part": 0, "p": [4.2, 1.6, 24], "yaw": -68, "pitch": 2, "f": 28, "photo": "c-Estació-de-Badal.jpg"},
+  "4": {"part": 0, "p": [-5.0, 1.6, 28], "yaw": 8, "pitch": 3, "f": 26, "photo": "t-P050606049.jpg"},
+  "h0": {"hall": "h0", "f": 20, "far": 5, "photo": "t-P050606033.jpg"},
+  "h1": {"hall": "h1", "f": 20, "far": 3, "back": 1, "photo": "t-P050606037.jpg"}
+}

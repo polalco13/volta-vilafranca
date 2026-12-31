@@ -163,7 +163,7 @@ export class BigMap {
       c.append(go);
       return;
     }
-    if (d.race && G.race) but('Start this race', () => { this.leave(); G.race(d.race); }, true);
+    if (d.race && G.race) but(d.start, () => { this.leave(); G.race(d.race); }, true);
     if (d.visit) but('Go inside', () => { this.leave(); d.visit(true); }, true);
     if (d.inside && G.inside) but('Go inside', () => { this.leave(); G.inside.visit(d.inside); }, true);
     if (firm && !d.roles?.length) add('p', 'small', 'Nothing advertised today. You can ring anyway.'); if (firm && d.roles?.length) { add('h4', '', d.roles.length === 1 ? 'One open role' : `${d.roles.length} open roles`); const u = el('ul', '', '', c); for (const r of d.roles.slice(0, 8)) { const li = el('li', '', '', u), a = r.url && /^https?:/.test(r.url) ? el('a', '', '', li) : li; a.textContent = r.title || r; if (a !== li) { a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; } } if (d.roles.length > 8) el('li', 'more', `and ${d.roles.length - 8} more`, u); }

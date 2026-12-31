@@ -1,0 +1,125 @@
+{
+ "1": {
+  "part": 0,
+  "p": [
+   -4.6,
+   1.45,
+   -17
+  ],
+  "yaw": 166.5,
+  "pitch": 5.5,
+  "f": 25,
+  "photo": "Passeig_de_Gracia_L3_remodelada.jpg"
+ },
+ "2": {
+  "part": 0,
+  "p": [
+   4.9,
+   1.6,
+   3
+  ],
+  "yaw": 194,
+  "pitch": 5,
+  "f": 25,
+  "photo": "Passeig_de_Gracia_L3_remodelada_2.jpg"
+ },
+ "3": {
+  "part": 0,
+  "p": [
+   6.1,
+   1.6,
+   2
+  ],
+  "yaw": -90,
+  "pitch": -3.5,
+  "f": 24,
+  "photo": "P240125020.jpg"
+ },
+ "4": {
+  "part": 1,
+  "p": [
+   4.9,
+   1.5,
+   28
+  ],
+  "yaw": -1,
+  "pitch": -5,
+  "f": 21,
+  "photo": "Passeig_de_Gr_cia_L4_2025.jpg"
+ },
+ "5": {
+  "part": 2,
+  "p": [
+   3.1,
+   1.5,
+   -20
+  ],
+  "yaw": 176,
+  "pitch": -3,
+  "f": 21,
+  "photo": "Passeig_de_Gr_cia_L2_2025.jpg"
+ },
+ "l2-other": {
+  "part": 3,
+  "p": [
+   3.1,
+   1.5,
+   -20
+  ],
+  "yaw": 176,
+  "pitch": -3,
+  "f": 21
+ },
+ "h2": {
+  "hall": "h3",
+  "f": 22,
+  "photo": "Ballarins_nus__d__ngel_Orensanz__metro_Passeig_de_Gr_cia.jpg",
+  "eye": 1.5,
+  "far": 4,
+  "side": 0,
+  "yaw": 0
+ },
+ "h3": {
+  "hall": "h6",
+  "f": 22,
+  "photo": "P050505082.jpg",
+  "eye": 1.4,
+  "far": 6,
+  "side": 0,
+  "yaw": 0
+ },
+ "c1": {
+  "walk": 3,
+  "s": 30,
+  "side": 1.0,
+  "yaw": -8,
+  "pitch": 4,
+  "f": 24,
+  "photo": "P241230012.jpg"
+ },
+ "c2": {
+  "walk": 3,
+  "s": 120,
+  "side": 0.6,
+  "yaw": -6,
+  "pitch": 2,
+  "f": 24,
+  "photo": "P050512035.jpg"
+ },
+ "c3": {
+  "walk": 3,
+  "s": 230,
+  "back": true,
+  "f": 22
+ },
+ "start": {
+  "walk": 3,
+  "s": -2,
+  "f": 20
+ },
+ "sala": {
+  "walk": 7,
+  "s": 26,
+  "f": 18
+ }
+}

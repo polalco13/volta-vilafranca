@@ -1,0 +1,8 @@
+{
+ "well": {"part": 0, "p": [0.3, 1.65, 35.4], "yaw": 0, "pitch": 0, "f": 25, "photo": "P211201054.jpg"},
+ "loft": {"part": 0, "p": [0, 1.6, 57], "yaw": 0, "pitch": 9, "f": 25, "photo": "P211201052.jpg"},
+ "north": {"part": 0, "p": [-2.7, 1.6, -21.6], "yaw": 14, "pitch": 1, "f": 25, "photo": "P211201067.jpg"},
+ "stairs": {"part": 0, "p": [0, 1.6, -6.2], "yaw": 0, "pitch": 1, "f": 25, "photo": "P211201119.jpg"},
+ "hall": {"part": 0, "along": 1, "zone": "h0", "p": [0.2, -6.1, 7.6], "yaw": 180, "pitch": 3, "f": 25, "photo": "P211201089.jpg"},
+ "control": {"part": 0, "along": 1, "zone": "h0", "p": [0.2, -6.1, -4.6], "yaw": 180, "pitch": 3, "f": 25, "photo": "P211201082.jpg"}
+}

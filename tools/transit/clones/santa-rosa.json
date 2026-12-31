@@ -1,0 +1,13 @@
+{
+ "1": {"part": 0, "p": [2.6, 1.62, 30], "yaw": -2, "pitch": 2, "f": 24, "photo": "P110928007.jpg"},
+ "2": {"part": 1, "p": [-3.4, 1.62, 20], "yaw": 14, "pitch": 4, "f": 24, "photo": "2011-3.jpg"},
+ "m1": {"zone": "w0", "along": true, "part": 0, "p": [27.74, 5.45, -15], "yaw": 264, "pitch": 8, "f": 24, "photo": "P110928017.jpg"},
+ "m2": {"zone": "w0", "along": true, "part": 0, "p": [28.74, 5.45, -12], "yaw": 90, "pitch": 52, "f": 20, "photo": "P110928042.jpg"},
+ "l1": {"zone": "a0", "along": true, "part": 0, "p": [11.24, 1.6, -16.5], "yaw": 242, "pitch": 2, "f": 24, "photo": "P110928040.jpg"},
+ "l2": {"zone": "a0", "along": true, "part": 0, "p": [7.24, 1.6, -14], "yaw": 120, "pitch": 5, "f": 24, "photo": "P110928013.jpg"},
+ "h1": {"zone": "h0", "along": true, "part": 0, "p": [19.74, 37.95, -9], "yaw": 75, "pitch": 5, "f": 24, "photo": "P110928019.jpg"},
+ "h2": {"zone": "h0", "along": true, "part": 0, "p": [30.74, 37.95, -2], "yaw": 192, "pitch": 8, "f": 24, "photo": "P110928023.jpg"},
+ "a1": {"zone": "h1", "along": true, "part": 0, "p": [37.74, 42.85, 26], "yaw": 330, "pitch": 3, "f": 24, "photo": "P110928039.jpg"},
+ "a2": {"zone": "h1", "along": true, "part": 0, "p": [33.74, 42.85, 5], "yaw": 240, "pitch": 3, "f": 24, "photo": "P110928025.jpg"},
+ "a3": {"zone": "h1", "along": true, "part": 0, "p": [30.74, 42.85, 28], "yaw": 355, "pitch": 3, "f": 24, "photo": "P110928029.jpg"}
+}

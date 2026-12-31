@@ -6,6 +6,7 @@ export const TIMES = [
   ['noon', 'Midday', icon('<circle cx="12" cy="12" r="4.200"/>' + RAYS)],
   ['golden', 'Golden hour', icon('<path d="M2.600 18.500h18.800M6 18.500a6 6 0 0 1 12 0M12 8V3M9.700 5.800 12 8l2.300-2.200M3.600 11.500l1.600 1M20.400 11.500l-1.600 1"/>')],
   ['night', 'Night', icon('<path d="M19.800 14.600A8.400 8.400 0 0 1 9.400 4.200a8.400 8.400 0 1 0 10.400 10.400z"/>')],
+  ['late', 'Late night', icon('<path d="M17.800 16.600A7.400 7.400 0 0 1 8.600 7.400a7.400 7.400 0 1 0 9.200 9.200z"/><path d="M14.500 4h5l-5 6h5"/>')],
 ];
 export const SKIES = [[0, 'Dry', icon(`<path d="${CLOUD}"/>`)], [1, 'Rain', icon(`<path d="${CLOUD}"/><path d="M8.500 18.500l-.800 2.300M12.500 18.500l-.800 2.300M16.500 18.500l-.800 2.300"/>`)]];
 export const GRAPHICS = [['auto', 'Auto'], ['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['ultra', 'Ultra']];

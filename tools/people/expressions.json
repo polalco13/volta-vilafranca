@@ -1,0 +1,24 @@
+{
+  "seconds": 6,
+  "fps": 30,
+  "seed": 7,
+  "mood": [
+    [0, {}],
+    [0.25, "smile", 0.8],
+    [1.50, "doubt"],
+    [2.55, "surprise"],
+    [3.4, { "listening": 0.6, "thinking": 0.35 }],
+    [4.6, "politeSmile", 0.8],
+    [5.4, {}, 1, 0.32]
+  ],
+  "shapes": [
+    [0.95, { "eyeBlink_L": 0 }],
+    [1.05, { "eyeBlink_L": 1 }],
+    [1.15, { "eyeBlink_L": 1 }],
+    [1.35, { "eyeBlink_L": 0, "eyeLookOut_L": 0, "eyeLookIn_R": 0 }],
+    [1.5, { "eyeLookOut_L": 0.8, "eyeLookIn_R": 0.8 }],
+    [2.12, { "eyeLookOut_L": 0.8, "eyeLookIn_R": 0.8 }],
+    [2.24, { "eyeLookOut_L": 0, "eyeLookIn_R": 0 }]
+  ],
+  "blink": [2.1, 4.0, 4.17]
+}

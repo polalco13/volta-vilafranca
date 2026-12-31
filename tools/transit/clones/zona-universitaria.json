@@ -1,0 +1,53 @@
+{
+ "l9-way": {
+  "photo": "Zona_Universitaria_Vestibul_L9.jpg",
+  "walk": 3,
+  "s": 9,
+  "back": true,
+  "f": 22
+ },
+ "hall": {
+  "photo": "P050511002.jpg",
+  "hall": "h0",
+  "f": 22,
+  "far": 3,
+  "back": true
+ },
+ "l9": {
+  "photo": "Estaci__Zona_Universit_ria_L9_01_2020.jpg",
+  "part": 1,
+  "p": [
+   -4.4,
+   1.6,
+   20
+  ],
+  "yaw": 8,
+  "pitch": 0,
+  "f": 24
+ },
+ "l3": {
+  "photo": "P050511010.jpg",
+  "part": 0,
+  "p": [
+   5,
+   1.6,
+   30
+  ],
+  "yaw": -2,
+  "pitch": 2,
+  "f": 26
+ },
+ "l3-hall": {
+  "photo": "P050511001.jpg",
+  "hall": "h0",
+  "f": 22,
+  "far": 4,
+  "yaw": 30
+ },
+ "l9-hall": {
+  "photo": "Zona_Universitaria_Jul_2020.jpg",
+  "hall": "h3",
+  "f": 24,
+  "far": 6
+ }
+}

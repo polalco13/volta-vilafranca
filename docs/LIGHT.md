@@ -21,6 +21,38 @@ Every lit material takes part without being changed. three.js builds all its lit
 - **Birds** have their own rules (`src/pigeon/light.js`), for the lamps are below them: up to 2.6 m the light of the street as for everybody, above it more and more from below, falling off with height, with moonlight on the back and a warm edge underneath. One's own bird must be told the height of the land (`standsOn`), or the shader thinks that it stands on the pavement and lights it white.
 - **Leaves** take light from the lamp map from below at night, and light thrown back by sunny ground by day (`LIGHT` in `src/green/mat.js`).
 
+## The rhythm of the lights
+`src/light/rhythm.js` says how many people are at home, up, cooking or in bed at this hour, and what is open. `src/play/day.js` hands it the hour twice a second (`beat`). The film stays at 21:30.
+
+- **The figures** are what people in the city of Barcelona do at the start of each hour: Idescat, *Enquesta de l'ús del temps* 2024, table 22033. The survey does not ask when shops, bars, signs and office cleaners put their lights out: `SHOPS`, `BARS`, `SIGNS` and `CLEANERS` are estimates.
+- **A home** is a number that all windows of one flat share. From it follow the hours at which its people come home, go to bed and get up, so a flat goes dark together. Each window is also a room (`roomOf`): living rooms are lit while somebody is up, kitchens mostly at mealtimes, bedrooms round bedtime and on waking. At dusk every lamp comes on at its own degree of darkness (`darkEnough`).
+- **Lamps**: which of them burn follows the hour too (`uIndoors`): ceiling lamps at dinner, screens and small lamps later, the bedside lamp last. See "Lamps in homes".
+- **In a shader** put `RHYTHM` on lines of its own and ask `atHome(home, room, id)` or `atWork(storey, id)`. Every lit material already has the three uniforms. Far houses (`horizon.js`) only take the mean share, `uWake.w`.
+- **Shops** go dark or let the shutter down when they close. Their light on the pavement lies in the town map, which is drawn again, a cell at a time, when enough of them have closed (`Town.tick`).
+- **Always on**: street lamps, vehicles, floodlit landmarks and the doors of houses. Late at night traffic thins out to three in ten (`city.traffic`) and people on foot to one in twenty (`city.walkers`); racers and police are not counted in it.
+- **To check it**: `node tools/night.mjs out.png "lat,lon,y,yaw,pitch,fov"` photographs a place with no light, with every window lit and through the night, and counts the lit windows. Take a view from above: from the pavement trees and passers-by spoil the count.
+
+## Lamps in homes
+![Four views at 21:30: a front level with its windows, a narrow street, the roofs and an avenue](night-windows-look.webp)
+
+Behind a window stands one of 23 furnished rooms, lit by lamps that differ from flat to flat. No light is worked out while the game runs.
+
+- **The trick**: light adds up. `tools/blender/rooms.py` models the rooms and bakes each as its *paint* (colours without light) and its *lamps* (the light of three lamps, one in each of red, green and blue: 0 ceiling, 1 floor, wall or bedside lamp, 2 screen or strip). The game multiplies each lamp by a colour and a strength and adds them up: one more look at a picture for any mix of filament bulbs, warm to cold LEDs, old tubes, coloured strips and television. Alpha holds how deep each dot lies and where the walls may be painted anew.
+
+  ![The rooms: paint alone, ceiling lamp, small lamp and screen alone, then all of them, then a late evening](night-rooms-look.webp)
+
+- **What a building is for** (`PURPOSE` in `src/facade/rooms.js`) comes from the Cadastre and OpenStreetMap: see "What the buildings are for" in [MAP.md](MAP.md). It decides the rooms (`MAKEUP`) and the hours (`atPlace()` in `rhythm.js`): schools empty at five, wards never go dark, hotel guests put their lights out one by one. **How old it is** (`ERA`) picks among the rooms of a home: patterned tiles and cornices before 1940, plain rooms since.
+
+  ![At 18:00 and 21:00: a hospital, the sales floors of a shop, offices, a hotel](rooms-by-use-look.webp)
+
+- **A room fits its window.** The wall knows the height of the sill and of the storey, and the room takes both. The *shape* of the window (`SHAPE`, `shapeOf()`) decides what a home shows: small ones are bathrooms, those with a sill bedrooms, kitchens or studies, those down to the floor living rooms or bedrooms. Two neighbouring windows of a flat may look into *one* room 7 m wide (`spanOf()`), and offices, classrooms and shops of all sorts run behind as many windows as 7 m hold, or behind a whole front of glass.
+- **Files**: `src/facade/rooms.js` lists the rooms and holds the sums that JavaScript and the shaders must agree on, `src/facade/homes.js` fetches and draws them, `lampsOf()` and `lampsAt()` there choose the lamps. `gLamp`, `gSide`, `gScreen` are then the *mean* light of each, for every picture is scaled to a mean of 1.
+- **By size on the screen, not by mode**: from a dot of about 3 cm (a window some 36 dots wide) `homeRoom()` follows the view into the picture by its depth, so that furniture shifts as one moves past. Farther off a window has one colour, the smallest copy of the same picture under the same lamps (`homeMean()`), so nothing jumps on the way. The far town only takes the mix of bulb colours.
+- **Glazed bays** are real glass that stands before the wall (`relief.js`): each pane carries the numbers of the window behind it (`windowAt()`) and its own place in the room, so `glazed()` looks past it into the very room that the windows beside it show.
+- **Light that leaves the window** (`windowLight()`) falls on the thickness of the wall, and on the floor and the rail of a balcony. A balcony is another mesh than the wall: `windowAt()` in `relief.js` gives it the numbers of its flat and room and the shape of its window, worked out in whole numbers on both sides. On the pavement an upstairs window adds about 0.2 lux to the ten or more of the street lamps, so that is left out.
+- **Rooms are fetched** at the first dark hour, some 620 KB, and take 42 MB on the graphics card, a quarter of that at Medium. Low never shows or fetches them. Until they are here, and in the film, windows show the plain room of `roomLook()`.
+- **A new room**: write a function with `@room` in `rooms.py`, add its line to `ROOMS` in `rooms.js` beside its kind, run `blender -b --factory-startup -P tools/blender/rooms.py -- <name>` and `node tools/rooms.mjs`, and look at `work/rooms/sheet.png`. Only shapes of our own: no maker's furniture, no brands.
+
 ## From the scene to the screen
 `Finish.picture` does this for every picture. Each step has a file of its own in `src/light/`.
 

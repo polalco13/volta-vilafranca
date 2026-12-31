@@ -1,0 +1,77 @@
+{
+ "wells": {
+  "photo": "P100514108.jpg",
+  "part": 0,
+  "p": [
+   0,
+   1.6,
+   -29
+  ],
+  "yaw": 180,
+  "f": 24
+ },
+ "well": {
+  "photo": "P100421011.jpg",
+  "part": 0,
+  "p": [
+   2.6,
+   1.6,
+   -15.5
+  ],
+  "yaw": -25,
+  "pitch": -8,
+  "f": 24
+ },
+ "island": {
+  "photo": "tc-10gorg-11.jpg",
+  "part": 0,
+  "p": [
+   2.6,
+   1.6,
+   48
+  ],
+  "yaw": -4,
+  "f": 24
+ },
+ "foot": {
+  "photo": "tc-10gorg-09.jpg",
+  "walk": 2,
+  "s": 19,
+  "back": true,
+  "f": 22
+ },
+ "gates": {
+  "photo": "tc-10gorg-01.jpg",
+  "hall": "h0",
+  "f": 22,
+  "far": 6
+ },
+ "l2": {
+  "photo": "tc-02gorg-04.jpg",
+  "part": 1,
+  "p": [
+   4.6,
+   1.6,
+   24
+  ],
+  "yaw": -14,
+  "f": 26
+ },
+ "l2-wall": {
+  "photo": "tc-02gorg-02.jpg",
+  "part": 1,
+  "p": [
+   5.4,
+   1.6,
+   -6
+  ],
+  "yaw": -90,
+  "f": 26
+ },
+ "l2-hall": {
+  "photo": "tc-02gorg-01.jpg",
+  "hall": "h2",
+  "f": 22,
+  "far": 6
+ }
+}

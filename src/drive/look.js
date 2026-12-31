@@ -60,7 +60,7 @@ export class CarLook {
   park(car) { car.rest(this.under); this.pose(1, car, { brake: 0 }); }
 
   pose(dt, car, { brake, night = 0 }) {
-    const { x, z, fx, fz, yaw, ride } = car, R = this.root, climb = rise(x, z, fx, fz, 1.4), lean = rise(x, z, -fz, fx, .85); R.userData.climb = damp(R.userData.climb, climb, 9, Math.min(dt, .5));
+    const { x, z, fx, fz, yaw, ride } = car, R = this.root, climb = rise(x, z, fx, fz, 1.4), lean = rise(x, z, -fz, fx, .85); R.userData.climb = damp(R.userData.climb, climb + (this.under.deep && this.streets.tunnels?.on ? ride.pitch : 0), 9, Math.min(dt, .5));
     R.position.set(x, ride.y, z); R.rotation.set(Math.atan(climb) + ride.pitch, -yaw, Math.atan(lean) - ride.lean); this.shell.position.y = car.heave; this.shell.rotation.set(car.pitch, 0, -car.lean);
     this.way += car.v * dt; this.model?.tick?.(performance.now() / 1000, { roll: this.way / .32, speed: car.v, brake, steer: car.steer }); if (this.hubs) this.wheels(car);
     if (this.lamp) this.lamp.intensity = night * LAMP.power;

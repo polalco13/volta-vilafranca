@@ -38,6 +38,6 @@ She can put everything back, or walk out. Then the alarm rings and the police wa
 
 ## What is invented
 
-The rooms, the brand La Cantonada, the products and the prices. The chains get neutral signs and a neutral bag inside. A room can be larger than the house it stands in. The other side of the street behind the glass is painted, not the real one.
+The rooms, the brand La Cantonada, the products and the prices. The bag carries the name on the shopfront, in plain letters. A room can be larger than the house it stands in. The other side of the street behind the glass is painted, not the real one.
 
 The idea and the till scene are ported from my own game, Barcelona Open City. Everything is drawn in code; no files were added.

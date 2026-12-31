@@ -4,6 +4,7 @@
 //   haste(scene)      behind a picture that covers everything: what this scene needs comes before all the rest, and without rests; haste(null) ends it
 //   the guard         what is new and has not come through ready() is left out of the picture and made ready, instead of holding it up
 import * as THREE from 'three'; import { sunMap } from './lean.js';
+const TOGETHER = 12; // milliseconds of drawings between two pictures while somebody waits for them
 const LAYER = 7, KNOWN = Symbol('drawn before as'), sleep = ms => new Promise(ok => setTimeout(ok, ms)), frame = () => new Promise(ok => { let on = true; const go = () => { if (on) { on = false; ok(); } }; requestAnimationFrame(go); setTimeout(go, 80); });
 let hold = 0;
 export const brace = (ms = 450) => { hold = Math.max(hold, performance.now() + ms); };
@@ -28,7 +29,7 @@ export class Firsts {
       if (fresh) note(g, m, o);
     };
   }
-  haste(scene) { this.hasty = scene; }
+  haste(scene) { this.hasty = scene; if (scene) this.jobs.sort((a, b) => (b.scene === scene) - (a.scene === scene)); }
   /** Something new in the picture itself: it is drawn at once if its shader stands and nobody is in the air, or else made ready and left out until then. */
   may(scene, g, m, o) { const P = this.G.renderer.properties.get(m).currentProgram; if (P?.isReady() && !tense()) return true; const K = kind(g, o); let S = this.asked.get(m); if (!S) this.asked.set(m, S = new Set()); if (!S.has(K)) { S.add(K); setTimeout(() => this.make([[o, m]], scene, true).then(() => S.delete(K))); } return false; }
   /** A small picture like the one the world is drawn into. */
@@ -54,7 +55,7 @@ export class Firsts {
     if (!L.length) return;
     const { renderer: r, camera, finish } = this.G, wear = L.flatMap(([o, m]) => { const as = q => Object.create(o, { material: { value: q } }), d = o.castShadow && o.customDepthMaterial; if (d) { d.side = m.shadowSide ?? [THREE.BackSide, THREE.FrontSide, THREE.DoubleSide][m.side]; d.alphaTest = m.alphaTest; d.map = m.map ?? null; d.alphaMap = m.alphaMap ?? null; } return d ? [as(m), as(d)] : [as(m)]; });
     const t = r.getRenderTarget(); r.setRenderTarget(finish.rt); const p = r.compileAsync({ traverse: f => wear.forEach(f), traverseVisible() {} }, camera, scene); r.setRenderTarget(t); await p; if (!this.on) return; // behind the loading screen everything is drawn soon anyway
-    await Promise.all(L.map(([o, m]) => new Promise(ok => { const job = () => { if (!o.cellDropped && !seen(o.geometry, m, o)) this.once(o, m, scene); ok(); }; if (first || this.hasty === scene) this.jobs.unshift(job); else this.jobs.push(job); this.go(); })));
+    await Promise.all(L.map(([o, m]) => new Promise(ok => { const job = () => { if (!o.cellDropped && !seen(o.geometry, m, o)) this.once(o, m, scene); ok(); }; job.scene = scene; if (first || this.hasty === scene) this.jobs.unshift(job); else this.jobs.push(job); this.go(); })));
   }
   /** One secret drawing of o as it will be, wherever it is kept now. */
   once(o, m, scene) {
@@ -64,7 +65,7 @@ export class Firsts {
   /** One job after the other: a calm moment, the job, waiting until the card is through with it, a rest. */
   async go() {
     if (this.busy) return; this.busy = true; const gl = this.G.renderer.getContext();
-    for (let job; (job = this.jobs.shift());) { await lull(); const t = performance.now(); try { job(); } catch (e) { console.warn(e); } await through(gl); const ms = performance.now() - t; if (ms > 60 && !this.hasty) { this.stops.push(Math.round(ms)); await sleep(Math.min(900, (ms - 30) * this.rest)); } }
+    for (let job; (job = this.jobs.shift());) { await lull(); const t = performance.now(); do try { job(); } catch (e) { console.warn(e); } while (this.hasty && job.scene === this.hasty && performance.now() - t < TOGETHER && (job = this.jobs.shift())); await through(gl); const ms = performance.now() - t; if (ms > 60 && !this.hasty) { this.stops.push(Math.round(ms)); await sleep(Math.min(900, (ms - 30) * this.rest)); } }
     this.busy = false;
   }
 }

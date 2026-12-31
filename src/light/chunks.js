@@ -1,12 +1,12 @@
 // The shared light rules. three.js builds every lit shader from the same few text blocks, so changing the blocks here changes how light falls on everything,
 // and no material or model has to know. Read docs/LIGHT.md first.
 import * as THREE from 'three';
-import '../land.js'; // the lie of the land goes into the same text blocks. lW is the place on the flat town, vLand what the ground lifts it
+import { R, RHYTHM } from './rhythm.js'; import '../land.js'; // the lie of the land goes into the same text blocks. lW is the place on the flat town, vLand what the ground lifts it
 
 const open = new THREE.DataArrayTexture(new Uint8Array([255, 255, 128, 128, 255, 255, 128, 128, 0, 0, 0, 0, 0, 0, 0, 0, 90, 90, 90, 0]), 1, 1, 5); open.minFilter = open.magFilter = THREE.LinearFilter; open.needsUpdate = true;
 export const L = {
   lTown: { value: open }, lMap: { value: new THREE.Vector4(-1e4, -1e4, 5e-5, 5e-5) }, lSun: { value: new THREE.Vector4(0, 1, 0, 0) }, lSunC: { value: new THREE.Vector3() }, lSky: { value: new THREE.Vector3(.4, .45, .5) }, lGlow: { value: new THREE.Vector4() }, lFar: { value: new THREE.Vector4() }, lAir: { value: new THREE.Vector4(60, 0, 0, 0) },
-  lKept: { value: new THREE.Texture() }, lWas: { value: new THREE.Matrix4() }, lTick: { value: 0 }, /* moves every scatter from picture to picture while pictures are laid over one another (steady.js); nought keeps it still */ lSh: { value: new THREE.Vector4(1, 1, 8, 0) }, lQ: { value: new THREE.Vector4(1, 1, 1, 1) },
+  lKept: { value: new THREE.Texture() }, lWas: { value: new THREE.Matrix4() }, lTick: { value: 0 }, /* moves every scatter from picture to picture while pictures are laid over one another (steady.js); nought keeps it still */ lSh: { value: new THREE.Vector4(1, 1, 8, 0) }, lQ: { value: new THREE.Vector4(1, 1, 1, 1) }, ...R,
 };
 export const WALL_H = 200; // the tallest height the map can hold; stored as a square root, so low walls stay exact
 
@@ -51,6 +51,7 @@ C.fog_pars_fragment = `
 #define LIGHT_PARS
 uniform highp sampler2DArray lTown; uniform vec4 lMap, lSun, lGlow, lFar, lAir, lSh, lQ; uniform vec3 lSunC, lSky; uniform highp mat4 lWas; uniform float lTick;
 #define lDot (gl_FragCoord.xy + lTick)
+${RHYTHM}
 float lGrain(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
 ${HAZE}
 ${DISTANCE}
@@ -63,7 +64,7 @@ vec3 mirrored(vec3 sky, vec3 p, vec3 n, vec3 r, float rough, float v) {
   float seen = clamp(v * 1.15 + max(r.y, 0.) * .5, 0., 1.); vec3 wall = lSky * (.1 + .16 * v); float wide = length(fwidth(r)) + rough * .5; // wide: how much of the street one pixel mirrors
   if (rough < .45 && lQ.z > .5) { float l = max(length(r.xz), .05), d = 2.6, hit = 0., k = r.y / l; vec2 g = r.xz / l; vec3 o = p + n * .6; vec4 e = vec4(0.);
     for (int i = 0; i < 11; i++) { e = texture(lTown, lUv(o.xz + g * d, 4.)); float h = e.a * e.a * ${WALL_H.toFixed(1)}, y = o.y + k * d; if (h > max(y, 1.5)) { hit = smoothstep(0., 1.5 + wide * d, h - y); break; } d *= 1.42; }
-    if (hit > 0.) { float s = texture(lTown, lUv(o.xz + g * (d - 2.5), 2.)).a * 80., y = o.y + k * d, face = max(dot(-g, lSun.xz), 0.), fa = abs(fract(y / 3.4) - .5) * 3.4, fb = abs(fract((abs(g.x) > abs(g.y) ? o.z + g.y * d : o.x + g.x * d) / 2.7) - .5) * 2.7, sp = wide * d, w = mix(smoothstep(.95 + .12, .95 - .12, fa) * smoothstep(.62 + .12, .62 - .12, fb), .26, smoothstep(.25, 1.1, sp)); wall = e.rgb * e.rgb * (1. - w * .6) * (lSky * .3 + lSunC * face * smoothstep(-1., 1., y - s) * .3) + vec3(1., .75, .42) * w * lAir.y * .35; }
+    if (hit > 0.) { float s = texture(lTown, lUv(o.xz + g * (d - 2.5), 2.)).a * 80., y = o.y + k * d, face = max(dot(-g, lSun.xz), 0.), fa = abs(fract(y / 3.4) - .5) * 3.4, fb = abs(fract((abs(g.x) > abs(g.y) ? o.z + g.y * d : o.x + g.x * d) / 2.7) - .5) * 2.7, sp = wide * d, w = mix(smoothstep(.95 + .12, .95 - .12, fa) * smoothstep(.62 + .12, .62 - .12, fb), .26, smoothstep(.25, 1.1, sp)); wall = e.rgb * e.rgb * (1. - w * .6) * (lSky * .3 + lSunC * face * smoothstep(-1., 1., y - s) * .3) + vec3(1., .75, .42) * w * lAir.y * .9 * uWake.w; }
     else if (r.y < 0.) { wall = lSky * .05; hit = smoothstep(0., -.12, r.y); } seen = mix(1. - hit, seen, smoothstep(.12, .45, rough)); }
   return mix(wall, sky, seen); }
 #endif

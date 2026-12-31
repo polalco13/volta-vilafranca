@@ -1,14 +1,12 @@
-import { Marks } from '../race/marks.js';
+import { Job } from './job.js';
 import { Cabin } from './passengers.js';
 import { requests, waitingPassenger } from './requests.js';
 import { TaxiPanel } from './panel.js';
 
-export class Taxi {
+export class Taxi extends Job {
   constructor(drive) {
-    this.drive = drive;
+    super(drive);
     this.panel = new TaxiPanel(this);
-    this.on = false;
-    this.batch = 0;
   }
 
   get stats() {
@@ -16,33 +14,12 @@ export class Taxi {
   }
 
   get available() {
-    const d = this.drive;
-    return d.on && !d.races.state && !d.races.dare.now && !d.chase.state && !d.selfDrive.active && !d.body.damage?.dead && !d.leaving;
+    return this.free && !this.drive.body.light;
   }
 
-  toggle() {
-    if (this.on) return this.close();
-    if (!this.available || this.drive.busy() || this.drive.mode() !== 'ride') return;
-    this.on = true;
-    this.panel.show(true);
-    this.find();
-  }
-
-  async find() {
-    this.trip = this.offers = null;
-    this.panel.requests(null);
-    const batch = ++this.batch;
-    const offers = await requests(this.drive, batch - 1).catch(() => []);
-    if (!this.on || this.batch !== batch) return;
-    this.offers = offers;
-    this.panel.requests(offers);
-  }
-
-  key(code) {
-    if (code === 'KeyI' && (this.on || this.available)) this.toggle();
-    else if (this.on && /^Digit[123]$/.test(code)) this.press(Number(code.at(-1)));
-    else return false;
-    return true;
+  quote(batch) {
+    this.trip = null;
+    return requests(this.drive, batch);
   }
 
   press(n) {
@@ -71,18 +48,8 @@ export class Taxi {
     this.trip = trip;
     this.left = trip.target;
     this.reason = '';
-    this.marks ??= new Marks(this.drive.scene, this.drive.streets, 0x2996ff);
     this.aim(trip.pickup);
     this.panel.start();
-  }
-
-  aim(stop) {
-    const gps = this.drive.gps();
-    gps.set({ ...stop, kind: 'taxi' });
-    this.goal = gps.goal;
-    this.near = false;
-    this.still = 0;
-    this.drive.sound.ping(880, .22, .06, 'triangle');
   }
 
   get rating() {
@@ -94,33 +61,25 @@ export class Taxi {
   }
 
   step(dt) {
-    const d = this.drive;
-    const available = this.available;
-    if (this.panel.button.hidden === available) this.panel.button.hidden = !available;
+    const d = this.drive, available = this.available;
+    this.panel.offer(available);
     if (!this.on) return;
-    if (!available || (this.goal && d.gps().goal !== this.goal)) return this.close();
+    if (!available || this.lost) return this.close();
     if (!this.goal || dt <= 0) return;
     const c = d.body, distance = Math.hypot(c.x - this.goal.x, c.z - this.goal.z);
     this.left -= dt;
     if (this.left < 0 && !this.reason) this.reason = 'Late';
-    this.marks.update(dt, c, [this.goal]);
+    this.ring(dt, [this.goal]);
     if (this.cabin) this.cabin.step(dt, c.speed);
-    else if (distance < 70 && (!this.waiting || this.waiting.gone)) this.waiting = waitingPassenger(d, this.trip);
-    this.near = distance < 28;
-    this.still = distance <= 8 && c.speed < .6 ? this.still + dt : 0;
-    if (this.still >= .6) {
+    else if (distance < 70 && (!this.waiting || this.waiting.gone)) this.waiting = waitingPassenger(d, this.trip.pickup, this.trip.passenger.model);
+    if (this.stopped(dt, distance)) {
       if (this.cabin) return this.finish();
-      this.removePassenger();
+      this.removePerson();
       this.cabin = new Cabin(this.trip.passenger);
       this.aim(this.trip.drop);
       this.panel.board();
     }
     this.panel.update();
-  }
-
-  removePassenger() {
-    if (this.waiting) this.waiting.gone = 1;
-    this.waiting = null;
   }
 
   record(rating, paid) {
@@ -142,11 +101,8 @@ export class Taxi {
   }
 
   clear() {
-    this.removePassenger();
-    const gps = this.drive.gps();
-    if (this.goal && this.goal === gps.goal) gps.clear();
-    this.marks?.update(0, this.drive.body, []);
-    this.goal = this.cabin = null;
+    super.clear();
+    this.cabin = null;
   }
 
   close() {

@@ -34,7 +34,7 @@ export class Motor {
     const like = this.like ??= Object.create(bike, Object.fromEntries(['v', 'skid', 'effort', 'crank', 'brake', 'air', 'stand', 'jolt'].map(k => [k, { value: 0, writable: true }]))); like.v = d ? 0 : Math.min(drive.body.speed * .34, 16); return like;
   }
   tell(d, dt, drive, on) {
-    const c = drive.body, S = drive.streets, m = this.sound.m, g = this.gauge, inside = on && drive.view.inside; if ((this.look -= dt) < 0) { this.look = .12; this.stone = S.wear?.(c.x, c.z)?.kind || (S.surface(c.x, c.z) === 0 ? 'asphalt' : null); }
+    const c = drive.body, S = drive.streets, m = this.sound.m, g = this.gauge, inside = on && drive.view.inside && !c.light; if ((this.look -= dt) < 0) { this.look = .12; this.stone = S.wear?.(c.x, c.z)?.kind || (S.surface(c.x, c.z) === 0 ? 'asphalt' : null); }
     m.to(d.dull, inside ? -17 : 0, .05); m.to(d.low, inside ? .7 : 1, .05);
     const row = g.read(dt, c, { on, inside, throttle: drive.throttle || 0, revs: drive.revs || 0, rpm: this.engine.rpm, wet: U.uWet.value, stone: this.stone, left: on ? this.near(drive, -1) : 0, right: on ? this.near(drive, 1) : 0 });
     this.rivals(drive, on); d.port.postMessage(row); for (const blow of g.blows) d.port.postMessage({ blow }); g.blows.length = 0; d.queue?.();

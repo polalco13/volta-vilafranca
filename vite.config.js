@@ -29,7 +29,7 @@ function start(html) {
   return html.replace(tag, '').replace('</body>', () => `<script>${script}</script>\n</body>`);
 }
 /** The cover's own script stands in the page itself, before anything is loaded: a file and all it imports, one after the other, without the words `import` and `export`. Their names must not meet: the build stops if they do. */
-const plain = (f, had = new Set()) => { if (had.has(f)) return ''; had.add(f); const js = readFileSync(f, 'utf8'); return [...js.matchAll(/^import .* from '([^']+)';$/gm)].map(m => plain(join(dirname(f), m[1]), had)).join('') + js.replace(/^import .*;\n/gm, '').replace(/^export (?=const|let|function|async|class)/gm, '') + '\n'; };
+const plain = (f, had = new Set()) => { if (had.has(f)) return ''; had.add(f); const js = readFileSync(f, 'utf8').replaceAll('\r\n', '\n'); return [...js.matchAll(/^import .* from '([^']+)';$/gm)].map(m => plain(join(dirname(f), m[1]), had)).join('') + js.replace(/^import .*;\n/gm, '').replace(/^export (?=const|let|function|async|class)/gm, '') + '\n'; };
 function freshData() {
   let name, out; const swap = code => code.includes('./data/') ? { code: code.replaceAll('./data/', `./${name}/`), map: null } : null;
   return { name: 'fresh-data', apply: 'build', configResolved(c) { out = c.build.outDir; name = DATA(); }, renderChunk: swap,

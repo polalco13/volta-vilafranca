@@ -10,10 +10,10 @@ export function riderBox(r, t = 0) {
 }
 
 /** Leave room for a rider ahead and look both ways before crossing another's path. */
-export function yieldToRiders(traffic, car, gap) {
+export function yieldToRiders(traffic, car, gap, riders = traffic.riders) {
   const b = car.B;
   car.nearRider = false;
-  for (const r of traffic.riders) {
+  for (const r of riders) {
     const x = r.x - car.x, z = r.z - car.z;
     if (x * x + z * z > 45 * 45) continue;
     car.nearRider = true;

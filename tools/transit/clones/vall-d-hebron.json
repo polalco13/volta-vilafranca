@@ -1,0 +1,57 @@
+{
+ "l3": {
+  "photo": "Estaci__Vall_d_Hebron_L3_2019_01.jpg",
+  "part": 0,
+  "p": [
+   4.8,
+   1.6,
+   34
+  ],
+  "yaw": -4,
+  "pitch": 2,
+  "f": 24
+ },
+ "l5": {
+  "photo": "Estaci__Vall_d_Hebron_L5_2020.jpg",
+  "part": 1,
+  "p": [
+   1.5,
+   1.6,
+   30
+  ],
+  "yaw": 0,
+  "pitch": 2,
+  "f": 24
+ },
+ "l5-high": {
+  "photo": "P101004191.jpg",
+  "part": 1,
+  "p": [
+   0,
+   5.0,
+   45
+  ],
+  "yaw": 0,
+  "pitch": -14,
+  "f": 24
+ },
+ "shaft": {
+  "photo": "P101004193.jpg",
+  "walk": 3,
+  "s": 1,
+  "f": 20
+ },
+ "landing": {
+  "photo": "P101004236.jpg",
+  "walk": 7,
+  "s": 0,
+  "back": true,
+  "f": 20
+ },
+ "hall": {
+  "photo": "P101004208.jpg",
+  "hall": "h6",
+  "f": 22,
+  "far": 6
+ }
+}

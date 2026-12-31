@@ -1,0 +1,9 @@
+{
+ "1": { "part": 0, "p": [-5.6, 1.6, 20], "yaw": -8, "pitch": 5, "f": 22, "photo": "P160130305.jpg" },
+ "2": { "part": 0, "p": [6.2, 1.6, -48], "yaw": 183, "pitch": 5, "f": 22, "photo": "P160130304.jpg" },
+ "3": { "part": 0, "p": [10.4, 1.6, 11.6], "yaw": 0, "pitch": 9, "f": 22, "photo": "P160130312.jpg" },
+ "4": { "part": 0, "p": [-5.6, 1.6, 46], "yaw": 14, "pitch": 5, "f": 22, "photo": "2019-3.jpg" },
+ "h1": { "zone": "h0", "along": true, "part": 0, "p": [-3, 7.3, 6], "yaw": 168, "pitch": 5, "f": 22, "photo": "P160130317.jpg" },
+ "h2": { "zone": "h0", "along": true, "part": 0, "p": [2, 7.3, 26], "yaw": -4, "pitch": 4, "f": 22, "photo": "P160130319.jpg" },
+ "h3": { "zone": "h0", "along": true, "part": 0, "p": [6, 7.3, 9], "yaw": 70, "pitch": 3, "f": 22, "photo": "P160130328.jpg" }
+}

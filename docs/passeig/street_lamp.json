@@ -1,0 +1,228 @@
+{
+ "sources": {
+  "lampF1": {
+   "file": "lamp/Pere_Falqués_1906_Straßenlaterne_1.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Pere_Falqu%C3%A9s_1906_Stra%C3%9Fenlaterne_1.JPG",
+   "date": "2008-10-11",
+   "author": "böhringer friedrich",
+   "licence": "CC BY-SA 2.5",
+   "camera": {
+    "x": -6.63,
+    "y": 1.57,
+    "z": 2.55,
+    "note": "in the lamp's own frame before scaling: x to its side, y up, -z towards the road"
+   }
+  },
+  "lampF2": {
+   "file": "lamp/Pere_Falqués_1906_Straßenlaterne_2.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Pere_Falqu%C3%A9s_1906_Stra%C3%9Fenlaterne_2.JPG",
+   "date": "2008-10-11",
+   "author": "böhringer friedrich",
+   "licence": "CC BY-SA 2.5",
+   "camera": {
+    "x": 6.24,
+    "y": 1.22,
+    "z": 2.78,
+    "note": "in the lamp's own frame before scaling: x to its side, y up, -z towards the road"
+   }
+  },
+  "lampB17": {
+   "file": "lamp/Barcelona_-_Bancs-fanals.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Bancs-fanals.jpg",
+   "date": "Taken on 29 May 2017, 10:50:57",
+   "author": "Fred Romero",
+   "licence": "CC BY 2.0",
+   "camera": {
+    "x": -2.69,
+    "y": 1.33,
+    "z": 3.87,
+    "note": "in the lamp's own frame before scaling: x to its side, y up, -z towards the road"
+   }
+  },
+  "lamp30": {
+   "file": "lamp/30_Fanal_del_passeig_de_Gràcia.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:30_Fanal_del_passeig_de_Gr%C3%A0cia.jpg",
+   "date": "2013-05-06 18:35:39",
+   "author": "Enfo",
+   "licence": "CC BY-SA 3.0 es",
+   "camera": {
+    "x": 14.09,
+    "y": 1.71,
+    "z": 6.7,
+    "note": "in the lamp's own frame before scaling: x to its side, y up, -z towards the road"
+   }
+  },
+  "lamp109": {
+   "file": "lamp/109_Banc_fanal_del_passeig_de_Gràcia_Barcelona_.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:109_Banc_fanal_del_passeig_de_Gr%C3%A0cia_(Barcelona).jpg",
+   "date": "2016-01-01 18:17:59",
+   "author": "Enric",
+   "licence": "CC BY-SA 4.0",
+   "camera": {
+    "x": -20.96,
+    "y": 1.61,
+    "z": -5.22,
+    "note": "in the lamp's own frame before scaling: x to its side, y up, -z towards the road"
+   }
+  },
+  "lamp74": {
+   "file": "lamp/074_Banc_fanal_del_passeig_de_Gràcia_Barcelona_.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:074_Banc_fanal_del_passeig_de_Gr%C3%A0cia_(Barcelona).jpg",
+   "date": "2016-01-04 12:03:42",
+   "author": "Enric",
+   "licence": "CC BY-SA 4.0",
+   "camera": {
+    "x": -8.94,
+    "y": 1.63,
+    "z": -1.02,
+    "note": "in the lamp's own frame before scaling: x to its side, y up, -z towards the road"
+   }
+  },
+  "lamp34": {
+   "file": "lamp/34_Banc_d_un_fanal_del_passeig_de_Gràcia.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:34_Banc_d%27un_fanal_del_passeig_de_Gr%C3%A0cia.jpg",
+   "date": "2013-05-06 18:37:18",
+   "author": "Enfo",
+   "licence": "CC BY-SA 3.0 es",
+   "camera": {
+    "x": -2.1,
+    "y": 1.28,
+    "z": 1.29,
+    "note": "in the lamp's own frame before scaling: x to its side, y up, -z towards the road"
+   }
+  },
+  "lamp41": {
+   "file": "lamp/41_Banc_d_un_fanal_del_passeig_de_Gràcia.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:41_Banc_d%27un_fanal_del_passeig_de_Gr%C3%A0cia.jpg",
+   "date": "2013-05-06 18:53:47",
+   "author": "Enfo",
+   "licence": "CC BY-SA 3.0 es",
+   "camera": {
+    "x": 1.73,
+    "y": 1.09,
+    "z": 1.16,
+    "note": "in the lamp's own frame before scaling: x to its side, y up, -z towards the road"
+   }
+  },
+  "lamp93": {
+   "file": "lamp/093_Banc_fanal_del_passeig_de_Gràcia_Barcelona_al_fons_Fundació_Suñol_i_Casa_Ramon_Casas.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:093_Banc_fanal_del_passeig_de_Gr%C3%A0cia_(Barcelona),_al_fons_Fundaci%C3%B3_Su%C3%B1ol_i_Casa_Ramon_Casas.jpg",
+   "date": "2016-01-01 17:57:30",
+   "author": "Enric",
+   "licence": "CC BY-SA 4.0",
+   "camera": {
+    "x": 0.03,
+    "y": 1.61,
+    "z": -2.89,
+    "note": "in the lamp's own frame before scaling: x to its side, y up, -z towards the road"
+   }
+  },
+  "lampM": {
+   "file": "mly/496937701507560.jpg",
+   "url": "https://www.mapillary.com/app/?pKey=496937701507560",
+   "date": "18 November 2017",
+   "licence": "CC BY-SA 4.0",
+   "camera": {
+    "x": -21.82,
+    "y": 1.61,
+    "z": 10.42,
+    "note": "in the lamp's own frame before scaling: x to its side, y up, -z towards the road"
+   }
+  },
+  "lamp95": {
+   "file": "lamp/094, 095 and 096 (close pictures of the ironwork and the tiles)",
+   "page": "https://commons.wikimedia.org/wiki/Category:Fanals-bancs",
+   "date": "2016",
+   "licence": "CC BY-SA 4.0"
+  },
+  "lampAside": {
+   "file": "lamp/Street_lamp_of_Passeig_de_Gràcia_Barcelona_07.jpg",
+   "page": "https://commons.wikimedia.org/wiki/Category:Fanals-bancs",
+   "note": "kept aside until the end: posts, rail, shield, crown and rosettes lie within a hand of the photograph"
+  },
+  "lidar": {
+   "url": "https://www.icgc.cat (LiDAR of Catalonia, third coverage)",
+   "date": "file of 2025",
+   "licence": "CC BY 4.0"
+  },
+  "ortho": {
+   "url": "https://www.icgc.cat (orthophoto 10 cm)",
+   "date": "2020",
+   "licence": "CC BY 4.0"
+  }
+ },
+ "plot": {
+  "what": "bench-lamps of Pere Falqués at s 51.86, 92.09 and 126.9",
+  "facts": [
+   {
+    "what": "ironwork of posts, arm, truss, crest, scrolls, rosettes and leaves, 61 lines traced from photographs squared up to the plane of the lamp",
+    "grade": "B",
+    "sources": [
+     "lampF1",
+     "lampF2",
+     "lamp30",
+     "lamp74",
+     "lamp109",
+     "lamp93"
+    ],
+    "note": "two different lamps photographed from opposite sides agree within about 2 cm"
+   },
+   {
+    "what": "shield of Barcelona pierced with its pattern, wreath, crown, bat",
+    "grade": "A",
+    "sources": [
+     "lamp30",
+     "lamp74",
+     "lampAside"
+    ]
+   },
+   {
+    "what": "lanterns of three drums with a saucer shade and a globe in a wire net",
+    "grade": "A",
+    "sources": [
+     "lamp30",
+     "lamp109",
+     "lampB17"
+    ]
+   },
+   {
+    "what": "bench on both sides, drums at the road end, doors towards the road with a row of iron studs",
+    "grade": "A",
+    "sources": [
+     "lamp34",
+     "lamp41",
+     "lamp93",
+     "lampB17"
+    ]
+   },
+   {
+    "what": "pieces of tile 4 to 12 cm across, ivory to white, some stained, in wide grey mortar",
+    "grade": "A",
+    "sources": [
+     "lamp95",
+     "lamp34",
+     "lamp41"
+    ],
+    "note": "the size and tone are observed, the course of each joint is not"
+   },
+   {
+    "what": "total height 9.5 m",
+    "grade": "B",
+    "sources": [
+     "lidar",
+     "ortho"
+    ],
+    "note": "points of the LiDAR on the rail of the arm lie 8.57 m (s 126.9), 8.78 and 8.83 m (s 92.09) above the pavement, which makes the lamp 1.21 to 1.25 times the 7.8 m in which it was drawn; the length of its shadow asks for 1.27 or more, paving tiles in lamp93 for 1.1 to 1.2, people beside it in 2017 for about 1.1. No published height was found."
+   },
+   {
+    "what": "paint glossy, almost black, worn brown at edges and collars; doors matt",
+    "grade": "A",
+    "sources": [
+     "lamp34",
+     "lamp41",
+     "lamp95"
+    ]
+   }
+  ]
+ }
+}

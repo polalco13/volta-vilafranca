@@ -1,0 +1,5 @@
+{ "1": { "part": 0, "p": [-5.2, 1.6, 22.5], "yaw": 6, "pitch": 1, "f": 26, "photo": "Poble_Sec_station_-_Barcelona_Metro_line_3_-_4.9.2013.JPG" },
+  "2": { "part": 0, "p": [-4.7, 1.6, 26], "yaw": 34, "pitch": 1, "f": 28, "photo": "P050512191.jpg" },
+  "3": { "part": 0, "p": [-4.6, 1.7, -20], "yaw": -66, "pitch": 10, "f": 40, "photo": "Estaci__de_Poble_Sec.jpg" },
+  "h0": { "hall": "h0", "far": 4, "f": 24, "photo": "P050512182.jpg", "side": 2, "yaw": -10 },
+  "h1": { "hall": "h1", "far": 4, "side": 2, "f": 24, "photo": "P050512200.jpg", "yaw": -16 } }

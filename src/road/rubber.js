@@ -1,4 +1,5 @@
 // Low rubber blocks that keep cars out of the bike lane: 82 cm long, 9 cm high, black with two pale bands, set slantwise in a row. They shine a little in the wet.
+import { isOpen } from '../tunnel/cut.js';
 import * as THREE from 'three';
 import { hash } from '../data.js';
 import { R } from './map.js';
@@ -16,7 +17,7 @@ export class Rubber {
   /** list: x, z, yaw of every block of a cell. */
   add(c, list) {
     const by = new Map(); for (let i = 0; i < list.length; i += 3) { const k = Math.floor(list[i] / BLOCK) + ',' + Math.floor(list[i + 1] / BLOCK); if (!by.has(k)) by.set(k, []); by.get(k).push(list[i], list[i + 1], list[i + 2]); } const M = new THREE.Matrix4(), t = new THREE.Color(); c.rubber = [];
-    for (const L of by.values()) { const n = L.length / 3, q = new THREE.InstancedMesh(shape(), this.mat, n); let j = 0; for (let i = 0; i < L.length; i += 3) { const h = hash(Math.round(L[i] * 10), Math.round(L[i + 1] * 10)); if (h < .035) continue; M.makeRotationY(-L[i + 2] + (h - .5) * .12).setPosition(L[i], .004, L[i + 1]); q.setMatrixAt(j, M); q.setColorAt(j++, t.setScalar(.7 + .5 * hash(j, 5))); } q.count = j; q.receiveShadow = true; q.computeBoundingSphere(); c.put(q); c.rubber.push(q); this.meshes.add(q); } // here and there one is missing
+    for (const L of by.values()) { const n = L.length / 3, q = new THREE.InstancedMesh(shape(), this.mat, n); let j = 0; for (let i = 0; i < L.length; i += 3) { const h = hash(Math.round(L[i] * 10), Math.round(L[i + 1] * 10)); if (h < .035 || isOpen(L[i], L[i + 1], .3)) continue; M.makeRotationY(-L[i + 2] + (h - .5) * .12).setPosition(L[i], .004, L[i + 1]); q.setMatrixAt(j, M); q.setColorAt(j++, t.setScalar(.7 + .5 * hash(j, 5))); } q.count = j; q.receiveShadow = true; q.computeBoundingSphere(); c.put(q); c.rubber.push(q); this.meshes.add(q); } // here and there one is missing
   }
   remove(c) { for (const q of c.rubber || []) this.meshes.delete(q); c.rubber = null; }
   update(x, z) { this.mat.roughness = .8 - .5 * R.uWet.value; for (const q of this.meshes) { const b = q.boundingSphere; if (q.parent?.name !== 'on the way to the graphics card') q.visible = Math.hypot(b.center.x - x, b.center.z - z) < b.radius + SEE; } }

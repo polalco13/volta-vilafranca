@@ -1,8 +1,18 @@
 // Sagrada Família. L2 (1995): one bright cream wall of square tiles, a very wide platform and a narrow one. L5 (1970): dark tiles like fish scales between red-brown marble, planks of varnished wood, silver air ducts. In the halls hang ceramic murals.
-import { usual, close, LETTERS, dice } from './clones/usual.js'; import { tidy, free, hung } from './clones/hall.js'; import { corridor } from './clones/corridor.js';
+import { usual, close, LETTERS, dice } from './clones/usual.js'; import { tidy, free, hung } from './clones/hall.js'; import { plan } from './clones/x.js'; import { DIM } from './clones/halls.js'; import { foyer, paint } from './clones/foyer.js';
 
 const TAU = Math.PI * 2;
-export function facts(f) { tidy(f, { floor: { kind: 'terrazzo', color: '#6f7274', size: [60, 60], joint: '#45484a', gloss: .7 } }); }
+/** The three halls as they were in autumn 2020: towards Sardenya turnstiles between curled rails on red terrazzo, brown tiles and short lamps in a ceiling of slats; ten gates on speckled grey under the Carrer de Provença; under Mallorca pale beams, long rows of lamps and a stall full of souvenirs. */
+export function facts(f) { tidy(f, { floor: { kind: 'terrazzo', color: '#6f7274', size: [60, 60], joint: '#45484a', gloss: .7 } }); for (const h of f.halls) Object.assign(h, {
+  sardenya: { beam: false, old: 'curls', gates: 5, wide: 15, high: 2.9, gateAt: .5, lamps: false, office: 'no', machines: 3, things: ['info', 'plan', 'bin'], bare: ['back'], floor: { kind: 'terrazzo', color: '#6e3f38', joint: '#6e3f38', gloss: 1.25, size: [300, 300], chip: 2.5 }, wall: [{ from: 0, to: 3, kind: 'tile', color: '#7d6238', joint: '#4a3a21', gloss: .7, size: [20, 10], gap: .4, bond: true }], ceiling: { kind: 'slats', color: '#a59a78', gloss: .3, size: [14, 6] } },
+  'provenca-gaudi': { apart: true, gates: 9, wide: 13, gateAt: .8, light: DIM, floor: { kind: 'terrazzo', color: '#8f8a80', joint: '#6b675f', gloss: 1.1, size: [240, 240], chip: 2 }, wall: [{ from: 0, to: 3, kind: 'tile', color: '#cfcbc0', joint: '#99958a', gloss: .7, size: [20, 20], gap: .3 }], ceiling: { kind: 'paint', color: '#2e2a25', gloss: .15 } },
+  'marina-mallorca': { gates: 10, wide: 15.5, high: 3.4, hang: 2.95, gateAt: .75, machines: 4, light: DIM, floor: { kind: 'stone', color: '#65676a', joint: '#4c4e51', gloss: 1.4, size: [60, 60], gap: .12 }, ceiling: { kind: 'paint', color: '#161616', gloss: .2 } } }[h.id]); }
+const mural = n => ({ name: 'mural' + n, size: [1.75, 2.45], y: .3, edge: .09, glow: .2 });
+export const dress = foyer({
+  sardenya: { panels: { size: [.13, .9], every: [1.5, 2.1], glow: 6 }, bands: [[0, .1, paint('#2a2522'), .02]], stands: [['pic', 'back', 7.5, { name: 'screens', px: [300, 200], size: [2.7, 1.8], y: .4, edge: .04, glow: .9, draw: (g, w, h) => { g.fillStyle = '#101113'; g.fillRect(0, 0, w, h); for (const x of [6, w / 2 + 6]) { const k = g.createLinearGradient(0, 0, 0, h); k.addColorStop(0, '#dfe9ec'); k.addColorStop(1, '#9fc0cf'); g.fillStyle = k; g.fillRect(x, 8, w / 2 - 12, h - 16); } } }]] },
+  'provenca-gaudi': { beams: { f: paint('#3a352e', .2), every: 1.5, h: .14, w: .3 } }, 'marina-mallorca': { beams: { f: paint('#9a9890', .2), every: 2.5, h: .4, w: .34 }, stands: [['shop', 'right', 9, { name: 'Premsa & Records', wide: 5, head: '#2b63a8', goods: ['#c4161c', '#e7a21a', '#2e6db4', '#f1efe9', '#e2641e', '#3f8f3e'], glow: .9 }]] },
+  gran: { stands: [['pic', 'right', 3, mural(2)], ['pic', 'right', 5.1, mural(3)], ['pic', 'right', 7.2, mural(4)], ['pic', 'right', 9.3, mural(5)]] },
+});
 /** Ceramic pictures in our own simple shapes, thick glaze on square tiles: they take the places of the posters in the halls. */
 export function before(K, S) {
   S.murals = []; const glaze = (n, draw) => S.murals.push(S.sheet.put('mural' + n, 256, 380, (g, w, h) => { const r = dice(n + 21); for (let y = 0; y < h; y += 5) { g.strokeStyle = r() < .22 ? '#d3d6d2' : `hsl(${208 + r() * 16}, ${22 + r() * 26}%, ${46 + r() * 28 - y / h * 16}%)`; g.lineWidth = 7; g.beginPath(); for (let x = -8; x <= w + 8; x += 8) g.lineTo(x, y + Math.sin(x * .05 + y * .11 + n) * 5 + r() * 3); g.stroke(); } draw(g, w, h, r); g.strokeStyle = 'rgba(30,30,34,.5)'; g.lineWidth = 1.5; for (let x = 0; x < w; x += 36.6) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } for (let y = 0; y < h; y += 38) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } g.strokeStyle = '#4b4a48'; g.lineWidth = 9; g.strokeRect(0, 0, w, h); }));
@@ -14,10 +24,23 @@ export function before(K, S) {
   glaze(5, (g, w) => { house(g, 14, 318, 62, 180, '#c7bfae'); g.fillStyle = '#7b6a56'; g.fillRect(104, 118, 128, 200); g.fillStyle = '#94826a'; g.fillRect(98, 108, 140, 26); g.fillStyle = '#3c5f97'; g.beginPath(); g.arc(168, 214, 32, Math.PI, 0); g.fill(); g.fillRect(136, 214, 64, 104); g.fillStyle = '#35332f'; g.fillRect(0, 318, w, 70); g.strokeStyle = '#2a2825'; g.lineWidth = 4; g.beginPath(); g.moveTo(88, 318); g.lineTo(88, 190); g.stroke(); g.fillStyle = '#ead9a0'; g.beginPath(); g.arc(88, 186, 9, 0, TAU); g.fill(); });
 }
 
-/** From the hall of Provenca (L5) to that of Marina (L2): cream stone. */
-export const passages = [{ from: 'provenca-gaudi', to: 'marina-mallorca', half: 1 }];
+const CREAM = { kind: 'marble', color: '#b7a478', joint: '#7c6b47', size: [90, 180], gloss: .5 }, GREY = { kind: 'terrazzo', color: '#5b5d5f', size: [60, 60], joint: '#3f4143', gap: .3, gloss: 1.3 }, BLACK = { kind: 'paint', color: '#1b1b1c', gloss: .3 }, PALE = { kind: 'panel', color: '#aeaca4', joint: '#6d6b65', size: [120, 260], gloss: .45 }, SILVER = { kind: 'slats', color: '#86888a', gloss: .45, size: [12, 12] };
+/** The footbridge of black trusses that crosses the great hall under its ceiling. */
+const bridge = (k, { w, l, y }, fin) => {
+  const f = fin({ kind: 'paint', color: '#141517', gloss: .5 }), z = -l * .42, h = y + 5.1, n = 9, x = i => -w / 2 + w * i / n; k.box(-w / 2, h - .16, z - .8, w / 2, h, z + .8, f, 'xX');
+  for (const e of [-.8, .8]) { for (const u of [.04, 1.35]) k.box(-w / 2, h + u - .07, z + e - .07, w / 2, h + u + .07, z + e + .07, f, 'xX'); for (let i = 0; i < n; i++) { if (i) k.box(x(i) - .045, h, z + e - .045, x(i) + .045, h + 1.3, z + e + .045, f, 'yY'); k.rod([x(i), h + (i % 2 ? 1.3 : .08), z + e], [x(i + 1), h + (i % 2 ? .08 : 1.3), z + e], .04, f, 5); } }
+};
+/** The lines cross at a right angle. From the hall of the L5 one goes down into a tall hall of cream stone under the footbridge, and from there a second flight leads to either platform of the L2. */
+export const halls = plan({
+  look: { wall: [{ from: 0, to: 9, ...CREAM }], floor: GREY, roof: BLACK, step: '#77787a' },
+  rooms: { 'provenca-gaudi': { hall: true, ends: 'L5', at: [358, -1925] }, sardenya: { hall: true, ends: 'L5', at: [276, -1844] }, 'marina-mallorca': { hall: true, ends: 'L2', at: [470, -1845] }, gran: { at: [380.6, -1934.1], dir: 315.7, size: [17, 15], y: ['L2', 5.4], high: 8, dress, more: bridge, light: { amb: [.05, .048, .043], room: [[.03, .03, .03], [.3, .27, .2], [.1, .1, .1]] } } },
+  ways: [
+    { from: 'provenca-gaudi:right', to: 'gran:left:-5', w: 1.8, esc: true, leadTo: 3.7, lead: 2, look: { wall: [{ from: 0, to: 3, ...PALE }], roof: SILVER } },
+    { from: { part: 'L2', at: [397.2, -1925], end: true }, to: 'gran:back', w: 2.1, esc: true, lead: .5 }, { from: { part: 'L2', at: [389.8, -1917.8], end: true }, to: 'gran:back', w: 1.65, esc: true, lead: .5 },
+  ],
+});
 /** Two murals in every hall, on the wall that one sees over the gates. */
-export async function add(K, S) { await corridor(S, passages[0], { w: 1.8, high: 2.9, wall: [[0, 9, { kind: 'stone', color: '#b9b09a', joint: '#8f8672', size: [60, 30], gap: .3, gloss: .4 }]], floor: { kind: 'terrazzo', color: '#6f7274', size: [60, 60], joint: '#45484a', gap: .3, gloss: 1.4 }, roof: { kind: 'concrete', color: '#222223', size: [0, 0] }, lamps: [[-.8, 2.7, 1.2, .08], [.8, 2.7, 1.2, .08]], amb: [.06, .06, .057], room: [[.03, .03, .03], [.22, .21, .19], [.06, .06, .06]] }); let n = 0; for (const z of Object.keys(S.built || {})) for (const wall of ['in', 'left', 'right']) for (const [p, q] of free(S.built[z], wall)) { if (q - p < 2.1 || wall !== 'in' && q - p < 6) continue; hung(S, z, S.murals[n++ % 4], { wall, at: wall === 'in' ? (p + q) / 2 : q - 1.6, y: .42, w: 1.62, h: 2.05, glow: .16, frame: '#4b4a48', deep: .08 }); } }
+export async function add(K, S) { let n = 0; for (const z of Object.keys(S.built || {})) for (const wall of ['in', 'left', 'right']) for (const [p, q] of free(S.built[z], wall)) { if (q - p < 2.1 || wall !== 'in' && q - p < 6) continue; hung(S, z, S.murals[n++ % 4], { wall, at: wall === 'in' ? (z === 'h1' && q - p > 6 ? p + 1.2 : (p + q) / 2) : q - 1.6, y: .42, w: 1.62, h: 2.05, glow: .16, frame: '#4b4a48', deep: .08 }); } }
 
 export async function stage(K, S, P, cut) {
   const two = P.V.line.id === 'L2', sheet = S.sheet, half = P.half, mat = (kind, color, o) => S.finishes.add({ kind, color, ...o }), speck = mat('terrazzo', two ? '#84878a' : '#5f5c55', { size: [120, 60], joint: '#55585a', gap: .4, gloss: .74 }), edge = mat('stone', two ? '#d9d0b6' : '#b3a47c', { joint: '#8d8671', size: [120, 90], gap: .3, gloss: .5 }), deck = { field: speck, edge, w: .92, lines: [[.2, .03], [.32, .03], [.72, .03]], guide: [1.45, 1.85] }, out = [LETTERS.out(sheet, 'Pl. de la Sagrada Família', 0), LETTERS.out(sheet, 'Pl. de Gaudí', 0)];

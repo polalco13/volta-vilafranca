@@ -1,0 +1,547 @@
+{
+  "sources": {
+    "13a": {
+      "file": "p13/Passeig_de_Gràcia_13.jpg",
+      "title": "Passeig de Gràcia 13.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3APasseig_de_Gr%C3%A0cia_13.jpg",
+      "date": "2016-08-03",
+      "author": "Xavier Badia Castellà",
+      "licence": "CC BY-SA 3.0",
+      "camera": {
+        "s": -23.51,
+        "t": 6.68,
+        "above_sea": 25.1,
+        "bearing": 275.1,
+        "pitch": 8.4,
+        "fov": 30.8
+      }
+    },
+    "13b": {
+      "file": "p13/154_Cinema_Comèdia_antic_Palau_Marcet_pg._de_Gràcia_-_Gran_Via_Barcelona_.jpg",
+      "title": "154 Cinema Comèdia, antic Palau Marcet, pg. de Gràcia - Gran Via (Barcelona).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3A154_Cinema_Com%C3%A8dia%2C_antic_Palau_Marcet%2C_pg._de_Gr%C3%A0cia_-_Gran_Via_%28Barcelona%29.jpg",
+      "date": "2016-01-04 12:41:47",
+      "author": "Enric",
+      "licence": "CC BY-SA 4.0",
+      "camera": {
+        "s": 15.55,
+        "t": -8.79,
+        "above_sea": 24.52,
+        "bearing": 257.1,
+        "pitch": 18.2,
+        "fov": 46.2
+      }
+    },
+    "13c": {
+      "file": "p13/169_Monument_al_Llibre_i_antic_Teatre_Comèdia_Gran_Via_-_Passeig_de_Gràcia_Barcelona_.jpg",
+      "title": "169 Monument al Llibre i antic Teatre Comèdia, Gran Via - Passeig de Gràcia (Barcelona).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3A169_Monument_al_Llibre_i_antic_Teatre_Com%C3%A8dia%2C_Gran_Via_-_Passeig_de_Gr%C3%A0cia_%28Barcelona%29.jpg",
+      "date": "2024-12-24 15:14:49",
+      "author": "Enric",
+      "licence": "CC BY-SA 4.0",
+      "camera": {
+        "s": 3.37,
+        "t": -25.67,
+        "above_sea": 25.64,
+        "bearing": 277.3,
+        "pitch": 14.1,
+        "fov": 64.8
+      }
+    },
+    "13d": {
+      "file": "p13/152_Monument_al_Llibre_i_Teatre_Comèdia_Gran_Via_-_Passeig_de_Gràcia_Barcelona_.jpg",
+      "title": "152 Monument al Llibre i Teatre Comèdia, Gran Via - Passeig de Gràcia (Barcelona).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3A152_Monument_al_Llibre_i_Teatre_Com%C3%A8dia%2C_Gran_Via_-_Passeig_de_Gr%C3%A0cia_%28Barcelona%29.jpg",
+      "date": "2017-09-13 18:11:00",
+      "author": "Enric",
+      "licence": "CC BY-SA 4.0",
+      "camera": {
+        "s": -8.43,
+        "t": -29.26,
+        "above_sea": 24.94,
+        "bearing": 288.3,
+        "pitch": 10.9,
+        "fov": 44.9
+      }
+    },
+    "13e": {
+      "file": "p13/Passeig_de_Gràcia_13..jpg",
+      "title": "Passeig de Gràcia 13..jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3APasseig_de_Gr%C3%A0cia_13..jpg",
+      "date": "2015-03-05",
+      "author": "Xavier Badia Castellà",
+      "licence": "CC BY-SA 3.0",
+      "camera": {
+        "s": 47.4,
+        "t": 20.75,
+        "above_sea": 24.29,
+        "bearing": 220.8,
+        "pitch": 11.6,
+        "fov": 26.6
+      }
+    },
+    "13f": {
+      "file": "p13/Comedia_de_Barcelona.jpg",
+      "title": "Comedia de Barcelona.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AComedia_de_Barcelona.jpg",
+      "date": "02/09/2019 (according to Exif data)",
+      "author": "exilexi",
+      "licence": "CC BY 4.0",
+      "camera": {
+        "s": -5.91,
+        "t": 20.34,
+        "above_sea": 25.6,
+        "bearing": 263.1,
+        "pitch": 5.0,
+        "fov": 44.6
+      },
+      "note": "kept aside: used for no measurement, only to check the finished model"
+    },
+    "13g": {
+      "file": "p13/173_Cinema_Comèdia_antic_Palau_Marcet_pg._de_Gràcia_-_Gran_Via_Barcelona_.jpg",
+      "title": "173 Cinema Comèdia, antic Palau Marcet, pg. de Gràcia - Gran Via (Barcelona).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3A173_Cinema_Com%C3%A8dia%2C_antic_Palau_Marcet%2C_pg._de_Gr%C3%A0cia_-_Gran_Via_%28Barcelona%29.jpg",
+      "date": "2016-01-04 12:48:01",
+      "author": "Enric",
+      "licence": "CC BY-SA 4.0",
+      "camera": {
+        "s": -23.22,
+        "t": -27.24,
+        "above_sea": 24.83,
+        "bearing": 295.6,
+        "pitch": 10.5,
+        "fov": 32.4
+      }
+    },
+    "13h": {
+      "file": "p13/Palau_Marcet_P1340801.JPG",
+      "title": "Palau Marcet P1340801.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File%3APalau_Marcet_P1340801.JPG",
+      "date": "2011-09-09 12:17:47",
+      "author": "Pere López",
+      "licence": "CC BY-SA 3.0",
+      "camera": {
+        "s": 37.19,
+        "t": -13.66,
+        "above_sea": 25.65,
+        "bearing": 252.1,
+        "pitch": 29.9,
+        "fov": 29.7
+      }
+    },
+    "13m1": {
+      "file": "mly/1014278570295902.jpg",
+      "title": "Mapillary 1014278570295902",
+      "page": "https://www.mapillary.com/app/?pKey=1014278570295902",
+      "date": "2024-07-04",
+      "author": "miguel_andrade",
+      "licence": "CC BY-SA 4.0",
+      "note": "entrance and right-hand bow two months before the reference date"
+    },
+    "13m2": {
+      "file": "mly/688673723800461.jpg",
+      "title": "Mapillary 688673723800461",
+      "page": "https://www.mapillary.com/app/?pKey=688673723800461",
+      "date": "2025-05-27",
+      "author": "m_esp_32",
+      "licence": "CC BY-SA 4.0",
+      "note": "Guess in both openings, Oysho with ring and letters, COMEDIA over the arch"
+    },
+    "13m3": {
+      "file": "mly/3987693978145991.jpg",
+      "title": "Mapillary 3987693978145991",
+      "page": "https://www.mapillary.com/app/?pKey=3987693978145991",
+      "date": "2025-05-27",
+      "author": "m_esp_32",
+      "licence": "CC BY-SA 4.0",
+      "note": "the same from nearer"
+    },
+    "13m4": {
+      "file": "mly/153549020075118.jpg",
+      "title": "Mapillary 153549020075118",
+      "page": "https://www.mapillary.com/app/?pKey=153549020075118",
+      "date": "2017-11-18",
+      "author": "richlv",
+      "licence": "CC BY-SA 4.0",
+      "note": "front of Oysho seen along the wall"
+    },
+    "13m5": {
+      "file": "mly/119849450118688.jpg",
+      "title": "Mapillary 119849450118688",
+      "page": "https://www.mapillary.com/app/?pKey=119849450118688",
+      "date": "2017-03-14",
+      "author": "ccossio",
+      "licence": "CC BY-SA 4.0",
+      "note": "Guess in the wide opening, Oysho beside it"
+    },
+    "13cad": {
+      "title": "Cadastre, photograph of the front 0425205",
+      "file": "cadastre/0425205.jpg",
+      "date": "2015",
+      "note": "the house wrapped in advertising during works; not used for measurements"
+    },
+    "13wiki": {
+      "title": "Palau Marcet; Cinema Comèdia, Viquipèdia",
+      "page": "https://ca.wikipedia.org/wiki/Palau_Marcet",
+      "note": "read 30 December 2026"
+    },
+    "13lidar": {
+      "title": "LiDAR of the ICGC over the plot",
+      "file": "survey/lidar.npy",
+      "note": "heights above 23.516 m, the pavement before the middle of FRONTS[13]"
+    },
+    "13cad15": {
+      "file": "cadastre/0425204.jpg",
+      "url": "https://ovc.catastro.meh.es (front photograph)",
+      "date": "about 2014 to 2017; the left shop is still a bakery",
+      "licence": "Dirección General del Catastro",
+      "camera": {
+        "s": 66.51,
+        "t": -17.47,
+        "above_sea": 25.58,
+        "bearing": 229.4,
+        "pitch": 18.7,
+        "fov": 84.0
+      },
+      "title": "Cadastre, photograph of the front 0425204 (no. 15, with the side of no. 13 on the left)"
+    }
+  },
+  "plot": {
+    "name": "Palau Marcet",
+    "model": "src/models/palau_marcet.js",
+    "shops": [
+      "src/stores/guess.js",
+      "src/stores/oysho.js",
+      "src/stores/massimodutti_marcet.js"
+    ],
+    "facts": [
+      {
+        "what": "built 1887 to 1890 for Frederic Marcet by Tiberi Sabater; theatre from 2 April 1941, cinema from 1960, closed 14 January 2024",
+        "grade": "B",
+        "sources": [
+          "13wiki"
+        ]
+      },
+      {
+        "what": "three straight fronts joined by two rounded corners: Gran Via 25.1 m, cut corner 13.4 m, Passeig de Gràcia 10.9 m and a lower wing of 7.5 m to no. 15; radius of the rounded corners 10.0 and 7.7 m",
+        "grade": "B",
+        "sources": [
+          "13a",
+          "13b",
+          "13d",
+          "13g",
+          "13e"
+        ],
+        "note": "the radii follow from the footprint of the Cadastre and were checked by lines at known heights laid over 13a and 13b"
+      },
+      {
+        "what": "heights: balcony floor 8.72, rail 9.58, main cornice 16.72, eaves of the wings 19.92, ridges 23.35 (Passeig de Gràcia), 23.52 (Gran Via) and 23.78 m (pavilion); low wing 8.72 m",
+        "grade": "A",
+        "sources": [
+          "13lidar"
+        ]
+      },
+      {
+        "what": "foot of the raking cornice of the gable",
+        "grade": "C",
+        "sources": [
+          "13a",
+          "13b",
+          "13e",
+          "13lidar"
+        ],
+        "note": "photographs put it 0.2 to 0.4 m lower than the LiDAR puts the roof behind; the model stands between them"
+      },
+      {
+        "what": "five windows on Gran Via, one in each rounded corner, three on the cut corner, two on Passeig de Gràcia; small windows above: 10, 2 + 2, 10 and 4",
+        "grade": "A",
+        "sources": [
+          "13a",
+          "13b",
+          "13d",
+          "13g",
+          "13h"
+        ]
+      },
+      {
+        "what": "carved pilasters, half round fields with a head, low gables, frieze, consoles, lion masks on the gutter: places and sizes",
+        "grade": "B",
+        "sources": [
+          "13b",
+          "13h",
+          "13d"
+        ]
+      },
+      {
+        "what": "drawing of the carving itself (scrollwork, faces, shells with busts)",
+        "grade": "C",
+        "sources": [
+          "13b",
+          "13h"
+        ],
+        "note": "pattern and number follow the photographs, single leaves do not"
+      },
+      {
+        "what": "marble ground floor with four piers, two niches with torches, a weeping and a laughing mask, latticed arch, glass canopy, three lamps",
+        "grade": "A",
+        "sources": [
+          "13b",
+          "13c",
+          "13m1"
+        ]
+      },
+      {
+        "what": "September 2024: letters COMEDIA over the arch, middle door closed in brown under a row of old poster panels, side doors dark under boards",
+        "grade": "B",
+        "sources": [
+          "13m1",
+          "13c"
+        ],
+        "note": "seen on 4 July and on 24 December 2024, not in September itself"
+      },
+      {
+        "what": "boards \"cine yelmo\" over the side doors, notices on two piers",
+        "grade": "B",
+        "sources": [
+          "13c"
+        ],
+        "note": "legible in December 2024; in July the same places are dark or hidden by people"
+      },
+      {
+        "what": "letters COMEDIA also on the Gran Via entrance, canopy and lit panels over its doors",
+        "grade": "B",
+        "sources": [
+          "13c"
+        ],
+        "note": "December 2024; that the panels were lit in September is inferred"
+      },
+      {
+        "what": "blinds with the initial C on the windows of the cinema, two of them half scraped off",
+        "grade": "B",
+        "sources": [
+          "13c",
+          "13m2"
+        ],
+        "note": "which of the two on Passeig de Gràcia is worn is inferred"
+      },
+      {
+        "what": "window doors with brown frames and clipped trees on the side of Gran Via",
+        "grade": "B",
+        "sources": [
+          "13d",
+          "13g",
+          "13a"
+        ],
+        "note": "2016 and 2017"
+      },
+      {
+        "what": "second balcony and shop bay nearest the Avenida Palace",
+        "grade": "C",
+        "sources": [
+          "13a",
+          "13d"
+        ],
+        "note": "hidden by trees in every photograph; the balcony is drawn like the others, for one window"
+      },
+      {
+        "what": "Guess in the right-hand rounded corner: green woven pattern with the red triangle, black board, white letters",
+        "grade": "A",
+        "sources": [
+          "13m1",
+          "13c"
+        ],
+        "note": "the same on 4 July and 24 December 2024"
+      },
+      {
+        "what": "Guess in the wide opening on Passeig de Gràcia: black board with letters, window above it",
+        "grade": "B",
+        "sources": [
+          "13e",
+          "13m5",
+          "13c",
+          "13m2"
+        ],
+        "note": "before and after the date; the lit yellow window above is of May 2025"
+      },
+      {
+        "what": "Oysho in the low wing: white grid, ring and letters",
+        "grade": "B",
+        "sources": [
+          "13b",
+          "13m4",
+          "13m5",
+          "13m2",
+          "13m3"
+        ],
+        "note": "2016, 2017 and May 2025 show the same front; no photograph of 2024 shows it"
+      },
+      {
+        "what": "Massimo Dutti in the left rounded corner and two bays on Gran Via",
+        "grade": "B",
+        "sources": [
+          "13a",
+          "13g",
+          "13d",
+          "13c"
+        ],
+        "note": "2016, 2017 and December 2024"
+      },
+      {
+        "what": "lettering of Massimo Dutti as in the mark of 2024",
+        "grade": "C",
+        "sources": [
+          "13c"
+        ],
+        "note": "the lit letters are too small in the photograph to tell the old script from the new"
+      },
+      {
+        "what": "rooms behind the shop windows",
+        "grade": "C",
+        "sources": [
+          "13m4",
+          "13e",
+          "13c"
+        ],
+        "note": "only what stands at the glass is seen; dummies, rails and tables are inferred"
+      },
+      {
+        "what": "side of the wing over the low wing: sunk joints between two strips of blocks, dentilled cornice, small windows in pairs, consoles and lion masks as on the front",
+        "grade": "B",
+        "sources": [
+          "13cad15"
+        ],
+        "note": "squared up from one photograph: first pair 3.2 m from the corner, spacing 3.9 m as on the front; the first window of the first pair stands behind a lamp post"
+      },
+      {
+        "what": "length of that side, 10.3 m, and the strip of blocks at its far end",
+        "grade": "C",
+        "sources": [
+          "13cad15",
+          "13lidar"
+        ],
+        "note": "the far end is hidden by a lantern; taken so that both pairs stand at the same distance from the ends, the LiDAR shows the eaves run on"
+      },
+      {
+        "what": "carving of the frieze on that side",
+        "grade": "C",
+        "sources": [
+          "13cad15"
+        ],
+        "note": "a dark band with relief is seen, not its pattern; drawn like the front"
+      },
+      {
+        "what": "twin windows in the gables of both bows: arches 0.54 m wide from 15.95 to 17.15 m, a ledge with a fluted bracket below",
+        "grade": "B",
+        "sources": [
+          "13b",
+          "13d"
+        ],
+        "note": "squared up from both photographs"
+      },
+      {
+        "what": "scale tiles on the hipped roofs, glazed scales about 0.20 m wide on the domes, mostly red with a few grey-blue ones",
+        "grade": "B",
+        "sources": [
+          "13a",
+          "13b",
+          "13d",
+          "13h"
+        ],
+        "note": "kind and size are seen; which scale is blue is not copied"
+      },
+      {
+        "what": "grey-green veins and lighter and darker slabs of the marble front",
+        "grade": "C",
+        "sources": [
+          "13c",
+          "13d"
+        ],
+        "note": "tone and direction follow the photographs, single veins do not"
+      },
+      {
+        "what": "winding stair behind the window of Massimo Dutti in the left bow: pale flight with light bars falling to the right, a darker one below it",
+        "grade": "B",
+        "sources": [
+          "13g",
+          "13d"
+        ],
+        "note": "seen in 2016 and 2017; no photograph shows this window in 2024"
+      },
+      {
+        "what": "hall, back walls and terraces",
+        "grade": "C",
+        "sources": [
+          "13lidar"
+        ],
+        "note": "heights are measured, walls towards the yard are drawn plain"
+      }
+    ],
+    "front": [
+      38.0,
+      59.6
+    ],
+    "width": 21.6,
+    "pavement_above_sea": 23.516,
+    "roof": [
+      {
+        "what": "hall with a gable roof of brown sheets, ridge at 22.4 m, eaves at 20.2 m, hipped towards the street",
+        "grade": "A",
+        "sources": [
+          "ortho",
+          "lidar"
+        ]
+      },
+      {
+        "what": "corner gable: left half of the roof white, right half red",
+        "grade": "B",
+        "sources": [
+          "ortho",
+          "ortho24"
+        ]
+      },
+      {
+        "what": "wing on Gran Via ends in a gable against the neighbour; five pale upstands on its inner slope",
+        "grade": "A",
+        "sources": [
+          "ortho"
+        ],
+        "note": "height of the upstands inferred"
+      },
+      {
+        "what": "red floor at 17 m behind the hall with a ribbed box, a slanting white roof and white boxes",
+        "grade": "B",
+        "sources": [
+          "ortho",
+          "ortho24",
+          "lidar"
+        ]
+      },
+      {
+        "what": "two dishes in a frame, a white box and a vent house at 21.8 m",
+        "grade": "B",
+        "sources": [
+          "ortho",
+          "ortho24"
+        ]
+      },
+      {
+        "what": "floors of the side yard, grey and white",
+        "grade": "B",
+        "sources": [
+          "ortho",
+          "ortho24",
+          "lidar"
+        ],
+        "note": "heights 8.9, 12 and 15 m"
+      },
+      {
+        "what": "parapets, thin railings, antennas and the look of the walls between the roofs",
+        "grade": "C",
+        "sources": [
+          "ortho"
+        ],
+        "note": "their run is read from shadows on the orthophotograph; heights of 0.3 to 1 m, profiles and colours of the walls are inferred"
+      }
+    ]
+  }
+}

@@ -16,11 +16,11 @@ export function levelOf(meta) {
   if (FLAT) return 0; if (meta.id in LEVEL) return LEVEL[meta.id]; const [x, z] = project(...meta.at), b = H(x, z), v = []; for (const r of meta.covers || []) along(r, (a, c) => v.push(H(x + a, z + c) - b)); if (!v.length) return 0;
   v.sort((p, q) => p - q); const at = f => v[Math.floor(v.length * f)], m = at(.5), wide = at(.75) - at(.25); return Math.abs(m) > .5 && wide < Math.max(1.2, Math.abs(m) / 2) ? m : 0;
 }
-/** Walls from the foot of every landmark down into the soil, one mesh for the city. marks: [{ meta, x, z, y }]. */
+/** Walls from the foot of every landmark down into the soil, one mesh for the city. marks: [{ meta, x, z, y }]. meta.footing false: its own walls and doorsteps go down far enough. */
 export function footings(marks) {
   const P = [], N = [], C = [], B = [], c = new THREE.Color(0x9c8a6d), dark = c.clone().multiplyScalar(.72);
   for (const { meta, x, z, y } of marks) {
-    if (FLAT || OPEN.test(meta.id)) continue; const base = H(x, z), top = base + y + .12;
+    if (FLAT || meta.footing === false || OPEN.test(meta.id)) continue; const base = H(x, z), top = base + y + .12;
     for (const ring of meta.solid?.length ? meta.solid : meta.covers || []) { const way = Math.sign(ring.reduce((s, p, i) => { const q = ring[(i + 1) % ring.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) || 1;
       along(ring, (a, b, u, v) => { const X = x + a, Z = z + b, U = x + u, W = z + v, h0 = H(X, Z) - .4, h1 = H(U, W) - .4; if (Math.min(h0, h1) > top - .5 || top - Math.min(h0, h1) > DEEPEST) return; const L = Math.hypot(U - X, W - Z) || 1, nx = (W - Z) / L * way, nz = -(U - X) / L * way, y0 = Math.min(h0, top), y1 = Math.min(h1, top); const Q = [[X, top, Z], [X, y0, Z], [U, top, W], [U, y1, W]]; for (const i of way > 0 ? [0, 2, 1, 2, 3, 1] : [0, 1, 2, 2, 1, 3]) { P.push(Q[i][0], Q[i][1] - base, Q[i][2]); B.push(base); N.push(nx, 0, nz); const k = i & 1 ? dark : c; C.push(k.r, k.g, k.b); } }); }
   }

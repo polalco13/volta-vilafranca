@@ -1,0 +1,8 @@
+{
+ "door": {"zone": "h0", "p": [2.6, 4.7, -19.3], "yaw": -9, "pitch": 1, "f": 22, "photo": "fgc-P101013051.jpg"},
+ "oval": {"zone": "h0", "p": [1.1, 4.5, -21.0], "yaw": 0, "pitch": 1, "f": 20, "photo": "cm-072_Estació_FGC_de_Vallvidrera_Superior_Barcelona_portal_de_.jpg"},
+ "machines": {"zone": "h0", "p": [4.4, 4.6, -22.8], "yaw": 236, "pitch": 1, "f": 22, "photo": "fgc-P101013052.jpg"},
+ "wood": {"zone": "h0", "p": [-1.4, 4.6, -22.6], "yaw": 100, "pitch": 1, "f": 20, "photo": "cm-071_Estació_FGC_de_Vallvidrera_Superior_Barcelona_finestral_de_l_inter.jpg"},
+ "landing": {"part": 0, "p": [0, 1.9, 9.2], "yaw": 0, "pitch": 4, "f": 17, "photo": "cm-Interior_Funicular_de_Vallvidrera.jpg"},
+ "city": {"part": 0, "p": [-2.3, 1.7, -8.6], "yaw": 172, "f": 20}
+}

@@ -1,0 +1,8 @@
+{
+ "wall": { "part": 0, "p": [-4.0, 1.6, 11.5], "yaw": 0, "pitch": -2, "f": 24, "photo": "C_Estaci-Casa-de-l-Aigua-novembre-2023_2023.jpg" },
+ "track": { "part": 0, "p": [-2.6, 1.65, 13], "yaw": 6, "pitch": 1, "f": 26, "photo": "P050531105.jpg" },
+ "gates-end": { "part": 0, "p": [-3.6, 0.7, -12], "yaw": 176, "pitch": 6, "f": 30, "photo": "P050531101.jpg" },
+ "long": { "part": 0, "p": [-4.4, 1.6, -12], "yaw": 186, "pitch": 0, "f": 26, "photo": "C_Barcelona-Metro-Casa-de-l-Aigua_2005.jpg" },
+ "floor": { "part": 0, "p": [-3.0, 1.5, 8.4], "yaw": 25, "pitch": -62, "f": 40, "photo": "P050531104.jpg" },
+ "gates": { "hall": "h0", "f": 26, "far": 4.5, "photo": "P050531109.jpg" }
+}

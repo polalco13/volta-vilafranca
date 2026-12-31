@@ -52,7 +52,11 @@ Her bike is sunk below the street during a walk, not hidden: its lamp is one of 
 
 ## The nightclub
 
-Sala Almogàvers, Carrer dels Almogàvers 122: dance to the beat, order at the bar. [NIGHTCLUB.md](NIGHTCLUB.md).
+Razzmatazz, Carrer dels Almogàvers 122: dance to the beat, order at the bar. [NIGHTCLUB.md](NIGHTCLUB.md).
+
+## Studio OAK
+
+The workshop of Linus Ekenstam in Poblenou, from his own 3D model. On foot, press E at the open gate, cross the patio, press E at the white door and climb to the office. [LINUS.md](LINUS.md).
 
 ## The harbour cable car
 
@@ -71,6 +75,18 @@ On foot, press E at any pharmacy front to go in: [docs/PHARMACIES.md](PHARMACIES
 ## Vil·la Lorda
 
 Search the map for `Lorda` and walk up the steps by the bronze gate. The house is invented, its empty plot is not. [How it is made](VILLA.md).
+
+## Casa dels Tarongers
+
+Search the map for `Tarongers`: a Mediterranean villa with orange trees and a pool on the Avinguda de Pearson, open to visitors. The house is invented, its empty plot is not. [How it is made](TARONGERS.md).
+
+## Buying a home
+
+Search the map for `Vilars`: an estate agency on the Avinguda de Pedralbes. Go in and press E at the counter. Mercè shows three houses on her model table, sets the route to their doors and sells them: Casa dels Tarongers, the Passeig de Gràcia penthouse and Vil·la Lorda. What you carry out of the bank, earn with the taxi and food deliveries and win in races pays for them. In a house of your own, E beside the bed sleeps until morning. [How it is made](AGENCY.md).
+
+## Parking
+
+In a blue bay, from nine to eight, buy a ticket or risk a fine. A car left in the middle of the road is towed: follow the orange mark to the car pound and press E. [How it works](PARKING.md).
 
 ## Parachute jumps
 

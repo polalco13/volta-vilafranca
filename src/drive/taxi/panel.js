@@ -1,44 +1,16 @@
 import { metres } from '../../play/gps.js';
 import { esc } from '../../play/hud.js';
 import { playingMusic } from './passengers.js';
-import './taxi.css';
+import { JobPanel, key } from './job-panel.js';
 
-const clock = seconds => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 const stars = n => `<span class="taxi-stars" aria-label="${n} out of 5 stars">${'★'.repeat(n)}<span>${'★'.repeat(5 - n)}</span></span>`;
-const key = (n, text, on) => `<button data-key="${n}"${on == null ? '' : ` aria-pressed="${on}"`}><kbd>${n}</kbd>${text}</button>`;
 const total = stats => stats.trips ? `${stats.trips} trip${stats.trips === 1 ? '' : 's'} · ★ ${(stats.stars / stats.trips).toFixed(1)} · €${stats.money}` : 'Ride requests';
+const SIGN = '<path d="M9 8h16l4 15H5zM4 25h26v2H4z"/><text x="17" y="20" text-anchor="middle" font-size="8" font-weight="900">TAXI</text>';
 
-export class TaxiPanel {
+export class TaxiPanel extends JobPanel {
   constructor(taxi) {
+    super(taxi, { name: 'Taxi', title: 'Taxi mode', sign: SIGN });
     this.taxi = taxi;
-    const root = taxi.drive.ui.root, button = this.button = document.createElement('button');
-    button.className = 'taxi-light';
-    button.title = 'Taxi mode (I)';
-    button.setAttribute('aria-label', 'Taxi mode');
-    button.setAttribute('aria-pressed', 'false');
-    button.innerHTML = `<svg viewBox="0 0 34 34" aria-hidden="true" fill="currentColor"><path d="M9 8h16l4 15H5zM4 25h26v2H4z"/><text x="17" y="20" text-anchor="middle" font-size="8" font-weight="900">TAXI</text></svg>`;
-    button.onclick = () => { taxi.toggle(); button.blur(); };
-    root.querySelector('.swap').append(button);
-    const panel = this.panel = document.createElement('section');
-    panel.className = 'taxi-app';
-    panel.setAttribute('aria-label', 'Taxi');
-    panel.innerHTML = `<header><b>Taxi</b><span></span><button aria-label="End taxi mode" title="End taxi mode (X)">×</button></header><div></div>`;
-    panel.onpointerdown = e => e.stopPropagation();
-    panel.querySelector('button').onclick = () => taxi.close();
-    this.title = panel.querySelector('header span');
-    this.body = panel.lastElementChild;
-    this.body.onclick = e => {
-      const button = e.target.closest('button');
-      if (button) { button.blur(); taxi.press(Number(button.dataset.key)); }
-    };
-    root.append(panel);
-    this.show(false);
-  }
-
-  show(on) {
-    this.panel.hidden = !on;
-    this.button.setAttribute('aria-pressed', on);
-    this.taxi.drive.ui.root.classList.toggle('taxi', on);
   }
 
   requests(offers) {
@@ -71,12 +43,7 @@ export class TaxiPanel {
 
   update() {
     const { left, cabin, reason, rating, near, drive: { radio, gps } } = this.taxi;
-    const seconds = Math.ceil(Math.max(0, left));
-    if (seconds !== this.seconds) {
-      this.seconds = seconds;
-      this.time.textContent = seconds ? `Drop-off in ${clock(seconds)}` : 'Overdue';
-      this.time.classList.toggle('urgent', seconds <= 20);
-    }
+    this.count(left, 'Drop-off in', 'Overdue');
     const music = playingMusic(radio), prompt = cabin?.prompt;
     const id = [rating, reason, near, cabin?.line, cabin?.air, cabin?.pace, music, radio.on, prompt].join('|');
     if (this.last === id) return;

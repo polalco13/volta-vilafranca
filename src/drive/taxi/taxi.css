@@ -1,7 +1,7 @@
-.swap .taxi-light { position: absolute; left: 0; bottom: calc(100% + 8px); color: #ffc433; background: #151719ed }
+.swap .taxi-light { position: absolute; left: 0; bottom: calc(100% + 8px); color: var(--job, #ffc433); background: #151719ed }
 .swap .taxi-light text { fill: #151719 }
-.swap .taxi-light[aria-pressed=true] { background: #ffc433 }
-.swap .taxi-light[aria-pressed=true] text { fill: #ffc433 }
+.swap .taxi-light[aria-pressed=true] { background: var(--job, #ffc433) }
+.swap .taxi-light[aria-pressed=true] text { fill: var(--job, #ffc433) }
 #ui:not(.driving) .taxi-light, .swap .taxi-light[hidden], #ui:has(.top.off, .gps-map:not(.off)) :is(.taxi-app, .taxi-light) { display: none }
 .taxi-app {
   position: absolute; left: 22px; top: 20px; width: min(332px, 100vw - 24px); pointer-events: auto;
@@ -9,7 +9,7 @@
   border-radius: 12px; box-shadow: 0 3px 14px #0005; overflow: hidden;
 }
 .taxi-app header, .taxi-trip > div, .taxi-receipt > div, .taxi-trip footer { display: flex; align-items: center; justify-content: space-between; gap: 6px }
-.taxi-app header { padding-left: 14px; background: #ffc433; color: #151719 }
+.taxi-app header { padding-left: 14px; background: var(--job, #ffc433); color: #151719 }
 .taxi-app header b { font-size: 19px; font-style: italic; letter-spacing: -.5px; display: flex; align-items: center; gap: 8px }
 .taxi-app header b::after { content: ''; width: 24px; height: 12px; background: repeating-conic-gradient(#151719 0 25%, transparent 0 50%) 0 0/12px 12px }
 .taxi-app header span { margin-left: auto; font-size: 14px }
@@ -17,16 +17,16 @@
 .taxi-app header button { font-size: 24px; width: 40px; padding: 0; background: transparent }
 .taxi-app button:hover { background: #ffffff38 }
 .taxi-app button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
-.taxi-app button[aria-pressed=true], .taxi-receipt button { background: #ffc433; color: #151719 }
+.taxi-app button[aria-pressed=true], .taxi-receipt button { background: var(--job, #ffc433); color: #151719 }
 .taxi-app kbd { font: inherit; opacity: .7; margin-right: 5px }
 .taxi-app p { margin: 7px 0; font-weight: 500 }
 .taxi-list > p { padding: 12px }
 .taxi-list button { display: grid; width: 100%; padding: 12px 15px 12px 10px; align-items: center; grid-template-columns: 30px 1fr auto; text-align: left; background: transparent; border-radius: 0 }
 .taxi-list button + button { border-top: 1px solid #ffffff30 }
 .taxi-list kbd { grid-row: span 3; align-self: start; text-align: center; border: 1px solid #ffffff80; border-radius: 5px }
-.taxi-list b, .taxi-trip time, .taxi-stars { color: #ffc433 }
+.taxi-list b, .taxi-trip time, .taxi-stars { color: var(--job, #ffc433) }
 .taxi-list strong { font-size: 17px }
-.taxi-list small { font-size: 13px; font-weight: 500; margin-left: 4px; color: #ffc433 }
+.taxi-list small { font-size: 13px; font-weight: 500; margin-left: 4px; color: var(--job, #ffc433) }
 .taxi-list span { grid-column: 2 / -1; color: #e2e5e9; margin-top: 2px; font-size: 14px; font-weight: 500 }
 .taxi-list span, .taxi-trip strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .taxi-trip, .taxi-receipt { padding: 10px 14px 12px }

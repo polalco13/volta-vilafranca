@@ -1,6 +1,6 @@
 # Races
 
-Twelve places on the map where one can race, and rivals who turn up at red lights. The car itself: [DRIVE](DRIVE.md).
+Twelve places on the map where one can race, a lap of the old Montjuïc Circuit to drive alone, and rivals who turn up at red lights. The car itself: [DRIVE](DRIVE.md).
 
 **Before the start.** Each flag has a gathering of four tuned cars and seven to ten people. They stand clear of the grid and leave when the race starts. The six new routes are The bends of Montjuïc, Camp Nou to Sants, Avinguda Meridiana, Three turns in Poblenou, Across the Guinardó and Up to La Pedrera.
 
@@ -11,6 +11,10 @@ Twelve places on the map where one can race, and rivals who turn up at red light
 **Overtaking.** Hold a rival’s slipstream for 1.5 seconds and pull out for 20% boost. Each rival pays once between gates. On wide straights, a delivery van pulls away at green. Rivals split around it. On some Gran Via runs, a signalling bus is the cue to take the longer side street.
 
 **Speed patrols.** Look for the radar sweep on Gran Via and Meridiana. Pass a visible patrol above 120 km/h and the [chase](CHASE.md) starts. If the police are still after you at the line, the race pays out without stopping the chase.
+
+**Montjuïc Circuit.** An activity and not a race: one lap of the old Grand Prix track, 3.8 km anticlockwise, from the straight outside the stadium. No rivals, no prize and no time limit. The nine gates carry the names of the corners. The best lap is kept, and it does not count as the mission "Finish a street race". The [circuit](https://en.wikipedia.org/wiki/Montju%C3%AFc_Circuit) held the Spanish Grand Prix in 1969, 1971, 1973 and 1975 and was 3.791 km long; today's streets still follow it.
+
+![The lap on Avinguda de Rius i Taulet, with the next corner, Poble Espanyol, at the top left.](montjuic-circuit.webp)
 
 **Last car out.** Round the Sagrada Família is a loop. The last driver drops out each lap. The final two race for first place.
 
@@ -37,7 +41,7 @@ Twelve places on the map where one can race, and rivals who turn up at red light
 
 **Fair, but kind.** A rival far in front takes it up to 30 % easier, one far behind tries 6 % harder (`EASE`, `HASTE` in `index.js`). Both adjustments fade to zero for the final 400 m. Each rival has a trick on their home route, a good or a bad day (`DAY`), and every half minute or so somebody lifts too early or brakes too late (`form()` in `pilot.js`). A rival that gets nowhere for nine seconds is put back on the road a little further on.
 
-**A new race** is one entry in `places.js`: at least 9 m of street at the start, 2 to 4.5 km, no ring roads. Then drive it: `node tools/drive/race.mjs <url> <id> 3`.
+**A new race** is one entry in `places.js`: at least 9 m of street at the start, 2 to 4.5 km, no ring roads. `rivals: 0` makes it a drive alone, `laps` closes the way and `corners` names the gates. Then drive it: `node tools/drive/race.mjs <url> <id> 3`.
 
 **What is kept:** `play.races` in the save: `money`, `best` time and `won` for each race, `dares` won, and `season` (podiums, legs won per rival and selected race paint).
 

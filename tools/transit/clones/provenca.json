@@ -1,0 +1,43 @@
+{
+ "passage": {
+  "photo": "P190621004.jpg",
+  "walk": 1,
+  "s": 88,
+  "back": true,
+  "f": 24
+ },
+ "landing": {
+  "walk": 0,
+  "s": 2,
+  "f": 20
+ },
+ "platform": {
+  "photo": "cm-Provença_B_V_2025.jpg",
+  "part": 0,
+  "p": [
+   4.6,
+   1.6,
+   30
+  ],
+  "yaw": -5,
+  "pitch": 3,
+  "f": 24
+ },
+ "far": {
+  "part": 0,
+  "p": [
+   -4.8,
+   1.6,
+   20
+  ],
+  "yaw": 5,
+  "pitch": 3,
+  "f": 24
+ },
+ "hall": {
+  "photo": "P190621113.jpg",
+  "hall": "h0",
+  "f": 22,
+  "far": 6
+ }
+}

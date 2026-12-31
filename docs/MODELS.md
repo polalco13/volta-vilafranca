@@ -11,6 +11,9 @@ export const meta = {
   at: [41.40345, 2.17433],              // the model's origin on the real map
   covers: [[[x,z],[x,z],...], ...],     // outlines in metres from the origin: map buildings whose middle lies inside are left out
   solid: [[[x,z],[x,z],...], ...],      // OPTIONAL footprints the bike cannot enter, relative to the origin
+  footing: false,                       // OPTIONAL: its own walls and doorsteps go 0.3 m into the ground, so no footing is built under it
+  hero: true,                           // OPTIONAL: a street thing that people come to see and that stands in few places; allows 45,000 triangles near
+  fronts: 17,                           // OPTIONAL: metres of street front of a house measured from photographs (docs/PASSEIG.md); allows 160,000 triangles near, or 5,500 a metre
   // animated models: state used for photographs
   demo: { speed: 1 },
 };
@@ -32,6 +35,7 @@ export function build(k, detail) {       // k = everything exported by src/kit.j
 - Landmarks: modelled in true map orientation, **x = east, z = south** (north is -z), origin at `meta.at`. Get footprints, heights, neighbours and roads from `node tools/find.mjs --site LAT,LON RADIUS`, positions of named things from `node tools/find.mjs "regex"`. Match the footprint; do not block roads.
 - Colours are sRGB hex. Real materials are duller than you think: pale stone 0xcfcabd, sooty stone 0x9a958a, red brick 0x8f4a38, slate 0x565c62, lead 0x8a9094, verdigris 0x7fa08f, black paint 0x141618, bronze 0x5a4a36.
 - Pick slots by what the thing is made of. `glow` for lamps, `window` for windows that light up at night, `tint` only for paint that varies per copy.
+- The windows of a landmark follow the hours of what it is used for. Name its purpose in `src/models/_purpose.js` (home, office, school, health, hotel, shop, works); what is not named there is public. `compile()` writes the purpose and a house number into the unused fourth number of the vertex colours of `window`, `curtain`, `pane`, `glass` and of materials cloned from them, so that all landmarks go on sharing one material. Window lamps of a model's own ask `inUse(kUse, storey, home, id)`, the windows of a nave `inNave(kUse)` (`dress()` in `src/kit.js`). Floodlight, signs, lamps and light shows burn all night.
 - Vary colour a little between neighbouring parts; use `shade()` for dirt near the ground and under ledges. Bevel things people see close up (`rbox`, `plate` with bevel). Real depth beats painted lines: windows sit back in the wall, sills and cornices stick out.
 - Budgets (detail 0): small street thing 6k triangles, big street thing 12k, vehicle 14k, boat 25k, animal or person 5k, tree 9k, landmark 90k (120k for a vast one). At most about 12 slots and joints together, since each is a draw call. `build` under 150 ms.
 - Match the badges, lettering and logos on the real Tesla Model 3 and the Bicing, Cooltra, Lime and Bolt hire bikes. The project has permission for these. For other models use generic Catalan lettering such as CORREUS, TAXI, METRO or PARADA unless authorised. Real people only as existing public statues.

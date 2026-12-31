@@ -1,0 +1,12 @@
+// Baixador de Vallvidrera: a stop among pines at the mouth of the long tunnel. From the lane one comes up a few steps along a cream wall, under a roof of glass on blue-grey steel, past the gates to the platform; a lift goes down to each platform beyond them.
+import { lodge } from './clones/lodge.js'; import { finish } from './clones/hall.js'; import { STUDS, PRINT } from './fgc.js'; import { moved, lift } from './vallvidrera-inferior.js';
+
+export async function halls(K, S) {
+  const P = S.parts[0], mat = (k, c, o) => finish(S, k, c, o), studs = S.finishes.add(STUDS), foot = mat('paint', '#56646f', { gloss: .4 }), cream = mat('paint', '#d8bd7c', { gloss: .12 }), post = mat('paint', '#5d7080', { gloss: .45 }), glass = mat('glow', '#cfdcd8', { glow: 1.5 }), wall = [[0, .75, foot], [.75, 9, cream]], z = [-20.5, -13.2], deep = 5.7;
+  await lodge(K, S, P, { side: 1, z, deep, open: [-19.4, -14.3], zone: 'h0', h: 2.9, floor: studs, roof: glass, wall, gates: { u: 1.75, z: -18.6, n: 4 }, tubes: [[2.9, 2.75, z[0] + .3, 2.9, 2.75, z[1] - .3, 1.5, .04], [4.6, 2.75, z[0] + .3, 4.6, 2.75, z[1] - .3, 1.2, .04]], amb: [.17, .175, .17], room: [[.5, .53, .52], [.36, .32, .24], [.08, .08, .08]],
+    ways: [{ id: 'osm.1753967972', wall: 'low', at: 4.1 }], look: { roof: post, step: '#a7a49c', riser: '#7b786f' },
+    more: (h, X) => h.solid(s => { for (let q = z[0]; q <= z[1] + .01; q += (z[1] - z[0]) / 6) s.box(X(0), P.y + 2.72, q - .05, X(deep), P.y + 2.9, q + .05, post, 'Y'); for (const u of [.12, 2.9, deep - .1]) { s.box(X(u) - .07, P.y + 2.62, z[0], X(u) + .07, P.y + 2.76, z[1], post, 'zZ'); for (const q of [z[0] + .1, z[1] - .1]) s.box(X(u) - .06, P.y, q - .06, X(u) + .06, P.y + 2.7, q + .06, post, 'yY'); } })
+      .thing('bitllets', X(deep), -16.9, -Math.PI / 2).thing('plan', X(deep), -15.3, -Math.PI / 2, 1).thing('plan', X(3.4), z[1], Math.PI, 0).thing('ajuda', X(deep), -18.2, -Math.PI / 2).sign(PRINT.out(S, 'Barri del Rectoret', '', 0), X(2.7), -16.8, -Math.PI / 2, { w: 1.6, h: .28, y: 2.3 }) });
+  // the lifts stand behind the walls of the platforms, so that nobody walks through them
+  for (const [id, side, at] of [['osm.11135925357', -1, 41], ['osm.11135925358', 1, 41]]) { const q = P.strips.find(q => q.wall === side), x = side > 0 ? q.x1 : q.x0, a = P.way.out(x + side * 1.5, at), d = moved(S, ...a, id), zn = side > 0 ? 'e1' : 'e2'; P.holes.push({ side, z0: at - .95, z1: at + .95 }); lift(S, d, [a, P.way.out(x, at)], zn, { wall, floor: studs, roof: post, y: P.y }, { w: .95 }); S.floors.link(P.zone, zn); }
+}

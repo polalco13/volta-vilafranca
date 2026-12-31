@@ -1,0 +1,10 @@
+{
+ "wall": { "part": 0, "p": [4.3, 1.55, -10.5], "yaw": 178, "pitch": -1, "f": 24, "photo": "C_Can-Cui-s-L11-2025_2025.jpg" },
+ "end": { "part": 0, "p": [2.6, 1.7, -9], "yaw": 184, "pitch": 0, "f": 26, "photo": "P050531036.jpg" },
+ "back": { "part": 0, "p": [4.4, 0.8, 12], "yaw": -6, "pitch": 6, "f": 28, "photo": "P050531031.jpg" },
+ "rock": { "part": 0, "p": [-1.2, 0.9, 20.4], "yaw": 184, "pitch": -1, "f": 26, "photo": "P050531033.jpg" },
+ "band": { "part": 0, "p": [3.4, 1.7, 1.2], "yaw": 78, "pitch": 14, "f": 30, "photo": "C_Estaci-de-Can-Cui-s_2012.jpg" },
+ "lifts": { "zone": "h0", "p": [8.2, 1.6, 20.8], "yaw": 196, "pitch": 1, "f": 26, "photo": "P050531034.jpg" },
+ "fustes": { "zone": "h1", "p": [2.0, 9.6, 54.6], "yaw": 28, "pitch": -2, "f": 26, "photo": "P050531038.jpg" },
+ "upper": { "zone": "h0", "p": [5.4, 18.6, 24.8], "yaw": 0, "pitch": -1, "f": 28, "photo": "P050531041.jpg" }
+}

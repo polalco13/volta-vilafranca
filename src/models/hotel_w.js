@@ -1,6 +1,7 @@
 // Hotel W, the "Vela" (Ricardo Bofill, 2009): a sail of silver blue mirror glass, 26 floors and 98.8 m on the new harbour mouth, a glass block at its foot and a long wooden
 // deck with pools towards the beach. Outline from the laser scan. The plain high end looks west; the belly, the escape stair and its grey bands look out to sea.
 // Near and far share the sail itself, its material and its lines, so nothing changes when one takes over from the other.
+import { purposeOf } from './_purpose.js';
 const BLOCK = [[-48.2, 16.1], [-13.2, 20.6], [-11, 12], [-24.4, 4.6], [-23.2, -5.8], [-8.6, -9.2], [-6.8, -18.8], [-43, -23.6]], BASE = [[-68, -75.1], [-43, -23.6], [-48.2, 16.1], [23.5, 25.4], [27.9, 15.6], [31.5, 15], [33.8, 9.5], [43.6, -11.1], [58.9, -50.3], [59.5, -58], [34.7, -61.4], [7.6, -67.5], [7.4, -65]];
 const poly = (c, x) => c.reduceRight((a, q) => a * (x / 30) + q, 0), S = x => poly([14.725, 5.751, -5.86, 2.123, -1.347], x), N = x => poly([-8.688, 1.799, 5.18, -1.507, 1.96], x); // the two long sides, smooth through the scan: a kink would show as a stripe in the mirror
 const Y0 = 5.6, FIN = 71.1, TOP = 98.9, WEST = -25, arc = x => TOP - .00677 * Math.max(x + 10, 0) ** 2.21, X = y => y < FIN ? 27.5 + .19 * y - .00154 * y * y : -10 + (Math.max(TOP - y, 0) / .00677) ** (1 / 2.21);
@@ -43,7 +44,7 @@ vec3 velaLight(vec3 n, vec3 V) {
   float wall = step(1.5, r), open_ = mix(.42, b, kr), cur = mix(.3, step(.45, a) * step(abs(q.x / M - .29), .3 * (.35 + open_)), kt) * mix(.78, 1. - wall, kt), fold = .8 + .2 * sin(p.x * 34. + h.x * 4.) * smoothstep(.07, .02, f.x);
   vec3 day = vLit(mix(vec3(.030, .056, .074), vec3(.20, .225, .235) * fold, cur * .62 * mix(.55, 1., kt))); day = mix(day, vLit(vec3(.066, .10, .122)), mix(.22, wall, kt)); vec3 col = mix(day * vec3(.75, .97, 1.), mir, F);
   if (kind == 4.) col = mix(vLit(vec3(.34, .46, .435) * (.9 + .2 * h3 + .1)), mir, F * .5) + vec3(.5, .62, .6) * uNight * .02 + led * .9 * step(7.5, aV.w);
-  else if (uNight > .05) { float on = step(a, .25), part = b < .4 ? 1. - step(1.5, c) : b < .7 ? step(1.5, c) : 1., see = on * (1. - wall) * mix(.6, part * (.55 + .6 * cur), k) * (.3 + .55 * fract(b * 7.)) * (.62 + .38 * r); vec3 warm = mix(vec3(1., .52, .20), vec3(1., .74, .44), vh(room + 7.)); col += uNight * mix(vec3(1., .62, .31) * .055, warm * see, kr); // most guests are out or asleep; far off the lit rooms melt into their mean
+  else if (uNight > .05) { float on = atPlace(${purposeOf('hotel_w')}, 0., a), part = b < .4 ? 1. - step(1.5, c) : b < .7 ? step(1.5, c) : 1., see = on * (1. - wall) * mix(.6, part * (.55 + .6 * cur), k) * (.3 + .55 * fract(b * 7.)) * (.62 + .38 * r); vec3 warm = mix(vec3(1., .52, .20), vec3(1., .74, .44), vh(room + 7.)); col += uNight * mix(vec3(1., .62, .31) * .22 * uPlaces.z, warm * see, kr); // guests are in, out or asleep by the hour; far off the lit rooms melt into their mean
     if (kind < .5) col += uNight * vec3(.95, .16, .72) * .5 * smoothstep(82.7, 82.9, p.y) * smoothstep(84.1, 83.9, p.y) * smoothstep(9., 10., p.x) * smoothstep(27., 26., p.x) * (.35 + .65 * vh(vec2(floor(p.x / 1.3), 5.))) * step(aV.w, 1.5); }
   return mix(col, vLit(vec3(.36, .385, .40)) + mir * .14, clamp(ln, 0., 1.)); }
 `;

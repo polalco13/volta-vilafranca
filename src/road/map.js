@@ -5,8 +5,9 @@
 import * as THREE from 'three';
 import { hash, U } from '../data.js';
 import { district } from './where.js'; import { BCN } from '../city.js';
+import { carve } from './panot-gaudi.js';
 
-export const SN = 1024, SM = .5, WN = 1024, WM = .25, REACH = 9, KR = 2.5, FIELD = 4.5; // sizes; how far a street's own paving reaches; how far a kerb is felt
+export const SN = 1024, SM = .5, WN = 1024, WM = .25, REACH = 9, REACH_GRACIA = 14, KR = 2.5, FIELD = 4.5; // sizes; how far a street's own paving reaches; how far a kerb is felt
 /** Uniforms shared by the road, the pavements, the kerbs, the paint, the decals and the water. */
 export const R = { tStreet: { value: null }, tWear: { value: null }, uAt: { value: new THREE.Vector2(1e6, 1e6) }, tStone: { value: null }, tStoneN: { value: null }, tN: { value: null }, uFine: { value: 1 }, tPrev: { value: null }, tPrevD: { value: null }, uPV: { value: new THREE.Matrix4() }, uLens: { value: new THREE.Vector3(0, .1, 9000) }, uTime: U.uTime, uWet: U.uWet, uPavingWet: U.uPavingWet, uNight: U.uNight };
 /** What lies underfoot. stone: big slabs of a square; panot: the 20 cm cement tile; hex: Gaudi's tile of Passeig de Gracia; plank: granite in courses, as in the old town; wave: the Rambla; slab: pressed concrete. At most 8 kinds of paving and 4 of road fit into the packed number below. */
@@ -60,7 +61,7 @@ export class RoadMap {
     const v = [], ix = []; for (const [a0, b0, a1, b1] of [[-1, -1, -1, 0], [-1, 0, 0, 0], [0, 0, 1, 0], [1, 0, 1, 1]]) { const o = v.length / 4, f = b0 || b1 ? 0 : 1; v.push(a0, b0, 0, f, a1, b1, 0, f, a1, b1, 1, f, a0, b0, 1, f); ix.push(o, o + 1, o + 2, o, o + 2, o + 3); }
     this.max = 6000; this.g = ig(v, 4, ix, this.max, ['aA', 'aB', 'aC']); this.g.setAttribute('aD', new THREE.InstancedBufferAttribute(new Float32Array(this.max), 1).setUsage(THREE.DynamicDrawUsage));
     this.m = new THREE.ShaderMaterial({ depthTest: true, depthWrite: true, side: THREE.DoubleSide, blending: THREE.NoBlending, uniforms: { uAt: R.uAt, uHalf: { value: SN * SM / 2 } }, vertexShader: `attribute vec4 aQ, aA, aB, aC; attribute float aD; uniform vec2 uAt; uniform float uHalf; varying vec2 vS; flat varying vec2 vI;
-      void main() { float lat = aQ.x * aB.z + aQ.y * ${REACH.toFixed(1)} * step(aC.w, 1.5), al = mix(-aC.x, aB.x + aC.y, aQ.z); vec2 w = aA.xy + aA.zw * al + vec2(-aA.w, aA.z) * lat; float over = max(-al, al - aB.x), key = aC.w > .5 ? 1. + max(abs(lat) - aB.z, 0.) + 1.2 * max(over, 0.) : aQ.w > .5 ? aB.w + abs(lat) / aB.z : abs(lat) - aB.z;
+      void main() { float pave = mod(floor(aC.z / 8192.), 8.), lat = aQ.x * aB.z + aQ.y * (pave > 1.5 && pave < 2.5 ? ${REACH_GRACIA.toFixed(1)} : ${REACH.toFixed(1)}) * step(aC.w, 1.5), al = mix(-aC.x, aB.x + aC.y, aQ.z); vec2 w = aA.xy + aA.zw * al + vec2(-aA.w, aA.z) * lat; float over = max(-al, al - aB.x), key = aC.w > .5 ? 1. + max(abs(lat) - aB.z, 0.) + 1.2 * max(over, 0.) : aQ.w > .5 ? aB.w + abs(lat) / aB.z : abs(lat) - aB.z;
         vS = vec2(aB.y + al, lat); vI = vec2(aD, aC.z); if (aC.w > 1.5) key = aB.w; float z = (key + 22.) / 22. - 1.; ${topDown} }`,
       fragmentShader: 'varying vec2 vS; flat varying vec2 vI; void main() { gl_FragColor = vec4(vS, vI); }' });
     // kerbs, trees, crossings and drains: all of them capsules, the nearest one wins
@@ -74,6 +75,7 @@ export class RoadMap {
   draw(x, z) {
     const S = this.s, { pave, road, tone } = this.style, A = this.g.attributes.aA.array, B = this.g.attributes.aB.array, C = this.g.attributes.aC.array, D = this.g.attributes.aD.array, H = SN * SM / 2, seen = this.seen, tk = ++this.tick, max = this.max; let n = 0;
     for (const i of S.grid.near(x, z, H + 12)) { if (seen[i] === tk || n > max - 4) continue; seen[i] = tk; const [e, x1, z1, x2, z2, L, s] = S.segs[i], dx = (x2 - x1) / L, dz = (z2 - z1) / L, hw = S.w[e] / 2, rank = BCN ? S.rank[e] : Math.min(7, S.rank[e]); // three bits: an 8, a street for walkers only, spills into its direction. Barcelona keeps the look it has
+      if (pave[e] === PAVE.hex) carve();
       // everything about the street packed into one whole number below 2^24, which a float holds exactly
       const turn = Math.round(Math.atan2(dz, dx) / 6.283185307 * 1024) & 1023, put = (a, b, cap, end = 0) => { const o = n++ * 4; A[o] = x1; A[o + 1] = z1; A[o + 2] = dx; A[o + 3] = dz; D[o / 4] = cap ? turn * 16384 + Math.min(16383, Math.round(end * 10)) : dx; B[o] = L; B[o + 1] = s; B[o + 2] = hw; B[o + 3] = -20 + rank * 2; C[o] = a; C[o + 1] = b; C[o + 2] = Math.min(255, Math.round(hw * 20)) + 256 * (rank + 8 * ((dz < 0 ? 1 : 0) + 2 * (cap + 2 * (pave[e] + 8 * (road[e] + (S.one[e] ? 4 : 0) + 8 * tone[e]))))); C[o + 3] = cap; };
       put(this.e0[i], this.e1[i], 0); if (this.kind[i] & 1) put(REACH, -L, 1, s); if (this.kind[i] & 2) put(-L, REACH, 1, s + L); }

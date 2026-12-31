@@ -4,6 +4,7 @@
 // If the folder also holds layout.json and green.json of the old, whole kind, they are cut as well: cells/<cx>_<cz>.street.json and parked.json. Otherwise tools/bake.mjs makes those.
 import fs from 'node:fs'; import path from 'node:path'; import { parked } from './parked.mjs';
 import { surveyedHeights } from './surveyed-roofs.mjs'; import { DATA } from './serve.mjs';
+import { surveyedPoints } from '../src/passeig/survey.js';
 globalThis.self ??= globalThis; const { findKerbs } = await import('../src/road/kerb.js'), { shoreOf } = await import('../src/road/sand.js'), { CELL, cellOf, squeeze, packTrees, unpackTrees, packPlants } = await import('../src/pack.js');
 const [IN, OUT = DATA] = process.argv.slice(2); if (!IN) { console.log('which folder?'); process.exit(1); } const t0 = Date.now(), log = (...a) => console.log(((Date.now() - t0) / 1000).toFixed(1) + 's', ...a);
 const TY = { float32: Float32Array, uint32: Uint32Array, int32: Int32Array, uint16: Uint16Array, int16: Int16Array, uint8: Uint8Array }, nameOf = a => Object.keys(TY).find(k => a instanceof TY[k]);
@@ -62,7 +63,7 @@ for (const c of [...cells.values()].sort((a, b) => a.cz - b.cz || a.cx - b.cx)) 
   S.v = new Uint16Array(v); S.i = new Uint32Array(ix); for (const [k, L] of [['kerb', kerb], ['yellow', yellow], ...['bank', 'parapet', 'pondedge', 'railedge'].map(k => [k, (c.line[k] || []).map(q => q[0])])]) [S[k + '.at'], S[k + '.xy']] = table(L); S.bankkind = new Uint8Array((c.line.bank || []).map(q => q[1])); for (const k of ['river', 'pond', 'bridge', 'rail']) { S[k + '.v'] = new Float32Array(c.tri[k]?.v || []); S[k + '.i'] = new Uint32Array(c.tri[k]?.i || []); }
   c.cross.sort((a, b) => a[0] - b[0] || a[1] - b[1]); S.cross = new Float32Array(c.cross.flatMap(([, , q]) => [q.x, q.z, q.a, q.w, q.kind])); S.side = new Float32Array(c.cross.flatMap(([, , q]) => q.side.flatMap(r => r ? [r.x, r.z, r.tx, r.tz, r.nx, r.nz, r.t, r.room, r.ramp ? 1 : 0] : Array(9).fill(NaN)))); S.shore = new Float32Array(c.shore);
   const H = [...c.own, ...[...c.near].sort((a, b) => a - b)], R = [], rs = [0]; for (const i of H) { for (let j = rings[i]; j < rings[i + 1]; j++) R.push(ring.of(j)); rs.push(R.length); } [S['ring.at'], S['ring.xy']] = table(R); S.rings = new Uint32Array(rs); S.gid = new Uint32Array(H); for (const k of COLS) { const a = k === 'h' ? heights : bp.get(k), o = new a.constructor(H.length); H.forEach((i, j) => { o[j] = a[i]; }); S[k] = o; }
-  S.pts = new Float32Array(c.pts.length * 6); c.pts.forEach((i, j) => S.pts.set(P.subarray(i * 6, i * 6 + 6), j * 6)); S.pid = new Uint32Array(c.pts);
+  S.pts = new Float32Array(c.pts.length * 6); c.pts.forEach((i, j) => S.pts.set(P.subarray(i * 6, i * 6 + 6), j * 6)); S.pid = new Uint32Array(c.pts); { const q = surveyedPoints(KIND, S.pts, S.pid, (x, z) => cellOf(x) === c.cx && cellOf(z) === c.cz); if (q) { S.pts = q.pts; S.pid = q.ids; } }
   const n = write(path.join(dir, key(c.cx, c.cz) + '.json'), { cell: [c.cx, c.cz], tile: gp.head.tile, tiles, own: c.own.length, cross: c.cross.filter(q => !q[0]).length, shops: c.shops }, S); bytes += n; if (n > most[0]) most = [n, key(c.cx, c.cz)]; list.push(c.cx, c.cz); c.kept = true;
 }
 log('cells', list.length / 2, (bytes / 1e6).toFixed(1), 'MB; the biggest', most[1], (most[0] / 1e6).toFixed(2), 'MB');

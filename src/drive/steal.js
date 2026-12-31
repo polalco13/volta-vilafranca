@@ -5,6 +5,8 @@ import { handling, knock } from '../play/moves.js';
 import { CarBody, OWN } from './body.js';
 import { Damage } from './damage.js';
 import { FLAKE, SPARK } from './bits.js';
+import { MOTOS } from './moto/body.js';
+import { Motos } from './moto/index.js';
 
 const city = { cylinders: 4, idle: 810, red: 6350, torque: 165, peak: 3650, shiftTime: .25, final: 4.1, ratios: [3.7, 2.13, 1.41, 1.03, .81, .67] };
 const van = { ...city, idle: 750, red: 4650, torque: 295, peak: 1800, turbo: true, lag: .33, shiftTime: .34, final: 3.65 };
@@ -23,28 +25,29 @@ const ease = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
 
 /** Other people's cars. A driver who stands still or creeps is pulled out of the seat and calls the police. A parked car has nobody in it: the window goes in, two wires are joined, and only its alarm says anything. */
 export class Theft {
-  constructor(drive) { this.drive = drive; this.busy = false; this.alarms = []; this.left = 0; this.found = null; this.asked = 0; }
-  kind(v) { return CARS[this.drive.traffic.types[v.t].id]; }
+  constructor(drive) { this.drive = drive; this.busy = false; this.alarms = []; this.left = 0; this.found = null; this.asked = 0; /** What has two wheels. */ this.motos = new Motos(this); }
+  kind(v) { return this.motos.is(v) ? this.motos.kind(v) : CARS[this.drive.traffic.types[v.t].id]; }
   colour(v) { return v.color ?? 0xffffff; }
 
   /** The nearest car within an arm's length: { v } out of the traffic, or { parked }, a record of src/parking.js. Looked for a few times a second. */
   near() {
     const now = performance.now(); if (now - this.asked < 160) return this.found; this.asked = now; this.found = null; const D = this.drive, T = D.traffic, p = D.bike.pos; let best = REACH;
     const far = o => { const x = p.x - o.x, z = p.z - o.z, u = Math.abs(x * o.fx + z * o.fz) - o.hl, w = Math.abs(z * o.fx - x * o.fz) - o.hw; return Math.hypot(Math.max(0, u), Math.max(0, w)); };
-    for (const v of T.v) { if (v.gone || v.v > SLOW || !this.kind(v) || Math.abs(v.x - p.x) > 5 || Math.abs(v.z - p.z) > 5) continue; const d = far(D.obstacles.outline(v)); if (d < best) { best = d; this.found = { v }; } }
+    for (const v of T.v) { if (v.gone || v.below || v.v > SLOW || !this.kind(v) || Math.abs(v.x - p.x) > 5 || Math.abs(v.z - p.z) > 5) continue; const d = far(D.obstacles.outline(v)); if (d < best) { best = d; this.found = { v }; } }
     for (const v of T.loose) { if (!this.kind(v) || v.loose.speed > SLOW || v.loose.damage?.dead) continue; const d = far(v.loose); if (d < best) { best = d; this.found = { v }; } }
     for (const q of D.streets.parking?.stood?.near(p.x, p.z, 4) || []) { if (!CARS[q.id]) continue; const d = far(q); if (d < best) { best = d; this.found = { parked: q }; } }
+    const moto = this.motos.near(p, far); if (moto && moto.d < best) this.found = { moto };
     return this.found;
   }
   /** What E would do here; '' if nothing. */
   hint() {
-    const q = !this.busy && this.near(); if (!q) return ''; const name = q.parked ? CARS[q.parked.id].name : this.kind(q.v).name;
+    const q = !this.busy && this.near(); if (!q) return ''; if (q.moto) return `<kbd class="tap">E</kbd> Take the ${MOTOS[q.moto.kind].name}`; if (q.v && this.motos.is(q.v)) return `<kbd class="tap">E</kbd> ${q.v.state.empty ? 'Get on' : 'Take'} the ${this.kind(q.v).name}`; const name = q.parked ? CARS[q.parked.id].name : this.kind(q.v).name;
     return `<kbd class="tap">E</kbd> ${q.parked || q.v.state.empty && !q.v.wired ? `Break into the ${name}` : q.v.state.empty ? `Get into the ${name}` : `Steal the ${name}`}`;
   }
   /** Does it. False if there is no car here. */
   start() {
     const q = !this.busy && this.near(); if (!q) return false; const D = this.drive; if (D.foot.left?.away) return D.foot.loss.remind(), true;
-    this.busy = true; this.found = null; this.run(q).catch(e => console.error(e)).finally(() => { this.busy = false; }); return true;
+    this.busy = true; this.found = null; (q.moto || q.v && this.motos.is(q.v) ? this.motos.run(q) : this.run(q)).catch(e => console.error(e)).finally(() => { this.busy = false; }); return true;
   }
   async run({ v, parked }) {
     const D = this.drive, F = D.foot; if (!D.walk.free) D.walk.begin(true); if (!D.walk.free) return; const ready = Promise.all(D.extras.map(q => q.ready?.()));
@@ -92,7 +95,7 @@ export class Theft {
   /** Behind the wheel of v. wires: it still has to be started without a key. */
   take(v, wires) {
     const D = this.drive, T = D.traffic, K = T.types[v.t], was = v.loose, i = T.loose.indexOf(v); if (i >= 0) T.loose.splice(i, 1);
-    const b = new CarBody({ ...OWN, frontalArea: K.w * 2.6, ...CARS[K.id], hl: K.L / 2, hw: K.w, track: K.w * 1.72, front: K.L * .3, back: K.L * .31 }); b.place(was.x, was.z, was.yaw); b.player = true;
+    const b = this.motos.is(v) ? this.motos.body(v) : new CarBody({ ...OWN, frontalArea: K.w * 2.6, ...CARS[K.id], hl: K.L / 2, hw: K.w, track: K.w * 1.72, front: K.L * .3, back: K.L * .31 }); b.place(was.x, was.z, was.yaw); b.player = true;
     if (was.damage) { b.damage = was.damage; b.damage.nextImpact = 0; b.damage.feel(b); }
     b.vehicle = v; Object.assign(v, { loose: b, racer: true, keep: 0, wired: true, v: 0 }); v.state.empty = 0; v.state.siren = 0; T.hot = [v]; D.board(v, b); if (wires) { this.left = WIRES; D.held = true; }
   }
@@ -103,6 +106,7 @@ export class Theft {
 
   /** Once a step: wires that are being joined, and alarms. */
   step(dt) {
+    this.motos.step(dt);
     const D = this.drive; if (this.left > 0 && D.on && D.car) {
       const was = this.left; this.left -= dt; D.hud.wiring(1 - Math.max(0, this.left) / WIRES); if (Math.floor(was * 3) !== Math.floor(this.left * 3)) { const c = D.body, { bits } = D.extras[0].air || {}; D.sound.one('gear', .1, { rate: 1.8 }); if (bits) for (let i = 0; i < 6; i++) bits.add(SPARK, c.x + c.fx * .5 + c.fz * .35, .75, c.z + c.fz * .5 - c.fx * .35, (Math.random() - .5) * 2, Math.random() * 1.5, (Math.random() - .5) * 2, .003, .2 + Math.random() * .2, 10, 9, 14); }
       if (this.left <= 0) { D.held = false; D.hud.wiring(null); D.motor.ignite(); emit('hotwired', { id: D.traffic.types[D.car.t].id }); }

@@ -1,5 +1,5 @@
 // The light of the day. It follows the one clock of the city (src/transit/clock.js) and the true sun over Barcelona on that date. Only the meter of the hire still runs faster: one second at the screen is DAY.speed seconds of it.
-import { TIMES, blend } from '../sky.js'; import { hour, sun, sunTimes, text, go, coming, now, moment } from '../transit/clock.js'; import { on } from './bus.js';
+import { TIMES, blend } from '../sky.js'; import { hour, sun, sunTimes, text, go, coming, now, moment } from '../transit/clock.js'; import { on } from './bus.js'; import { beat } from '../light/rhythm.js'; import { lightUp } from '../facade/homes.js';
 export const DAY = { speed: 30 };
 const ORIGIN = structuredClone(TIMES), FILM = /[?&]film/.test(globalThis.location?.search || '');
 const STEP_MS = 10 * 60 * 1000;
@@ -29,20 +29,20 @@ export function lightAt(h, true_ = sun(shadowTime(moment()))) {
 /** The day of the week chosen in the menu of Vilafranca (src/vila/hours.js), or today. */
 const dayOf = saved => saved.week === undefined ? undefined : coming(saved.week);
 /** Before anything is drawn: sets the clock to the place chosen in the menu (`now` if none was) and gives the sky the light of that moment. */
-export function wake(saved) { if (FILM) return; saved.clock ??= 'now'; go(saved.clock, dayOf(saved)); const [key, T] = lightAt(hour()); saved.time = key; Object.assign(TIMES[key], T); }
+export function wake(saved) { if (FILM) return; saved.clock ??= 'now'; go(saved.clock, dayOf(saved)); beat(hour()); const [key, T] = lightAt(hour()); saved.time = key; Object.assign(TIMES[key], T); }
 
 export class Day {
   constructor(sky, saved) { this.sky = sky; this.saved = saved; this.key = saved.time; this.since = 9; this.lit = null; this.on = !FILM; on('clock', () => this.look(true)); }
   get hour() { return hour(); }
   get text() { return text(); }
-  /** A place on the clock: now, morning, noon, golden, night. */
+  /** A place on the clock: now, morning, noon, golden, night, late. */
   choose(place) { this.saved.clock = place; if (place === 'now') delete this.saved.week; go(place, dayOf(this.saved)); }
   update(dt) {
     if (!this.on) return; if (this.saved.time !== this.key) { this.key = this.saved.time; this.choose(this.key); return; } // set from outside, by a tool
     this.since += dt; if (this.since < .5) return; this.since = 0; this.look(false);
   }
   look(all) {
-    if (!this.on) return; const [key, T] = lightAt(this.hour), S = this.sky, L0 = this.lit, moved = !L0 || Math.abs(L0.az - T.az) + Math.abs(L0.el - T.el) > .25, other = !L0 || Math.abs(L0.exp - T.exp) + Math.abs(L0.si - T.si) / 9 + Math.abs(L0.night - T.night) > .02;
+    if (!this.on) return; beat(this.hour); lightUp(); const [key, T] = lightAt(this.hour), S = this.sky, L0 = this.lit, moved = !L0 || Math.abs(L0.az - T.az) + Math.abs(L0.el - T.el) > .25, other = !L0 || Math.abs(L0.exp - T.exp) + Math.abs(L0.si - T.si) / 9 + Math.abs(L0.night - T.night) > .02;
     if (all || key !== S.key || other) { this.lit = T; if (key !== this.key) { Object.assign(TIMES[this.key], ORIGIN[this.key]); this.key = this.saved.time = key; } Object.assign(TIMES[key], T); S.change(key); return; }
     if (moved && S.lean(T.az, T.el)) this.lit = { ...this.lit, az: T.az, el: T.el };
   }

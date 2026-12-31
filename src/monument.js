@@ -15,9 +15,9 @@ export * from './monument/parts.js';
 export * from './monument/works.js';
 export { figures, figure, wing, FIGURES } from './monument/figure.js';
 
-/** Starts a model and sets how fine the helpers work. add(material or kind, ...shapes) collects; done() joins them into one piece per material, with the shade of nooks and the shelter from rain. */
-export function mason(id, detail = 0) {
-  LOD.level = detail; const by = new Map(), other = [];
+/** Starts a model and sets how fine the helpers work. shadeOf: name of its shade file near by where the levels of graphics differ (see src/tier.js). add(material or kind, ...shapes) collects; done() joins them into one piece per material, with the shade of nooks and the shelter from rain. */
+export function mason(id, detail = 0, shadeOf = id) {
+  LOD.level = detail; LOD.fine = 1; const by = new Map(), other = [];
   return { id, detail, near: detail === 0, far: detail === 1, mid: detail === 2,
     add(mat, ...g) { const m = typeof mat === 'string' ? stone(mat) : mat; if (!m?.isMaterial) throw new Error('monument ' + id + ': add(material, shapes)'); const L = g.flat(9).filter(Boolean); if (globalThis.MASON_WHERE) for (const q of L) { const k = m.name.slice(6) + ' ' + q.index.count / 3; MASON_WHERE.set(k, (MASON_WHERE.get(k) || 0) + q.index.count / 3); } for (const q of L) if (!q.attributes?.aS) throw new Error('monument ' + id + ': a shape from elsewhere: wrap it in M.own()'); if (!by.has(m)) by.set(m, []); by.get(m).push(...L); return this; },
     /** things that are not of the kit: { geo, mat } as in `extra` */
@@ -26,7 +26,7 @@ export function mason(id, detail = 0) {
     /** o.at, o.rot (turn about y, radians) place the whole; o.joints, o.animate as in any model */
     async done(o = {}) {
       const parts = [...by].map(([mat, g]) => { const geo = join(g), n = geo.attributes.normal, a = new Int8Array(n.count * 4); for (let i = 0; i < n.count; i++) { a[i * 4] = n.array[i * 3] * 127; a[i * 4 + 1] = n.array[i * 3 + 1] * 127; a[i * 4 + 2] = n.array[i * 3 + 2] * 127; } geo.setAttribute('normal', new THREE.BufferAttribute(a, 4, true)); geo.userData.slim = true; return { geo, mat }; }); by.clear();
-      await shade(id, parts, detail); const extra = [...parts, ...other]; if (!o.at && !o.rot) return { extra, joints: o.joints, animate: o.animate }; return { joints: { site: { at: o.at || [0, 0, 0], rot: [0, o.rot || 0, 0], extra }, ...o.joints }, animate: o.animate };
+      await shade(detail ? id : shadeOf, parts, detail); const extra = [...parts, ...other]; if (!o.at && !o.rot) return { extra, joints: o.joints, animate: o.animate }; return { joints: { site: { at: o.at || [0, 0, 0], rot: [0, o.rot || 0, 0], extra }, ...o.joints }, animate: o.animate };
     } };
 }
 

@@ -91,12 +91,12 @@ export function shop(k, detail, { W, H, seed = 1 }, id) {
   // ---------- finish
   /** Packs the pictures on one sheet and turns everything to face the engine's street (-z). */
   s.done = () => {
-    const back = { rot: [0, Math.PI, 0] }, extra = []; for (const q in P) put(P[q], back);
+    const back = { rot: [0, Math.PI, 0] }, extra = []; if (inside.some(g => g.userData.lit)) for (const g of P.clear || []) mirroring(g); for (const q in P) put(P[q], back);
     if (far) { // from 84 m on: the smallest pieces go until the store is light enough
       const all = [...Object.entries(P).flatMap(([q, L]) => L.map(g => [q, g])), ...inside.map(g => ['', g])].map(([q, g]) => { g.computeBoundingBox(); const b = g.boundingBox; return { q, g, t: (g.index ? g.index.count : g.attributes.position.count) / 3, big: (b.max.x - b.min.x) * (b.max.y - b.min.y) + .2 * (b.max.y - b.min.y + b.max.x - b.min.x) + (q === 'signal' || q === 'glow' ? .3 : 0) }; }).sort((a, b) => b.big / Math.sqrt(b.t) - a.big / Math.sqrt(a.t));
       let sum = art.length * 2; const keep = new Set(); for (const a of all) if (sum + a.t <= 1450) { sum += a.t; keep.add(a.g); } for (const q in P) P[q] = P[q].filter(g => keep.has(g)); inside.splice(0, inside.length, ...inside.filter(g => keep.has(g)));
     }
-    if (inside.length) { const g = merge(inside), p = g.attributes.position, N = g.attributes.normal, c = g.attributes.color; for (let i = 0; i < p.count; i++) { const y = p.getY(i), z = p.getZ(i), f = (.64 + .34 * N.getY(i) + .32 * Math.max(0, N.getZ(i)) + .06 * Math.abs(N.getX(i))) * (.8 + .2 * Math.min(1, y / 2.2)) * (.84 + .16 * Math.min(1, Math.max(0, (z + 2.5) / 2))) + (N.getY(i) < -.9 && y > 2.2 ? .5 : 0); c.setXYZ(i, c.getX(i) * f, c.getY(i) * f, c.getZ(i) * f); } (P.matte ||= []).push(put(g, back)); }
+    for (const [slot, list] of [['matte', inside.filter(g => !g.userData.lit)], ['room', inside.filter(g => g.userData.lit)]]) if (list.length) { const g = merge(list), p = g.attributes.position, N = g.attributes.normal, c = g.attributes.color; for (let i = 0; i < p.count; i++) { const y = p.getY(i), z = p.getZ(i), f = (.64 + .34 * N.getY(i) + .32 * Math.max(0, N.getZ(i)) + .06 * Math.abs(N.getX(i))) * (.8 + .2 * Math.min(1, y / 2.2)) * (.84 + .16 * Math.min(1, Math.max(0, (z + 2.5) / 2))) + (N.getY(i) < -.9 && y > 2.2 ? .5 : 0); c.setXYZ(i, c.getX(i) * f, c.getY(i) * f, c.getZ(i) * f); } (P[slot] ||= []).push(put(g, back)); }
     for (const glow of [...new Set(art.map(a => +a.glow))]) { const L = art.filter(a => +a.glow === glow); // shelves, tallest first
       const half = far ? .5 : 1; for (const a of L) { a.cw = Math.ceil(a.w * half); a.ch = Math.ceil(a.h * half); } const S = Math.max(...L.map(a => a.cw + 4), Math.min(2048, 2 ** Math.ceil(Math.log2(Math.sqrt(L.reduce((t, a) => t + (a.cw + 4) * (a.ch + 4), 0)) * 1.1)))); let x = 2, y = 2, row = 0;
       for (const a of [...L].sort((a, b) => b.ch - a.ch)) { if (x + a.cw + 2 > S) { x = 2; y += row + 4; row = 0; } a.x = x; a.y = y; x += a.cw + 4; row = Math.max(row, a.ch); } const T = y + row + 2;
@@ -105,4 +105,7 @@ export function shop(k, detail, { W, H, seed = 1 }, id) {
     for (const q in P) if (!P[q].length) delete P[q]; return { parts: P, extra };
   };
   return s;
-}
+}const PANE = [.0104, .0088, .0104]; // the code of dark mirroring glass in the slot `clear` of kit.js: green is a twentieth of how dark it is
+/** Glass before a room with its own light: by day it is dark and shows the street, as shop windows do. */
+function mirroring(g) { const c = g.attributes.color; for (let i = 0; i < c.count; i++) if (c.getX(i) + c.getY(i) + c.getZ(i) > .3) c.setXYZ(i, ...PANE); }
+

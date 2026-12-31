@@ -1,0 +1,11 @@
+{
+ "1": {"part": 0, "p": [-5.0, 1.5, -17], "yaw": 162, "pitch": -2, "f": 26, "photo": "cm-Avinguda_Carrilet_L8_2025.jpg"},
+ "2": {"part": 0, "p": [-4.3, 1.6, -45.2], "yaw": 134, "pitch": 5, "f": 25, "photo": "fgc-P170323163.jpg"},
+ "3": {"part": 0, "p": [4.35, 1.6, -49.5], "yaw": 180, "pitch": 3, "f": 25, "photo": "fgc-P180802007.jpg"},
+ "4": {"part": 0, "p": [5.4, 1.5, 12.6], "yaw": 190, "pitch": -4, "f": 25, "photo": "fgc-P210612360.jpg"},
+ "h": {"part": 0, "p": [-8.6, 7.17, -30.4], "yaw": 166, "pitch": -4, "f": 25, "photo": "fgc-P170323159.jpg", "zone": "h0", "along": true},
+ "g": {"part": 0, "p": [-5.4, 7.17, -8.6], "yaw": 26, "pitch": -5, "f": 25, "photo": "fgc-P170323172.jpg", "zone": "h0", "along": true},
+ "m": {"part": 0, "p": [3.2, 7.17, -9.2], "yaw": 78, "pitch": -4, "f": 24, "photo": "fgc-P170323172.jpg", "zone": "h0", "along": true},
+ "b": {"part": 0, "p": [4.6, 1.6, 11.2], "yaw": -9, "pitch": 8, "f": 21, "photo": "fgc-P170323130.jpg"},
+ "u": {"part": 0, "p": [4.2, 1.6, -13.5], "yaw": 186, "pitch": 14, "f": 20}
+}

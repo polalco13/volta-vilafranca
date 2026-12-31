@@ -1,0 +1,74 @@
+{
+  "main": {
+    "photo": "cm-Estació_Pàdua_octubre_2023.jpg",
+    "p": [
+      -5.7,
+      1.6,
+      -21.5
+    ],
+    "yaw": 158,
+    "pitch": 3,
+    "f": 24
+  },
+  "via1": {
+    "photo": "fgc-IMG_3262.jpg",
+    "p": [
+      5.6,
+      1.6,
+      21
+    ],
+    "yaw": -22,
+    "pitch": 2,
+    "f": 20
+  },
+  "across": {
+    "photo": "fgc-P141223108.jpg",
+    "p": [
+      5.4,
+      1.6,
+      24
+    ],
+    "yaw": -90,
+    "pitch": 5,
+    "f": 20
+  },
+  "arch": {
+    "photo": "fgc-P101007033.jpg",
+    "zone": "h0",
+    "along": true,
+    "p": [
+      13.1,
+      5.95,
+      -22.6
+    ],
+    "yaw": -84,
+    "pitch": 3,
+    "f": 22
+  },
+  "corint": {
+    "photo": "fgc-P101007047.jpg",
+    "zone": "h1",
+    "along": true,
+    "p": [
+      -12.4,
+      5.95,
+      -35.2
+    ],
+    "yaw": 116,
+    "pitch": 2,
+    "f": 22
+  },
+  "down": {
+    "photo": "fgc-P101007050.jpg",
+    "zone": "h2",
+    "along": true,
+    "p": [
+      -8.3,
+      5.95,
+      -21.7
+    ],
+    "yaw": 180,
+    "pitch": -12,
+    "f": 20
+  }
+}

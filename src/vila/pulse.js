@@ -1,26 +1,24 @@
-// How the town breathes with the clock: how many people and cars are about, who sits at the tables under the trees, how many windows are lit. ESTIMATED, all of it: nobody has counted.
+// How the town breathes with the clock: how many people and cars are about, who sits at the tables under the trees. The windows follow src/light/rhythm.js. ESTIMATED, all of it: nobody has counted.
 import { hash, clamp } from '../data.js';
 import { now, weekday } from '../transit/clock.js';
 import { on } from '../play/bus.js';
 import { TOWN } from '../people/tourists.js';
-import { uLit } from '../facade/shader.js';
 
 // hour, share: an ordinary day. The nights before Saturday and Sunday are longer, their mornings slower, and at noon there is vermouth
 const ABOUT = [[0, .3], [1.5, .12], [5, .08], [6.5, .3], [8, .85], [11, 1], [13.5, 1], [15, .72], [17, 1], [19, 1.12], [21, .85], [22.5, .7], [24, .3]];
 const TABLES = [[0, .1], [1, 0], [8, 0], [9.5, .3], [11.5, .3], [13, .42], [16, .22], [18.5, .4], [20.5, .5], [23, .25], [24, .1]];
-const LIT = [[0, .3], [2, .06], [5, .05], [6.5, .22], [8, .4], [17, .4], [19, .58], [21.5, .62], [23, .45], [24, .3]];
 const read = (L, h) => { let i = 1; while (i < L.length - 1 && L[i][0] < h) i++; const [a, b] = [L[i - 1], L[i]]; return a[1] + (b[1] - a[1]) * clamp((h - a[0]) / (b[0] - a[0]), 0, 1); }, hill = (h, a, b, soft = .6) => clamp((h - a) / soft, 0, 1) * clamp((b - h) / soft, 0, 1);
-/** How things stand at an hour of a service day: { about, tables, lit }. w: 0 Sunday to 6 Saturday; h runs on past 24 till four. */
+/** How things stand at an hour of a service day: { about, tables }. w: 0 Sunday to 6 Saturday; h runs on past 24 till four. */
 export function pulse(w, h) {
   const late = w === 5 || w === 6 ? hill(h, 21.5, 27, 1.2) : 0, k = h % 24, vermouth = w === 0 || w === 6 ? hill(h, 11.8, 15) : 0, slow = w === 0 ? hill(h, 5, 11.5) : 0;
-  return { about: Math.max(read(ABOUT, k), late * .75) * (1 - .45 * slow) + vermouth * .15, tables: Math.max(read(TABLES, k), late * .45, vermouth * .85), lit: read(LIT, k) + late * .06 };
+  return { about: Math.max(read(ABOUT, k), late * .75) * (1 - .45 * slow) + vermouth * .15, tables: Math.max(read(TABLES, k), late * .45, vermouth * .85) };
 }
 const SEAT = .45, Q = Math.PI / 2;
 
 export class Pulse {
   constructor(G) { this.G = G; this.seats = new Map(); this.sat = new Set(); this.jump = 0; on('bells', d => this.startle(d.x, d.z)); on('clock', () => { this.jump = performance.now(); this.tick(); /* at once: the streets are filled anew in this very frame */ }); this.tick(); setInterval(() => this.tick(), 2000); }
   tick() {
-    const { day, s } = now(), p = this.now = pulse(weekday(day), s / 3600), festa = this.G.vila.festa?.on; TOWN.k = festa ? Math.max(1, p.about) : p.about; uLit.value = 1 - p.lit; this.tables(p.tables);
+    const { day, s } = now(), p = this.now = pulse(weekday(day), s / 3600), festa = this.G.vila.festa?.on; TOWN.k = festa ? Math.max(1, p.about) : p.about; this.tables(p.tables);
   }
   /** The chairs of src/models/taula_terrassa.js, four round each table of the squares near her. */
   tables(share) {

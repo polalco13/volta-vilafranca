@@ -1,4 +1,5 @@
 // Dresses the bare streets: works out what each one is made of, bakes the stones, paints the lines, sets the ironwork, and gives wet roads their mirror.
+import { isLaid } from '../passeig/pavement.js';
 import * as THREE from 'three';
 import { KERB } from '../ground.js';
 import { Grid } from '../streets.js';
@@ -19,7 +20,7 @@ export class Roads {
     R.tN.value = T.noise; bakeStone(renderer); this.s = S; this.g = ground; const style = this.style = styles(S, sp.get('flush')), cross = this.cross = new Grid(32), sg = this.halts = new Grid(48), decals = this.decals = new Decals(scene, S, { cross, height: KERB }); decals.bake(); this.sections = S.sec = sections(S, sp); this.paintMat = paintMat(T); if (S.parking?.mPaint) S.parking.mPaint.visible = false; // rows of parked cars get their blue, green or white lines here
     S.wear = (x, z, surf = S.surface(x, z)) => {
       if (surf !== 0 && surf !== 1) return null;
-      const g = S.nearest(x, z, 18); if (!g || g.d > S.w[g.e] / 2 + REACH) return null;
+      const g = S.mapped(x, z, 18); if (!g || g.d > S.w[g.e] / 2 + REACH) return null;
       if (surf === 1) { const p = style.pave[g.e]; return { kind: p === PAVE.sett ? 'setts' : p === PAVE.tar ? 'asphalt' : 'paving' }; }
       const r = style.road[g.e]; return r === ROAD.tar ? null : { kind: r === ROAD.sett ? 'setts' : 'paving' };
     };
@@ -35,9 +36,9 @@ export class Roads {
   }
   *add(c) {
     const S = this.s, { decals } = this, own = c.cross.filter(q => !q.far), stops = (c.L.bus_stop || []).filter(q => !q.gone).map(q => ({ x: q.x, z: q.z })); c.stops = stops; for (const q of own) this.cross.add(q, q.x, q.z, q.x, q.z); for (const b of stops) this.halts.add(b, b.x, b.z, b.x, b.z); decals.enter(c); yield;
-    const gp = yield* openBays(c, S), M = yield* markings({ S, gp, sec: this.sections, edges: this.edges.get(c.key) || [], nodes: this.nodes.get(c.key) || [], road: this.style.road, cross: c.cross, stops, say: (k, x, z, yaw, o) => decals.add(k, x, z, yaw, o) }); yield; c.paint = yield* M.paint.build(this.paintMat, c.put); for (const m of c.paint) this.paint.add(m); yield; this.rubber.add(c, M.seps); yield;
+    const gp = yield* openBays(c, S), M = yield* markings({ S, gp, sec: this.sections, edges: this.edges.get(c.key) || [], nodes: this.nodes.get(c.key) || [], road: this.style.road, cross: c.cross, stops, say: (k, x, z, yaw, o) => decals.add(k, x, z, yaw, o) }); yield; c.paint = yield* M.paint.build(this.paintMat, c.put); for (const m of c.paint) this.paint.add(m); yield; this.rubber.add(c, M.seps); c.blue = M.blue; yield;
     // buttons behind the dropped kerbs, and on wide pavements a ribbed path that leads to them
-    for (const q of own) for (const r of q.side) { if (!r || r.room < .95) continue; const yaw = Math.atan2(r.nx, -r.nz), d = Math.min(.8, r.room - .34) > .6 ? .8 : .4, v = .175 + d / 2, k = (KERB - DROP.low) / (DROP.to - DROP.from); decals.add('tile_buttons', r.x + r.nx * v, r.z + r.nz * v, yaw, r.ramp ? { length: d, width: 2.4, y: DROP.low + (v - DROP.from) * k, tilt: k } : { length: d, width: 2.4, y: KERB });
+    for (const q of own) for (const r of q.side) { if (!r || r.room < .95 || isLaid(r.x, r.z)) continue; const yaw = Math.atan2(r.nx, -r.nz), d = Math.min(.8, r.room - .34) > .6 ? .8 : .4, v = .175 + d / 2, k = (KERB - DROP.low) / (DROP.to - DROP.from); decals.add('tile_buttons', r.x + r.nx * v, r.z + r.nz * v, yaw, r.ramp ? { length: d, width: 2.4, y: DROP.low + (v - DROP.from) * k, tilt: k } : { length: d, width: 2.4, y: KERB });
       if (r.ramp && r.room > 3 && !S.resolve({ x: r.x + r.nx * 2.2, z: r.z + r.nz * 2.2 }, .5)) { const l = Math.floor((Math.min(4.4, r.room - 1.5)) / .8) * .8; if (l > 0) decals.add('tile_ribs', r.x + r.nx * (1.18 + l / 2), r.z + r.nz * (1.18 + l / 2), yaw, { length: l, width: .8, y: KERB }); } }
     yield; this.banks.add(c); this.stir(c);
   }

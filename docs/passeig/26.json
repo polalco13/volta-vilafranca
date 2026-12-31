@@ -1,0 +1,230 @@
+{
+ "sources": {
+  "26a": {
+   "file": "p26/033_Casa_Antoni_i_Marc_Rocamora_pg._de_Gràcia_26_Barcelona_.jpg",
+   "title": "033 Casa Antoni i Marc Rocamora, pg. de Gràcia 26 (Barcelona).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3A033_Casa_Antoni_i_Marc_Rocamora%2C_pg._de_Gr%C3%A0cia_26_%28Barcelona%29.jpg",
+   "date": "2016-01-01 17:24:56",
+   "author": "Enric",
+   "licence": "CC BY-SA 4.0",
+   "camera": {
+    "s": 95.25,
+    "t": 10.94,
+    "above_sea": 25.54,
+    "bearing": 49.8,
+    "pitch": 13.6,
+    "fov": 41.2
+   }
+  },
+  "26b": {
+   "file": "recent/Casa_Antoni_i_Marc_Rocamora_-_Passeig_de_Gràcia_26_-_20240929_175239.jpg",
+   "title": "Casa Antoni i Marc Rocamora - Passeig de Gràcia 26 - 20240929 175239.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3ACasa_Antoni_i_Marc_Rocamora_-_Passeig_de_Gr%C3%A0cia_26_-_20240929_175239.jpg",
+   "date": "2024-09-29 17:52:39",
+   "author": "Pere López Brosa",
+   "licence": "CC BY-SA 4.0",
+   "camera": {
+    "s": 93.88,
+    "t": 22.67,
+    "above_sea": 25.79,
+    "bearing": 42.4,
+    "pitch": 25.2,
+    "fov": 69.3
+   }
+  },
+  "26c": {
+   "file": "recent/Casa_Antoni_i_Marc_Rocamora.jpg",
+   "title": "Casa Antoni i Marc Rocamora.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3ACasa_Antoni_i_Marc_Rocamora.jpg",
+   "date": "2024-09-29",
+   "author": "Pere prlpz",
+   "licence": "CC BY-SA 3.0",
+   "camera": {
+    "s": 94.39,
+    "t": 22.69,
+    "above_sea": 26.17,
+    "bearing": 47.1,
+    "pitch": 31.6,
+    "fov": 99.8
+   }
+  },
+  "26d": {
+   "file": "recent/Casa_Antoni_i_Marc_Rocamora_-_Passeig_de_Gràcia_26_-_20240929_175245.jpg",
+   "title": "Casa Antoni i Marc Rocamora - Passeig de Gràcia 26 - 20240929 175245.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3ACasa_Antoni_i_Marc_Rocamora_-_Passeig_de_Gr%C3%A0cia_26_-_20240929_175245.jpg",
+   "date": "2024-09-29 17:52:45",
+   "author": "Pere López Brosa",
+   "licence": "CC BY-SA 4.0"
+  },
+  "26e": {
+   "file": "p26/Passeig_de_Gràcia_26.jpg",
+   "title": "Passeig de Gràcia 26.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3APasseig_de_Gr%C3%A0cia_26.jpg",
+   "date": "2012-04-13",
+   "author": "Xavier Badia Castellà",
+   "licence": "CC BY-SA 3.0",
+   "camera": {
+    "s": 121.88,
+    "t": -17.15,
+    "above_sea": 25.73,
+    "bearing": 76.3,
+    "pitch": 0.0,
+    "fov": 10.8
+   }
+  },
+  "26f": {
+   "url": "https://www.mur-arq.com (page on the Arket shop)",
+   "files": "mur_05 to mur_08, mur_10 to mur_12",
+   "date": "July 2024",
+   "licence": "not stated; looked at, not copied",
+   "note": "Phone photographs. mur_00, mur_01 and mur_02 of the same page carry the tag \"Made with Google AI\" and were not used; mur_03, mur_04 and mur_09 have the same odd sizes and were not used either."
+  },
+  "gate": {
+   "file": "wide/Barcelona_-_El_Nacional.jpg",
+   "title": "Barcelona - El Nacional.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABarcelona_-_El_Nacional.jpg",
+   "date": "Taken on 29 May 2017, 11:34:57",
+   "author": "Fred Romero",
+   "licence": "CC BY 2.0"
+  }
+ },
+ "plot": {
+  "name": "Casa Antoni i Marc Rocamora",
+  "model": "src/models/casa_marc_rocamora.js",
+  "shop": "src/stores/arket.js",
+  "facts": [
+   {
+    "what": "three bays at -2.79, 0 and 2.79 m from the middle; five storeys; floors at 5.03, 9.53, 13.85 and 17.95 m; cornice at 23.07 m",
+    "grade": "B",
+    "sources": [
+     "26a",
+     "26b",
+     "26c",
+     "lidar"
+    ]
+   },
+   {
+    "what": "nine brackets, nine + thirteen + nine balusters and four carved piers on the long balcony, 0.90 m deep",
+    "grade": "B",
+    "sources": [
+     "26a",
+     "26b",
+     "26c"
+    ]
+   },
+   {
+    "what": "serpentine balconies with wreaths, bows and pierced panels; one long balcony on the fourth floor on six brackets",
+    "grade": "A",
+    "sources": [
+     "26b",
+     "26c",
+     "26e"
+    ]
+   },
+   {
+    "what": "round roses, lobed leaves and garlands of the friezes; baskets of roses under the third floor; scrolled brackets with a leaf and two eyes",
+    "grade": "A",
+    "sources": [
+     "26b",
+     "26c"
+    ],
+    "note": "number and place of single flowers in the garland simplified"
+   },
+   {
+    "what": "number 26 on the right corner stones, red alarm on the left, six-sided white case between two windows, three coolers on the balconies of the second floor",
+    "grade": "A",
+    "sources": [
+     "26b",
+     "26c"
+    ]
+   },
+   {
+    "what": "gable with a round eye, pierced parapet, scroll on the left, dragon on the right corner",
+    "grade": "A",
+    "sources": [
+     "26e"
+    ],
+    "note": "2012; the pinnacle is seen again in 2024 above the trees"
+   },
+   {
+    "what": "form of dragon and figure on the pinnacle",
+    "grade": "C",
+    "sources": [
+     "26e"
+    ],
+    "note": "seen from about 60 m only"
+   },
+   {
+    "what": "windows on the passage side: number and spacing",
+    "grade": "C",
+    "sources": [
+     "gate"
+    ],
+    "note": "only the first two bays are seen"
+   },
+   {
+    "what": "Arket on the ground floor since 4 July 2024: letters, light boxes, hanging list, sticker, figures",
+    "grade": "A",
+    "sources": [
+     "26b",
+     "26c",
+     "26d"
+    ]
+   },
+   {
+    "what": "door leaves and room behind the open grille",
+    "grade": "A",
+    "sources": [
+     "26f"
+    ]
+   },
+   {
+    "what": "stair and shelves deeper in the room",
+    "grade": "C",
+    "sources": [
+     "26f"
+    ]
+   }
+  ],
+  "front": [
+   89.7,
+   99.73
+  ],
+  "width": 10.03,
+  "pavement_above_sea": 24.132,
+  "roof": [
+   {
+    "what": "roof that rises from 24.5 m to 25.3 m, tiled floor at 24.8 m, ribbed gable at 27.5 m, white block",
+    "grade": "A",
+    "sources": [
+     "ortho",
+     "lidar"
+    ]
+   },
+   {
+    "what": "small units along the edges",
+    "grade": "B",
+    "sources": [
+     "ortho"
+    ]
+   },
+   {
+    "what": "low wall and white box before the gable",
+    "grade": "B",
+    "sources": [
+     "ortho24",
+     "ortho25"
+    ],
+    "note": "heights inferred"
+   },
+   {
+    "what": "parapets, thin railings, antennas and the look of the walls between the roofs",
+    "grade": "C",
+    "sources": [
+     "ortho"
+    ],
+    "note": "their run is read from shadows on the orthophotograph; heights of 0.3 to 1 m, profiles and colours of the walls are inferred"
+   }
+  ]
+ }
+}

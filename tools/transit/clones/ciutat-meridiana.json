@@ -1,0 +1,10 @@
+{
+ "platform": {"part": 0, "p": [2.95, 1.6, 9.5], "yaw": 3, "pitch": 1, "f": 24, "photo": "C_Estaci-Ciutat-Meridiana-novembre-2023_2023.jpg"},
+ "vault": {"part": 0, "p": [1.9, 1.7, 10], "yaw": 4, "pitch": 2, "f": 26, "photo": "P050531051.jpg"},
+ "far": {"part": 0, "p": [5.0, 0.7, 11], "yaw": -34, "pitch": 9, "f": 26, "photo": "P050531070.jpg"},
+ "lifts": {"zone": "h0", "p": [8.5, 1.55, 1.9], "yaw": 80, "pitch": 1, "f": 26, "photo": "P050531062.jpg"},
+ "gates": {"zone": "h0", "p": [3.2, 46.05, -1.4], "yaw": 87, "pitch": 1, "f": 24, "photo": "P050531056.jpg"},
+ "steel": {"zone": "h0", "p": [9.7, 45.7, -0.6], "yaw": 70, "pitch": 14, "f": 27, "photo": "P050531060.jpg"},
+ "stair": {"zone": "h0", "p": [9.8, 45.7, -1.3], "yaw": 47, "pitch": 1, "f": 25, "photo": "P050531055.jpg"},
+ "garden": {"zone": "h0", "p": [7.6, 1.5, 3.9], "yaw": 14, "pitch": -2, "f": 24, "photo": "cm-Barcelona_Metro_-_Ciutat_Meridiana.jpg"}
+}

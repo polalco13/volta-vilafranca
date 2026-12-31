@@ -22,6 +22,7 @@ export const ICONS = {
   trap: { c: '#e01919', top: 48, name: 'Traps for the police', d: 'M0-8 9 7.500H-9ZM0-2.500V2M0 4.800V5' },
   hideout: { c: '#1769d2', top: 49, name: 'Hideouts', d: 'M-8 8V-3L0-8 8-3V8M-4.500 8V1H4.500V8M-4.500 4.500H4.500' },
   cop: { c: '#1b3f94', top: 96, name: 'Police cars', d: 'M0-9 7.5-6V0C7.5 5 4 7.5 0 9.5-4 7.5-7.5 5-7.5 0V-6Z' },
+  pound: { c: '#ff9a1f', ink: '#141414', top: 71, name: 'Car pound', d: 'M-4-7.5V7.500H0C9.500 7.500 9.500-7.500 0-7.500Z' },
   run: { c: '#00a88a', top: 44, name: 'Runs', d: 'M-8 7C-2 7-6-1 0-1S2-8 8-8M5-8H8V-5' },
   caganer: { c: '#a8232d', top: 40, name: 'Caganers found', d: 'M-4-5C-4-10 4-10 4-5M-5-5H5M-3.5-5V-2C-3.5 1 3.5 1 3.5-2V-5M-6 8C-6 3-3 2 0 2S6 3 6 8Z' },
   sight: { c: '#10307a', top: 12, name: 'Sights', d: 'M0-8 2.4-2.8 8-2.2 3.8 1.6 5 7.2 0 4.3-5 7.2-3.8 1.6-8-2.2-2.4-2.8Z' },

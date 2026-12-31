@@ -16,13 +16,13 @@ export class Marks {
     this.group.traverse(o => { o.castShadow = o.receiveShadow = false; if (o.isMesh) o.renderOrder = 7; });
   }
   chequers() { const c = document.createElement('canvas'); c.width = 512; c.height = 64; const g = c.getContext('2d'); for (let i = 0; i < 32; i++) for (let j = 0; j < 4; j++) { g.fillStyle = (i + j) % 2 ? '#f6f6f4' : '#121314'; g.fillRect(i * 16, j * 16, 16, 16); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
-  /** places: [{ x, z }] where a race can begin; none while one is going on. */
+  /** places: [{ x, z, size }] where a race can begin; none while one is going on. size: 1 for a ring that holds a car. */
   update(dt, eye, places) {
     this.t.value += dt; let nearest = null, distance = MEET;
     places.forEach((p, i) => {
       const g = this.starts[i] ??= this.make(), d = Math.hypot(p.x - eye.x, p.z - eye.z);
       if (d < distance) { nearest = p; distance = d; }
-      g.visible = d < SEEN; if (g.visible) { g.position.set(p.x, 0, p.z); g.children[1].visible = d > 7; }
+      g.visible = d < SEEN; if (g.visible) { g.position.set(p.x, 0, p.z); g.scale.set(p.size ?? 1, 1, p.size ?? 1); g.children[1].visible = d > 7; }
     });
     for (let i = places.length; i < this.starts.length; i++) this.starts[i].visible = false;
     return nearest;

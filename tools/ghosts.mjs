@@ -10,7 +10,7 @@ const W = 360, H = 270, VIEW = { w: 1080, h: 810 }, EYE = 1.65, FOV = 60, PATIEN
 const BY_HAND = {
   ajuntament_bcn: [41.382755, 2.176828, 139, 8], basilica_merce: [41.379197, 2.179448, 24, 22], bunkers_carmel: [41.419332, 2.162105, -66, 1],
   casa_amatller: [41.391661, 2.16527, -125, 20], casa_batllo: [41.391783, 2.1651, -146, 15], cascada_ciutadella: [41.389295, 2.1866, 0, 8],
-  castell_montjuic: [41.364571, 2.166717, -155, 8], correus: [41.381658, 2.181878, -83, 20], estadi_olimpic: [41.364301, 2.157634, -73, 5],
+  casa_tarongers: [41.395609, 2.103748, 141, 9], castell_montjuic: [41.364571, 2.166717, -155, 8], correus: [41.381658, 2.181878, -83, 20], estadi_olimpic: [41.364301, 2.157634, -73, 5],
   ferrer_cajigal: [41.3922948, 2.1448039, -10, 9], francesc_macia_10: [41.3923848, 2.1448876, 65, 20],
   fundacio_miro: [41.367893, 2.159912, -4, 3], hospital_santa_creu: [41.381139, 2.171018, -102, 6], hotel_w: [41.369844, 2.189551, 156, 11],
   imax_port_vell: [41.378089, 2.183707, 144, 9], mercat_born: [41.385431, 2.183322, 42, 15],

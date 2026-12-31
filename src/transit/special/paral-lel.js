@@ -1,14 +1,24 @@
 // Paral·lel (2, 3 and the funicular): four tracks side by side, the two inner platforms one broad floor; white panels with loose oblongs in the colour of the line, a light shelf with pale fins over every rim, black above the tracks. The funicular waits in a long white curved room under dark mesh.
-import { usual, close, LETTERS, dice } from './clones/usual.js'; import { tidy, passage, flights, long, Way, finish } from './clones/hall.js';
+import { usual, close, LETTERS, dice } from './clones/usual.js'; import { plan } from './clones/x.js'; import { DIM } from './clones/halls.js'; import { foyer, paint } from './clones/foyer.js';
 
-export function facts(f) { tidy(f, { ceiling: { kind: 'panel', color: '#55534a', joint: '#1f1e1b', size: [60, 240], gloss: .3 }, floor: { kind: 'terrazzo', color: '#55575a', size: [60, 60], joint: '#36383a', gloss: .7 } }); for (const h of f.halls) h.wall = [{ from: 0, to: 3, kind: 'marble', color: '#7d4029', joint: '#b99b80', size: [90, 60], gloss: .75 }]; f.halls[0].ways = [{ side: 'right', at: -1.2, half: .95 }]; }
+/** Both halls as rebuilt with the platforms: a white grid of coffers under the black slab, every second one lit, white panels with stripes in the colours of the two lines, a red one beside the way out (2020). */
+export function facts(f) { for (const h of f.halls) Object.assign(h, { gates: 9, wide: 13.5, high: 3.3, gateAt: h.id === 'ronda-sant-pau' ? .75 : .25, light: DIM, lamps: false, machines: 3, things: ['info', 'plan', 'advert', 'bin'], ceiling: { kind: 'paint', color: '#1a1b1c', gloss: .2 }, floor: { kind: 'stone', color: '#46484b', joint: '#333538', size: [60, 60], gap: .12, gloss: 1.55 }, wall: [{ from: 0, to: 3.4, kind: 'panel', color: '#d6d2c6', joint: '#2b2b2a', size: [90, 400], gap: .8, gloss: .55 }] }); }
+const STRIPES = { colors: ['#4f9d3f', '#a3216f', '#d6d2c6', '#4f9d3f'], size: [.9, 3.2], from: 0, to: 2.95, walls: ['back', 'left', 'right'], share: .22 }, GRID = { f: paint('#cfccc3', .35), every: [1.2, 1.2], h: .36, w: .05 };
+export const dress = foyer({ '*': { coffers: GRID, panels: { size: [1.02, .56], every: [2.4, 2.4], glow: 5 }, patches: STRIPES } });
 
-/** The corridor to the funicular: from the paid side of the hall of Nou de la Rambla down to the platform that looks that way. */
+/** Both halls stand over both lines; L3 and L2 meet on the broad floor between their tracks. From the hall of Nou de la Rambla, behind the gates, a corridor slants down to the funicular. */
+const WHITE = [{ from: 0, to: 1.05, kind: 'marble', color: '#7d4029', joint: '#b99b80', size: [90, 60], gloss: .75 }, { from: 1.05, to: 3, kind: 'panel', color: '#c9c2ae', joint: '#37342e', size: [90, 400], gap: .8, gloss: .5 }];
+const ways = plan({
+  look: { wall: WHITE, floor: { kind: 'stone', color: '#1d1e20', joint: '#101112', size: [60, 60], gap: .25, gloss: 1.6 }, roof: { kind: 'concrete', color: '#2c2b29', size: [0, 0] }, step: '#5b5a58' },
+  rooms: { 'nou-de-la-rambla': { hall: true, ends: 'L3', at: [0, 1345] }, 'ronda-sant-pau': { hall: true, ends: 'L2', at: [-125, 1333] } },
+  ways: [
+    { from: 'nou-de-la-rambla:right', to: { part: 'FM', at: [-36.3, 1390.4], side: -1 }, w: 1.3, h: 2.3, via: [[-12, 1364], [-29, 1387]] },
+    { from: { part: 'L2', at: [-17, 1328.7], end: true }, to: 'nou-de-la-rambla:left', w: 1.3, esc: true, lead: .3, via: [[-4.4, 1328.9]] }, { from: { part: 'L3', at: [-107.5, 1350], end: true }, to: 'ronda-sant-pau:left', w: 1.4, esc: true, lead: .3, via: [[-122.6, 1350]] },
+  ],
+});
 export async function halls(K, S, below) {
-  await K.halls(S, below); const R = S.built.h0, P = S.parts.find(p => p.V.line.id === 'FM'); if (!R || !P) return; const F = S.floors, mat = (k, c, o) => finish(S, k, c, o), q = P.strips.find(q => q.wall < 0), z = 19.5, A = R.way.out(R.x1, -1.2), A2 = R.way.out(R.x1 + 3, -1.2), E = P.way.out(q.x0 - .4, z), O = P.way.out(q.x0 - 5.5, z), segs = [[1, 0], ...flights(P.y - R.y, 9)], down = long(segs), B = [Math.max(A[0] + down + 3, O[0] - 3), A[1]];
-  P.holes.push({ side: -1, z0: z - 1.3, z1: z + 1.3 }); const way = Way.round([A, A2, B, O, E], 2.2), white = mat('panel', '#c9c2ae', { joint: '#37342e', size: [90, 400], gap: .8, gloss: .5 }), red = mat('marble', '#7d4029', { joint: '#b99b80', size: [90, 60], gloss: .75 });
-  passage(S, way, { y: R.y, segs, w: .95, zone: 'h0f', h: 2.45, wall: [[0, 1.05, red], [1.05, 9, white]], floor: mat('stone', '#1d1e20', { joint: '#101112', size: [60, 60], gap: .25, gloss: 1.6 }), roof: mat('concrete', '#2c2b29', { size: [0, 0] }), step: '#5b5a58' }); F.link('h0', 'h0f'); F.link('h0f', P.zone);
-  const pts = []; for (let s = way.s1; s >= 0; s -= 1.5) { const o = way.at(s); pts.push([o.x, o.z]); } for (const r of S.routes.filter(r => r.zones[2] === 'h0' && r.zones[1] === 'h0s0')) S.routes.push({ ...r, zones: [P.zone, 'h0f', 'h0', r.zones[3]], part: P.zone, side: -1, pts: [P.way.out(q.x0 + 1, z), ...pts].map(([x, y]) => S.world(x, 0, y)).concat(S.world(...(v => [v[0], 0, v[1]])(R.way.out(R.x1 - .9, -1.0))), r.pts.slice(4)) });
+  await ways(K, S, below); const [a, b] = ['L3', 'L2'].map(l => S.parts.find(P => P.part.line === l)), at = (P, x, z) => { const [u, v] = P.way.out(x, z); return S.world(u, P.y, v); }, mid = P => (q => (q.x0 + q.x1) / 2)(P.strips.find(q => q.wall < 0)), z = 22, q = a.strips.find(q => q.wall < 0); S.floors.in(a.zone); S.floors.lay(a.way, q.x0 - .5, a.half - 1, q.x0 + .3, 1 - a.half, a.y, a.y, { top: 3 }); S.floors.in(null);
+  S.links.push({ from: a.zone, to: b.zone, side: -1, sideTo: -1, halls: [], length: 4, paid: true, zones: [a.zone, b.zone], pts: [at(a, mid(a), z), at(a, mid(a) - 1, z), at(b, mid(b), -z)] });
 }
 
 export async function stage(K, S, P, cut) {

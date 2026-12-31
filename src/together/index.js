@@ -32,9 +32,9 @@ export class Together {
     const paused = mode === 'pause' || mode === 'aloft' || mode === 'photo';
     const base = { lean: 0, steer: 0, pitch: 0, crank: 0, flags: 0, deed: this.deed, count: this.count };
     if (pigeon?.on) return { ...base, x: pigeon.at.x, y: pigeon.at.y, z: pigeon.at.z, yaw: pigeon.bird.yaw, v: paused ? 0 : pigeon.pace, way: 'wing' };
-    const { x, z } = bike.pos; if (this.away || below?.on || foot?.away) return { ...base, x, y: 0, z, yaw: bike.yaw, v: 0, way: this.away || 'below' };
+    const { x, z } = bike.pos; if (this.away || below?.on || foot?.away && !foot.car?.seen) return { ...base, x, y: 0, z, yaw: bike.yaw, v: 0, way: this.away || 'below' };
     const { drive } = this.G; if (drive?.on) { const c = drive.body; return { ...base, x, y: 0, z, yaw: c.yaw, v: paused ? 0 : c.v, steer: c.steer, way: 'car', car: drive.appearance, wrecked: !!c.damage?.dead, flags: (drive.brake ? CAR_FLAGS.brake : 0) | (drive.lit > 0 ? CAR_FLAGS.flash : 0) | (c.held > .5 && c.speed > 3 ? CAR_FLAGS.slide : 0) }; }
-    if (foot?.active) return { ...base, x, y: foot.y, z, yaw: foot.yaw, v: paused ? 0 : foot.v, crank: foot.far * Math.PI * 2, way: 'foot', flags: (foot.air ? FLAGS.air : 0) | (foot.act?.name === 'sit' ? FLAGS.sit : 0) | (foot.v > 4 ? FLAGS.run : 0) };
+    if (foot?.active) return { ...base, x, y: foot.y - foot.lift, z, yaw: foot.yaw, v: paused ? 0 : foot.v, crank: foot.far * Math.PI * 2, way: 'foot', flags: (foot.air ? FLAGS.air : 0) | (foot.act?.name === 'sit' ? FLAGS.sit : 0) | (foot.v > 4 ? FLAGS.run : 0) };
     return { ...base, x, y: bike.y, z, yaw: bike.yaw, v: paused ? 0 : bike.v, lean: bike.lean, steer: bike.steer, pitch: bike.root.rotation.x, crank: bike.crank, way: 'bike', flags: (bike.air > 0 ? FLAGS.air : 0) | (bike.effort > .3 ? FLAGS.pedal : 0) | (bike.root.rotation.x > .15 ? FLAGS.wheel : 0) | (bike.walk ? FLAGS.push : 0) };
   }
   /** Draws the smoothed group for one way each frame, including an empty group when it leaves. */

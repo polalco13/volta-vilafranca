@@ -1,5 +1,5 @@
 // Diagonal: L3 dark and glossy, cream ribs with murals and black niches in amber tiles over a floor like a black mirror; L5 cool, grey stone and metal under a shining cornice; the hall of Rossello with its path of orange terrazzo.
-import { clone } from './clones/platform.js'; import { dressing, DIM } from './clones/halls.js'; import { corridor, toLine } from './clones/corridor.js';
+import { clone } from './clones/platform.js'; import { DIM } from './clones/halls.js'; import { foyer } from './clones/foyer.js'; import { toLine } from './clones/corridor.js'; import { plan } from './clones/x.js'; import { cove, HIGH, rossello, toOther } from './clones/interchange.js';
 const RIB = { kind: 'flute', color: '#8f8069', joint: '#352d22', gloss: .3, size: [12, 60], gap: .8 }, AMBER = { kind: 'mosaic', color: '#6d4218', joint: '#1c1108', gloss: .9, size: [15, 15], gap: .5 }, MIRROR = { kind: 'stone', color: '#131417', joint: '#050506', gloss: 1.95, size: [60, 60], gap: .15 }, WHITE = { kind: 'stone', color: '#d8d2c4', joint: '#8b867a', gloss: 1.2, size: [90, 62], gap: .15 }, GUIDE = { kind: 'stone', color: '#d8d2c4', joint: '#4a4740', gloss: .7, size: [8.4, 60], gap: 1.1 }, SLATE = { kind: 'stone', color: '#7b7d7d', joint: '#54565a', gloss: .75, size: [120, 60], gap: .15 };
 export function facts(f) { f.parts[0].high = 4.6; f.parts[1].high = 4.2; for (const h of f.halls) { const five = /^l5/.test(h.id); Object.assign(h, five ? { note: 'L5', light: DIM, ceiling: { kind: 'paint', color: '#3a3c3e', gloss: .75 }, floor: { kind: 'stone', color: '#393c40', joint: '#26282b', gloss: 1.8, size: [60, 60], gap: .12 }, wall: [{ from: 0, to: 3, ...SLATE }] } : { note: 'L3', light: DIM, ceiling: { kind: 'panel', color: '#b8a48c', joint: '#5d5244', gloss: .4, size: [60, 60] }, floor: { kind: 'terrazzo', color: '#2f3236', joint: '#212326', gloss: 1.8, size: [60, 60] }, wall: [{ from: 0, to: 3, ...RIB }] }); } }
 
@@ -27,14 +27,21 @@ async function l5(b) {
 }
 export const platform = clone((b, part) => ({ L3: l3, L5: l5 })[part.line](b));
 /** The path of orange terrazzo from the gates to the way out. */
-const path = (k, d, fin) => { const w = Math.min(4.2, (d.x1 - d.x0) * .5), m = d.row[0] + d.row[1] * d.row[2] / 2; k.floor(m - w / 2, -d.Lh, m + w / 2, 0, d.y + .002, fin({ kind: 'terrazzo', color: '#a85428', joint: '#8a431f', gloss: 1.6, size: [120, 120], gap: .1 })); }, GREEN = { f: { kind: 'stone', color: '#1f2a24', joint: '#0f1512', gloss: .9, size: [90, 120] }, r: .42, at: [[.17, .62], [.83, .62]] };
-export const dress = dressing({ rossello: { more: path, columns: GREEN }, diagonal: { more: path }, 'l5-besos': { spots: 5 }, 'l5-llobregat': { spots: 5 } });
+const path = (k, d, fin) => { const w = Math.min(4.2, (d.x1 - d.x0) * .5), m = d.row[0] + d.row[1] * d.row[2] / 2; k.floor(m - w / 2, -d.Lh, m + w / 2, 0, d.y + .002, fin({ kind: 'terrazzo', color: '#8a4f33', joint: '#6f3d26', gloss: 1.6, chip: 1.5, size: [120, 120], gap: .1 })); }, MARBLE = { kind: 'marble', color: '#2c332e', joint: '#6e746c', size: [70, 120], gloss: .85 };
+/** The pillars of the hall under Rosselló are square, in dark green marble (2024). */
+export const dress = foyer({ rossello: { more: path, blocks: [[1.4, 6.8], [12.6, 6.8]].map(at => ({ at, size: [.95, .95], f: MARBLE })) }, diagonal: { more: path }, 'l5-besos': { spots: 5 }, 'l5-llobregat': { spots: 5 } });
 export const sheet = 4608; // height of the drawn sheet: what the lettering needs, for it goes to the graphics card in one piece
 
-/** From L3 to L5: a wide straight way with a moving walkway on either hand, glass lit from within, coves of light over grey granite. */
-export const passages = [{ from: 'rossello', to: 'l5-besos', half: 1.3 }];
-export async function add(k, S) {
-  const COVE = { kind: 'panel', color: '#bdbbb2', joint: '#66645f', gloss: .5, size: [90, 200], gap: 1 }, SPOT = { kind: 'glow', color: '#fffdf6', glow: 7 };
-  await corridor(S, passages[0], { w: 3.3, high: 2.95, floor: { kind: 'stone', color: '#34363a', joint: '#1f2124', gloss: 1.8, size: [60, 60], gap: .12 }, roof: { kind: 'panel', color: '#303236', joint: '#17181a', gloss: .34, size: [120, 120], gap: .3 }, wall: [[0, 2.3, { ...SLATE, color: '#6b6d6a' }]], lamps: [[-3.0, 2.5, 1.35, .03], [3.0, 2.5, 1.35, .03], [0, 2.9, .5, .05]], amb: [.035, .036, .038], room: [[.05, .05, .055], [.26, .26, .26], [.05, .05, .055]], walks: [[-2.1, 1], [2.1, -1]], strip: { kind: 'glow', color: '#cfe0ff', glow: 2.6 }, sign: 2.3, signs: S => [toLine(S, 'L3', 'Trinitat Nova'), toLine(S, 'L5', 'Vall d\'Hebron')],
-    more: (k, c) => { const f = c.fin(COVE), l = c.fin({ kind: 'glow', color: '#fffdf4', glow: 6 }), g = c.fin(SPOT), a = Math.max(c.s0, 3.2), b = Math.min(c.s1, c.len - 3.2); if (b > a) for (const s of [-1, 1]) { const X = s * c.w, x = s * (c.w - .62), P = [[X, c.y(a) + 2.3, -a], [X, c.y(b) + 2.3, -b], [x, c.y(b) + c.high, -b], [x, c.y(a) + c.high, -a]]; if (s > 0) P.reverse(); k.quad(...P, f); const e = s * (c.w - .3), L = [[e - .03, c.y(b) + 2.5, -b], [e + .03, c.y(b) + 2.5, -b], [e + .03, c.y(a) + 2.5, -a], [e - .03, c.y(a) + 2.5, -a]]; k.quad(...L, l); } for (let s = Math.ceil(c.s0 / 3) * 3; s < c.s1; s += 3) k.rod([0, c.y(s) + c.high - .012, -s], [0, c.y(s) + c.high - .008, -s], .1, g, 16, .1, true); } });
-}
+/** One straight line under the Carrer del Rosselló: from L3 by moving walkways to the hall of L5 on the side of the Besòs, over the L5 platforms by the hanging bridge to the hall towards the Llobregat, and on to the FGC. Between the two halls of L5, and from there on, one is outside the gates. */
+export const halls = plan({
+  look: { wall: [{ from: 0, to: 3, ...SLATE }], floor: { kind: 'stone', color: '#393c40', joint: '#26282b', gloss: 1.8, size: [60, 60], gap: .12 }, roof: { kind: 'paint', color: '#3a3c3e', gloss: .75 }, step: '#5d6063' },
+  rooms: {
+    rossello: { hall: true, ends: 'L3', at: [-798, -950] }, diagonal: { hall: true, ends: 'L3', at: [-888, -1046] }, 'l5-besos': { hall: true, at: rossello(45.1, 0), dir: 225, y: { sea: HIGH.metro } }, 'l5-llobregat': { hall: true, at: rossello(-45.1, 0), dir: 45, y: { sea: HIGH.metro } },
+    besos: { at: rossello(50, 0), dir: 45, size: [25, 5], y: { sea: HIGH.metro } }, llobregat: { at: rossello(-50, 0), dir: 225, size: [25, 5], y: { sea: HIGH.metro } }, enllac: { at: rossello(-62, 7), dir: 225, size: [19, 6], y: { sea: HIGH.metro } },
+  },
+  ways: [
+    { from: 'rossello:right', to: 'besos:far:1.6', w: 1.6, long: { ...cove(3.3, true), signs: S => [toLine(S, 'L3', 'Trinitat Nova'), toLine(S, 'L5', 'Vall d\'Hebron')] } }, { from: 'besos:back', to: 'l5-besos', w: 1.5 }, { from: 'llobregat:back', to: 'l5-llobregat', w: 1.5 },
+    ...[[24, 7.1, 'besos', 9.4], [24, -7.1, 'besos', -9.4], [-24, 7.1, 'llobregat', -9.4], [-24, -7.1, 'llobregat', 9.4]].map(([n, e, room, v]) => ({ from: { part: 'L5', at: rossello(n, e) }, to: `${room}:back:${v}`, w: 1.5, esc: true, leadTo: .3 })),
+    { from: 'l5-besos:far', to: 'l5-llobregat:far', w: 1.3, long: cove(2.6) }, { from: 'l5-llobregat:right:-9', to: 'enllac:back:-7.6', w: 1.5, via: [rossello(-36.1, 14.6)] }, toOther('metro', 'enllac:far:5'),
+  ],
+});

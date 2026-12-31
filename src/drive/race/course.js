@@ -13,7 +13,7 @@ export class Course {
   grid(races) {
     this.stop();
     this.races = races;
-    this.van = this.delivery();
+    this.van = races.race.rivals ? this.delivery() : null;
   }
   start() {
     const races = this.races;

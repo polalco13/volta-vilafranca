@@ -5,15 +5,16 @@ import { readFileSync } from 'node:fs'; import { net, runs, departures, place, p
 const T = await net(async n => JSON.parse(readFileSync(new URL(`../public/data/transit/${n}.json`, import.meta.url)))), truth = JSON.parse(readFileSync(process.argv[2])); let bad = 0;
 const fail = (what, n, some = []) => { if (n) bad++; console.log(n ? 'NO ' : 'yes', what, n ? `${n}: ${some.slice(0, 5).map(q => JSON.stringify(q)).join('  ')}` : ''); };
 
+const ADDED = new Set(['fgc:aigues']), named = r => r.pattern.stops.map((s, i) => i).filter(i => !ADDED.has(r.pattern.stops[i].id)); // stops on request that no company names (CALLS in tools/transit.py)
 { // the same trips at the same second, at every stop
   const lost = [], extra = [], late = [], dep = []; let trips = 0, stops = 0, boards = 0, worst = 0; const kinds = {}, late2 = { rail: [0, 0, 0, 0], bus: [0, 0, 0, 0] };
   for (const m of truth) {
     const c = { day: m.day, s: m.s }, mine = new Map(), key = (op, line, ids, t) => `${op} ${line} ${ids} ${t}`; kinds[m.kind] = (kinds[m.kind] || 0) + 1;
-    for (const r of runs(c)) { const u = c.s - r.base; if (u < 0 || u >= r.R.printed) continue; const k = key(r.line.op, r.line.id, r.pattern.stops.map(s => s.id), r.base); (mine.get(k) || mine.set(k, []).get(k)).push(r); }
+    for (const r of runs(c)) { const u = c.s - r.base; if (u < 0 || u >= r.R.printed) continue; const k = key(r.line.op, r.line.id, named(r).map(i => r.pattern.stops[i].id), r.base); (mine.get(k) || mine.set(k, []).get(k)).push(r); }
     for (const [op, line, v] of m.runs) {
-      trips++; const k = key(op, line, v.map(q => op + ':' + q[0]), v[0][2]), L = mine.get(k), i = L ? L.findIndex(r => v.every((q, i) => q[2] === null || Math.abs(r.base + r.R.dep[i] - q[2]) <= (r.R.late ? 340 : 1))) : -1; if (i < 0) { lost.push([m.day, m.s, op, line, v[0]]); continue; }
+      trips++; const k = key(op, line, v.map(q => op + ':' + q[0]), v[0][2]), L = mine.get(k), i = L ? L.findIndex(r => v.every((q, i) => q[2] === null || Math.abs(r.base + r.R.dep[named(r)[i]] - q[2]) <= (r.R.late ? 340 : 1))) : -1; if (i < 0) { lost.push([m.day, m.s, op, line, v[0]]); continue; }
       const r = L.splice(i, 1)[0]; if (!L.length) mine.delete(k);
-      v.forEach((q, i) => { if (q[2] === null) return; stops++; const Z = late2[r.pattern.bus ? 'bus' : 'rail']; Z[0]++; if (r.R.late) { const e = Math.max(r.base + r.R.dep[i] - q[2], r.base + r.R.arr[i] - q[1]); if (e > 1) { Z[1]++; Z[2] = Math.max(Z[2], e); if (r.base + r.R.dep[i] - q[2] > 1) Z[3]++; } return; } const e = Math.max(Math.abs(r.base + r.R.dep[i] - q[2]), r.pattern.bus && i < v.length - 1 ? 0 : Math.abs(r.base + r.R.arr[i] - q[1])); worst = Math.max(worst, e); if (e > 1) late.push([op, line, q, e]); });
+      v.forEach((q, j) => { const i = named(r)[j]; if (q[2] === null) return; stops++; const Z = late2[r.pattern.bus ? 'bus' : 'rail']; Z[0]++; if (r.R.late) { const e = Math.max(r.base + r.R.dep[i] - q[2], r.base + r.R.arr[i] - q[1]); if (e > 1) { Z[1]++; Z[2] = Math.max(Z[2], e); if (r.base + r.R.dep[i] - q[2] > 1) Z[3]++; } return; } const e = Math.max(Math.abs(r.base + r.R.dep[i] - q[2]), r.pattern.bus && i < v.length - 1 ? 0 : Math.abs(r.base + r.R.arr[i] - q[1])); worst = Math.max(worst, e); if (e > 1) late.push([op, line, q, e]); });
     }
     for (const L of mine.values()) for (const r of L) extra.push([m.day, m.s, r.id]);
     for (const id in m.departures) { const S = T.byId.get(id); boards++; const mineD = departures(S, c, 400).filter(d => d.s < m.s + 2200).map(d => [d.s, d.line.id]); for (const x of m.departures[id]) { const j = mineD.findIndex(d => d[1] === x[1] && d[0] - x[0] > -1 && d[0] - x[0] < 340); if (j < 0) dep.push([m.day, m.s, id, x]); else mineD.splice(j, 1); } }

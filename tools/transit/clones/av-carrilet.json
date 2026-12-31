@@ -1,0 +1,12 @@
+{
+ "1": { "part": 0, "p": [-5.9, 1.6, 32], "yaw": 6, "pitch": 4, "f": 24, "photo": "C_Estaci-Avinguda-Carrilet-octubre-2023_2023.jpg" },
+ "2": { "part": 0, "p": [-4.3, 1.5, -6], "yaw": 90, "pitch": 1, "f": 24, "photo": "P4250133.jpg" },
+ "3": { "part": 0, "p": [5.4, 1.6, 30], "yaw": -24, "pitch": 4, "f": 24, "photo": "P4250131.jpg" },
+ "g": { "part": 0, "p": [-13.2, 1.7, 64.5], "yaw": 14, "pitch": -7, "f": 30, "photo": "P4250128.jpg", "zone": "h1", "along": true },
+ "b": { "part": 0, "p": [-12.9, 1.6, 50], "yaw": 168, "pitch": -4, "f": 22, "zone": "h1", "along": true },
+ "p": { "part": 0, "p": [-10.6, 1.6, 51.4], "yaw": 62, "pitch": -2, "f": 20, "zone": "h1", "along": true },
+ "e": { "part": 0, "p": [-5.6, 1.6, 40], "yaw": 190, "pitch": 0, "f": 24 },
+ "o": { "part": 0, "p": [4.6, 1.6, 41.5], "yaw": 40, "pitch": -2, "f": 22 },
+ "u": { "part": 0, "p": [-9, -2.3, 48.3], "yaw": 90, "pitch": 0, "f": 22, "zone": "h1s0", "along": true },
+ "h0": { "hall": "h0", "f": 20, "far": 4 }
+}

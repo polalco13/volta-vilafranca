@@ -1,0 +1,14 @@
+.taxi-light.delivery, .taxi-app.delivery { --job: #4ad8ff }
+.taxi-light.delivery .cut { stroke: #151719 }
+.taxi-light.delivery[aria-pressed=true] .cut { stroke: #4ad8ff }
+.taxi-app.delivery header b::after { width: 14px; height: 12px; background: linear-gradient(currentColor 3px, transparent 3px 5px, currentColor 5px) }
+.delivery .low { color: #ff8977 }
+.delivery ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px }
+.delivery li :is(button, span) { display: block; box-sizing: border-box; width: 100%; padding: 6px 10px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.delivery li button { min-height: 34px }
+.delivery li span { padding-block: 3px; color: #c3c7cc; font-size: 14px }
+.delivery li i { font-style: normal; font-weight: 500; opacity: .8; margin-left: 4px }
+.delivery .taxi-receipt p { font-size: 14px }
+@media (max-width: 860px), (max-height: 560px) { .delivery ol { display: flex } .delivery li { flex: 1; min-width: 0 } .delivery li i { display: none } }
+.delivery .taxi-trip strong { white-space: normal }
+.delivery header { white-space: nowrap }

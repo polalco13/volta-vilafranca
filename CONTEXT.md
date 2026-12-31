@@ -73,6 +73,12 @@ _Avoid_: pursuit
 
 **Worksite**: The street scene for one active municipal project, with a sign, equipment where space permits, and a daytime crew.
 
+**Stop mark**: The board beside the track where the front of a metro or FGC train has to stand at a platform.
+
+**Stop assist**: Help for a player who drives a train. It brakes the train so that it stands exactly at the **stop mark**.
+
+**Interchange**: A station where two or more metro or FGC lines meet, with the corridors between their platforms.
+
 **Ghost picture**: The faint view of a landmark that stands in the album until the player photographs it.
 
 **Vantage point**: The place on foot from which a landmark’s ghost picture was taken.
@@ -93,6 +99,7 @@ _Avoid_: pursuit
 - The player can complete **missions** in any order, even during a lesson. Some require a particular place in the city. After each mode’s lesson, the player can track one mission in that mode. Completing it selects the easiest unfinished mission.
 - The **Crumb Society** pigeon **mission** has four **dispatches** and a final case at the Nativity **entrance queue**. The pigeon can evade **lookouts** or knock them down with a drop or a claw dive.
 - The thief who took the player’s phone keeps it. The player can dodge or shove **blockers**, but must catch that thief to recover the phone.
+- A train the player drives is a train of the timetable. If it runs late, the trains behind it wait, and it keeps its delay when the player leaves the cab.
 - The player starts **Camp Nou penalties** on foot outside the stadium and returns to the same spot after leaving the pitch.
 - The player boards a **rowing boat** on foot and returns to the same jetty. Rowing does not count towards a public transport **mission**.
 - The rider spends **beach money** on foot. It is separate from bike hire charges and race winnings.

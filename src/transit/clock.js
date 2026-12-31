@@ -4,7 +4,7 @@ import { emit } from '../play/bus.js'; import { BCN } from '../city.js';
 
 const NIGHT = 4 * 3600, ZONE = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
 /** The menu's times of day, in seconds since midnight. In Vilafranca the shops have opened by then. */
-export const TIMES = { morning: (BCN ? 8.5 : 10) * 3600, noon: 12.5 * 3600, night: 22 * 3600 };
+export const TIMES = { morning: (BCN ? 8.5 : 10) * 3600, noon: 12.5 * 3600, night: 22 * 3600, late: 3 * 3600 };
 
 let shift = 0, base = null, last = 0, still = null; // shift: how far the city's time was moved from the real one, in ms
 function wall() { if (still !== null) return still; // finer than Date.now(), which moves trains in steps of a millisecond; anchored anew when the computer has slept
@@ -56,7 +56,7 @@ export function sun(t = moment()) { const [dec, eot] = sundial(t), H = ((t / 6e4
 export const timeOf = place => place === 'golden' ? sunTimes().set - 2400 /* forty minutes before the sun is gone */ : TIMES[place];
 /** The next day, from today on, that is this day of the week, 0 Sunday to 6 Saturday. */
 export const coming = w => dayAfter(today(), (w - weekday(today()) + 7) % 7);
-/** One of the menu's places: now, morning, noon, golden or night, on today's date or on the day given. */
+/** One of the menu's places: now, morning, noon, golden, night or late, on today's date or on the day given. */
 export function go(place, day = today()) { if (place === 'now') real(); else at(day, timeOf(place), place); }
 
 /** The hour of the day, 0 to 24, for the light. */

@@ -1,10 +1,12 @@
 // The look of road, pavement, kerb, paint and street ironwork, dry and in the rain. Everything here is one set of GLSL helpers that patch
 // three.js's standard material, so sun, shadow, sky and fog work as on every other thing in town.
 import * as THREE from 'three';
-import { R, SN, SM, WN, WM, REACH, KR, FIELD, PANOT_TONE } from './map.js';
+import { R, SN, SM, WN, WM, REACH, REACH_GRACIA, KR, FIELD, PANOT_TONE } from './map.js';
 import { STONE } from './kerb.js';
 import { HASH, LAYER, PANOT, TILE } from './stone.js';
 import { lies } from '../land.js';
+import { GAUDI, GAUDI_RELIEF } from './panot-gaudi.js';
+import { BLOCK_DETAIL, BLOCK_HEAD, BLOCK_LATTICE } from '../passeig/paving.js';
 
 /** On film the mirror goes on past the edge of the picture: there it takes what lies at the edge, instead of turning dark. */
 const FILM = typeof location !== 'undefined' && /[?&]film/.test(location.search);
@@ -133,7 +135,7 @@ const FLAGS = `
 
 const PAVING = `
   vec2 w = vP.xz, gx = dFdx(w), gy = dFdy(w); Street st = street(w); vec4 wr = wear(w); bool field = st.on > .5 && st.hw < .05; float kd = wr.x, far = length(vP - landEye), side = st.q.y < 0. ? -1. : 1.;
-  if (!field) { float o = abs(st.q.y) - st.hw - ${f(REACH - .9)}; if (st.on > .5) st.seam = min(st.seam, abs(o)); if (o > 0.) st.on = 0.; } // a street's own paving stops at a straight line; past it the square has one pattern
+  if (!field) { float o = abs(st.q.y) - st.hw - (st.pave > 1.5 && st.pave < 2.5 ? ${f(REACH_GRACIA - .9)} : ${f(REACH - .9)}); if (st.on > .5) st.seam = min(st.seam, abs(o)); if (o > 0.) st.on = 0.; } // a street's own paving stops at a straight line; past it the square has one pattern
   vec2 q = vec2((abs(st.q.y) - st.hw - .17), st.q.x), ax = side * vec2(-st.dir.y, st.dir.x), ay = st.dir; if (field) { q = st.q.yx; ax = vec2(-st.dir.y, st.dir.x); } if (st.on < .5) { ax = vec2(.70711, .70711); ay = vec2(-.70711, .70711); q = vec2(dot(w, ax), dot(w, ay)); }
   vec2 qx = vec2(dot(gx, ax), dot(gx, ay)), qy = vec2(dot(gy, ax), dot(gy, ay)); vec4 n1 = texture2D(tN, w / 61.), n2 = texture2D(tN, w / 13.), n3 = texture2D(tN, w / 2.3), n4 = texture2D(tN, w / .71); float k = st.on < .5 || field && st.pave > 1.5 && st.pave < 2.5 ? 7. : st.pave, joint = 1., px = length(gx) + length(gy), area = 0.; vec3 c; vec2 nn = vec2(0.);
   // open squares are laid in fields: bands of another stone cut them into bays
@@ -143,7 +145,7 @@ const PAVING = `
   if (poblenou) {
     k = 2.; q = glories; ax = vec2(.707107, -.707107); ay = vec2(.707107);
     qx = turn(gx, ax); qy = turn(gy, ax);
-  }
+  }${BLOCK_LATTICE}
   bool tar = k > 2.5 && k < 3.5, flags = k < .5 || k > 3.5 && k < 4.5 || k > 6.5, panot = k > .5 && k < 1.5, renewed = false; float fk = k < .5 ? 0. : k > 6.5 ? 1. : 4., tn = floor(st.tone * 32.); vec2 tilt = vec2(0.); float dip = 0., relief = 0.;
   // where a pipe was dug up: panot comes back new and pale, often in another pattern; between slabs there is sometimes a strip of plain cement
   if ((flags || panot) && st.on > .5) { float ci = floor(q.y / 19.), idn = tn + side * 90.; for (int i = 0; i < 2; i++) { float fi = float(i), r = hs1(ci + fi * 300., idn), r2 = hs1(ci + 90., idn + fi), r3 = hs1(ci + 190., idn + fi); if (r < (panot ? .42 : .10)) { vec2 h = r2 < .5 ? vec2(.2 + .2 * floor(r3 * 3.), .6 + 5.4 * r3 * r3) : vec2(.4 + 1.8 * r3, .3 + .2 * r2), m = vec2(field ? (r3 - .5) * 16. : .5 + 2.6 * r2, (ci + .2 + .6 * r3) * 19.); if (panot) { h = floor(h / .2 + .5) * .2; m = floor(m / .2 + .5) * .2; } vec2 d = abs(q - m) - h; float e = max(d.x, d.y) + (panot ? 0. : (n3.r - .5) * .03); if (e < 0.) { if (panot) { renewed = true; if (r3 > .6 && tn != ${PANOT_TONE.diagonal}.) tn = mod(tn + 11. + floor(r * 40.), ${PANOT_TONE.nine}.); } else { tar = true; k = 3.; } } if (!panot) st.seam = min(st.seam, abs(e) + .001); } } }
@@ -166,7 +168,27 @@ const PAVING = `
     const vec2 span = vec2(2.25, 14. * .216506);
     vec2 u = q / span, ux = qx / span, uy = qy / span;
     u.y = (mod(q.y / .216506, 6.) + (poblenou ? 7.5 : .5)) / 14.;
-    vec4 a = textureGrad(tStone, vec3(u, ${LAYER.hex}.), ux, uy), b = textureGrad(tStoneN, vec3(u, ${LAYER.hex}.), ux, uy); joint = mix(1., smoothstep(.20, .32, a.a), smoothstep(.03, .008, px)); float yr = floor(q.y / .216506 + .5); vec2 id = vec2(floor(q.x / .25 - .5 * yr + .5), yr); c = a.rgb * mix(.93 + .14 * hs(id + 71.), 1., smoothstep(.06, .3, px)) * (1. + .3 * (n1.r - .5) + .22 * (n2.r - .5)); nn = b.xy * 2. - 1.; gRough = b.z; }
+    vec4 a = textureGrad(tStone, vec3(u, ${LAYER.hex}.), ux, uy), b = textureGrad(tStoneN, vec3(u, ${LAYER.hex}.), ux, uy); joint = mix(1., smoothstep(.20, .32, a.a), smoothstep(.03, .008, px)); float yr = floor(q.y / .216506 + .5); vec2 id = vec2(floor(q.x / .25 - .5 * yr + .5), yr); c = a.rgb * mix(.93 + .14 * hs(id + 71.), 1., smoothstep(.06, .3, px)) * (1. + .3 * (n1.r - .5) + .22 * (n2.r - .5)); nn = b.xy * 2. - 1.; gRough = b.z;
+    if (!poblenou && px < .05) {
+      float row = floor(q.y / .216506), best = 9.;
+      vec2 o = vec2(0.), tile = vec2(0.);
+      for (int j = 0; j < 2; j++) for (int i = 0; i < 2; i++) {
+        float r = row + float(j), cl = floor(q.x / .25 - .5 * r) + float(i);
+        vec2 d = q - vec2((cl + .5 * r) * .25, r * .216506);
+        if (dot(d, d) < best) { best = dot(d, d); o = d; tile = vec2(cl, r); }
+      }
+      float third = mod(tile.x - tile.y, 3.), turned = third < .5 ? 2.0943951 : third < 1.5 ? 0. : -2.0943951, ct = cos(turned), sn = sin(turned);
+      mat2 back = mat2(ct, -sn, sn, ct);
+      vec2 flip = vec2(side, 1.) / ${GAUDI.metres.toFixed(3)};
+      vec4 cut = textureGrad(tGaudi, back * o * flip + .5, back * qx * flip, back * qy * flip);
+      vec2 slope = (cut.xy * 2. - 1.) * vec2(side, 1.);
+      float left = (.34 + .66 * hs(tile + 131.)) * mix(.45, 1., smoothstep(.38, .62, n2.g)), close = smoothstep(.05, .012, px);
+      nn = nn * .8 + vec2(ct * slope.x - sn * slope.y, sn * slope.x + ct * slope.y) * left * smoothstep(.02, .003, px) * joint;
+      c *= 1. + (cut.b - .32) * .5 * left * close;
+      c *= mix(1., .86 + .28 * hs(tile + 17.), close);
+      gRough -= .10 * (1. - left) * close;
+      tilt = (vec2(hs(tile + 11.), hs(tile + 12.)) - .5) * .034; dip = (hs(tile + 13.) - .5) * .05;
+    } }
   else if (k > 5.5 && k < 6.5) { // the Rambla: terrazzo in two greys, in waves. Laid out over the whole walk, so both halves meet without a step
     vec2 wv = vec2(dot(w, vec2(.8630, -.5052)), dot(w, vec2(.5052, .8630))); float ph = (wv.y + .30 * sin(wv.x * 2.4166)) / 1.0, bd = abs(fract(ph) - .5) - .25, lt = smoothstep(-.012 - px * .5, .012 + px * .5, bd); const float T = ${f(TILE[LAYER.slab])}; vec4 a = textureGrad(tStone, vec3(w / T, ${LAYER.slab}.), gx / T, gy / T), b = textureGrad(tStoneN, vec3(w / T, ${LAYER.slab}.), gx / T, gy / T); ax = vec2(1., 0.); ay = vec2(0., 1.); vec2 e = abs(fract(wv / .4) - .5) * .4; float ed = .2 - max(e.x, e.y); joint = 1. - smoothstep(.0022 + px * .5, .0022 - px * .3, ed) * min(1., .005 / px);
     c = a.rgb * mix(vec3(.62, .60, .58), vec3(1.12, 1.07, .98), lt) * (.95 + .10 * mix(hs(floor(wv / .4)), .5, smoothstep(.1, .5, px))); c = mix(vec3(.08, .073, .062), c, joint); nn = (b.xy * 2. - 1.) * .45; gRough = .58 + .2 * n2.r; c *= 1. + .34 * (n1.r - .5) + .3 * (n2.r - .5); }
@@ -181,6 +203,7 @@ const PAVING = `
     tilt = (vec2(h, h2) - .5) * (fk < .5 ? .022 : .012); dip = (h3 - .5) * .05; c *= 1. + .42 * (n1.r - .5) + .34 * (n2.r - .5); if (fk < .5) c *= 1.06; }
   else { float L = ${LAYER.sett}., T = ${f(TILE[LAYER.sett])}; vec2 u = q.yx, ux = qx.yx, uy = qy.yx; if (area > .5) { u = q; ux = qx; uy = qy; } vec4 a = textureGrad(tStone, vec3(u / T, L), ux / T, uy / T), b = textureGrad(tStoneN, vec3(u / T, L), ux / T, uy / T); c = a.rgb; nn = b.xy * 2. - 1.; if (area < .5) nn = nn.yx; gRough = b.z; joint = smoothstep(.02, .2, a.a); if (area > .5) c = vec3(dot(c, vec3(.33))) * vec3(1.02, 1., .97) * 1.25;
     c *= 1. + .5 * (n1.r - .5) + .34 * (n2.r - .5); }
+${BLOCK_DETAIL}
   if (!field && st.road > 2.5 && st.on > .5) bricks(st.q.y, st.q.x, px, n1, n2, c, nn);
   if (k > 5.5 && k < 6.5) st.seam = 9.; // the waves run on across the middle
   { float sj = smoothstep(.008 + px * .6, .006 - px * .3, st.seam) * min(1., .024 / px); c = mix(c, vec3(.05, .046, .038), sj * .9); joint *= 1. - sj; } // slabs of two streets are cut to a clean line with a joint between them
@@ -224,7 +247,7 @@ const KERBS = `
   diffuseColor.rgb = c; gRough = mix(gn.z, .60, arris * .7); vec3 nw = normalize((vec4(normalize(vNormal), 0.) * viewMatrix).xyz); vec2 gb = (gn.xy * 2. - 1.) * .22; float jn = (al < bl - al ? -1. : 1.) * smoothstep(.014, .003, min(al, bl - al)) * smoothstep(.02, .004, px) * .35; vec2 kt = normalize(vec2(-nw.z, nw.x) + 1e-4) * face; gN = normalize(nw + vec3(gb.x + kt.x * jn, 0., gb.y + kt.y * jn) + vec3(hs1(i, 21.) - .5, 0., hs1(i, 22.) - .5) * .045); if (uWet > .01) { diffuseColor.rgb *= mix(1., .6, uWet); gRough = mix(gRough, .3, uWet); gGloss = .5 * uWet * smoothstep(.5, .9, nw.y); }`;
 
 export function roadMat(T) { return patch(new THREE.MeshStandardMaterial(), 'road', { head: 'uniform sampler2D tAsp, tAspN;\n' + FLAGS, colour: ROAD, uniforms: { tAsp: { value: T.asphalt.map }, tAspN: { value: T.asphalt.normal } } }); }
-export function paveMat(T) { return patch(new THREE.MeshStandardMaterial(), 'pave', { head: 'uniform sampler2D tAsp, tAspN;\n' + FLAGS, colour: PAVING, uniforms: { tAsp: { value: T.asphalt.map }, tAspN: { value: T.asphalt.normal } } }); }
+export function paveMat(T) { return patch(new THREE.MeshStandardMaterial(), 'pave', { head: 'uniform sampler2D tAsp, tAspN, tGaudi;\n' + FLAGS + BLOCK_HEAD, colour: PAVING, uniforms: { tAsp: { value: T.asphalt.map }, tAspN: { value: T.asphalt.normal }, tGaudi: { value: GAUDI_RELIEF.texture } } }); }
 export function kerbMat() { return patch(new THREE.MeshStandardMaterial(), 'kerb', { vary: 'varying vec2 vK;', vhead: 'attribute vec2 aK;', vert: 'vK = aK;', colour: KERBS, level: true }); }
 
 /** Thermoplastic paint: worn thin where tyres run, frayed at the edges, grubby. aU: metres along, metres across, half width; aP: colour and age. */

@@ -6,6 +6,8 @@ Verify changes in the running game. Run only the checks relevant to the change. 
 
 Do not add tests by default. Add one for critical behavior, complex logic or a recurring regression. Extend an existing check when possible. Do not lock in creative choices or duplicate the same scenario across suites.
 
+The [portrait studio](docs/HEAD-MOTION.md#portrait-studio) runs separately from the game. With its local packed scene present, run `node tools/people/studio/serve.mjs` from the root and open http://127.0.0.1:4782/. Drag either head and check that both turn together. With **Neutral**, the mannequin must have no motion points and show 0.0 mm. Switch cut, color and rain. Check **Wink** at 50% and **Smile** before and after **Cycles** replaces the portrait preview. Zoom to 2.5×, wait for **Cycles · 2400 px**, pan to both temples and check that the saved PNG has a transparent background. Rebuild the local scene after a groom or palette change.
+
 ## Deploy after merging
 
 After a merge into `jcllobet/volta`’s `main`, deploy the site and the `volta` Cloudflare Worker to https://tourbarcelona.live. Never deploy from a pull request, a fork or a local branch with unmerged changes.

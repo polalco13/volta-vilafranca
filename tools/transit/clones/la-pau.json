@@ -1,0 +1,62 @@
+{
+ "l2": {
+  "photo": "tc-02lapau-05.jpg",
+  "part": 0,
+  "p": [
+   -6.3,
+   1.6,
+   34
+  ],
+  "yaw": 14,
+  "pitch": 4,
+  "f": 24
+ },
+ "l2-high": {
+  "photo": "s3-07.jpg",
+  "part": 0,
+  "p": [
+   0,
+   6.2,
+   46
+  ],
+  "yaw": 0,
+  "pitch": -6,
+  "f": 26
+ },
+ "l4": {
+  "photo": "s3-01.jpg",
+  "part": 1,
+  "p": [
+   -4.6,
+   1.6,
+   40
+  ],
+  "yaw": 6,
+  "pitch": 1,
+  "f": 24
+ },
+ "l4-wall": {
+  "photo": "tc-04lapau-14.jpg",
+  "part": 1,
+  "p": [
+   3.6,
+   1.5,
+   6
+  ],
+  "yaw": 62,
+  "pitch": 6,
+  "f": 30
+ },
+ "stair": {
+  "photo": "P050502120.jpg",
+  "walk": 3,
+  "s": -3,
+  "f": 24
+ },
+ "hall": {
+  "photo": "tc-02lapau-01.jpg",
+  "hall": "h2",
+  "f": 24,
+  "far": 6
+ }
+}

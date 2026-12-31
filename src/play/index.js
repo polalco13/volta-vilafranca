@@ -43,7 +43,7 @@ export class Play {
     if (!this.day.on || this.walk?.gps?.()?.inside?.on) return null;
     if (mode === 'ride') return this.lesson.on && !this.runs.now ? this.lesson : null;
     if (mode === 'foot') return this.walk?.at >= 0 && !this.walk.seat && !this.walk.foot.ask.open ? this.walk : null;
-    if (mode === 'drive' && (this.drive.races.state || this.drive.chase.state || this.drive.taxi.on)) return null;
+    if (mode === 'drive' && (this.drive.races.state || this.drive.chase.state || this.drive.working)) return null;
     return this.practice[mode]?.on ? this.practice[mode] : null;
   }
   skipLesson() {
@@ -65,7 +65,7 @@ export class Play {
     if (this.snatch) { const N = this.snatch.saved; el('h3', '', 'Phone snatcher'); el('p', '', 'Press the button with the mask to turn thief mode on, ride past somebody with a phone in their hand and press E. Every snatch brings the Guardia Urbana: lose them and the phones are sold, get caught and they go back. It is a game. Look up, and keep yours in your pocket.'); const b = el('button', '', `<b>Pispa!</b><span>Three and a half minutes. Snatches in a row count double, and up to five times.</span><span>${N.best ? `Best €${num(N.best)}, ` : ''}€${num(N.cash)} sold, ${N.phones} phone${N.phones === 1 ? '' : 's'}, caught ${N.caught === 1 ? 'once' : N.caught + ' times'}</span>`, el('li', N.best ? 'done' : '', '', el('ul', 'play-list'))); b.onclick = () => { this.A.resume(); this.snatch.run.start(); }; }
     if (BCN) { el('h3', '', 'Banc Barcelona'); el('p', '', `A bank on Plaça de Catalunya that does not exist. Walk in, look round, and see what is behind the round door when the guard is not looking.${S.bank?.done ? ` €${num(S.bank.cash)} carried off so far, best €${num(S.bank.best)}.` : ''}`); }
     el('h3', '', 'Runs: two minutes, ten goals'); let u = el('ul', 'play-list'); for (const r of RUNS) { const m = this.runs.of(r.id), b = el('button', '', `<b>${r.name}</b><span>${r.text}</span><span>${m.done.length} of 10 goals${m.best ? `, best ${num(m.best)}` : ''}</span>`, el('li', m.done.length === 10 ? 'done' : '', '', u)); b.onclick = () => { this.snatch?.run.end('quit', true); this.runs.start(r.id); }; }
-    if (this.drive) { const { races } = this.drive, best = races.store; el('h3', '', `Races, in the car${best.money ? `: €${num(best.money)} won` : ''}`); u = el('ul', 'play-list'); for (const { race: r } of races.places) { const b = el('button', '', `<b>${r.name}</b><span>${r.text}</span><span>${r.rivals} rivals${best.best[r.id] ? `, your best ${clockOf(best.best[r.id])}` : ''}</span>`, el('li', best.won.includes(r.id) ? 'done' : '', '', u)); b.onclick = () => { this.A.resume(); races.begin(r.id); }; } }
+    if (this.drive) { const { races } = this.drive, best = races.store; el('h3', '', `Races, in the car${best.money ? `: €${num(best.money)} won` : ''}`); u = el('ul', 'play-list'); for (const { race: r } of races.places) { const b = el('button', '', `<b>${r.name}</b><span>${r.text}</span><span>${r.rivals ? `${r.rivals} rivals` : 'No rivals, no time limit'}${best.best[r.id] ? `, your best ${clockOf(best.best[r.id])}` : ''}</span>`, el('li', best.won.includes(r.id) ? 'done' : '', '', u)); b.onclick = () => { this.A.resume(); races.begin(r.id); }; } }
     const row = el('div', 'row', '<span>Hat</span>'); row.style.marginTop = '20px'; for (const [id, name] of HATS) { const b = el('button', '', name, row), ok = !id || (S.hats || []).includes(id); b.disabled = !ok; b.style.opacity = ok ? 1 : .4; b.title = ok ? '' : HATS.find(h => h[0] === id)[2] || 'Won with a dare'; b.setAttribute('aria-pressed', (S.hat || '') === id); b.onclick = () => { S.hat = id; wear(this.bike.hero, id); this.ui.save(); this.ui.open(); }; }
     window.LDN?.vila?.shops?.page(q); /* what was bought in Vilafranca */ const les = el('div', 'row', '<span>First lesson</span>'), b = el('button', '', 'Ride it again', les); b.onclick = () => { this.A.resume(); this.lesson.start(); };
     el('h3', '', 'Dares'); el('p', '', 'They come up by themselves in the street.'); u = el('ul', 'sights'); for (const d of DARES) el('li', S.done.includes(d.id) ? '' : 'no', `<b>${d.name}</b>${d.text}`, u); el('h3', '', 'Gaps'); u = el('ul', 'sights'); for (const g of GAPS) el('li', S.gaps.includes(g.id) ? '' : 'no', `<b>${g.name}</b>${num(g.pts)} points`, u); S.hats ||= [];
@@ -84,7 +84,7 @@ export class Play {
   write() {
     const H = this.hud, mode = this.mode(), riding = mode === 'ride', L = this.tutorial(mode)?.show(), R = riding && this.runs.now, Z = riding && this.snatch?.run.on;
     this.missions.check(mode);
-    const busy = R || Z || this.left > 0 || this.drive.races.state || this.drive.chase.state || this.drive.taxi.on || this.walk.foot.ask.open;
+    const busy = R || Z || this.left > 0 || this.drive.races.state || this.drive.chase.state || this.drive.working || this.walk.foot.ask.open;
     const learnt = riding ? this.saved.taught && !this.lesson.on : mode === 'foot' ? this.saved.strolled : this.saved.lessons?.[mode];
     const available = this.day.on && !busy && !this.drive.radio.open;
     this.missions.show(available && learnt ? mode : null);

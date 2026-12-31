@@ -61,7 +61,7 @@ export class PigeonWorld {
   /** Every movable or repeated thing within r of x, z, as { f: fleet, q: copy, shape }. */
   *copies(x, z, r) {
     for (const f of this.world.fleets) { if (!f.grid || f.green || FLAT.test(f.id) || !f.a) continue; for (const q of f.grid.near(x, z, r + 1)) { if (q.gone) continue; const s = this.shape(f); if (!s) break; const k = size(q), R = r + reach(s) * k; if ((q.x - x) ** 2 + (q.z - z) ** 2 < R * R) yield { f, q, s, k, what: f.id, y: q.y ?? 0 }; } }
-    for (const v of this.traffic.v) { const dx = v.x - x, dz = v.z - z; if (dx * dx + dz * dz > (r + 11) ** 2) continue; const f = this.traffic.types[v.t].fleet, s = f && this.shape(f); if (s) yield { f, q: v, s, k: 1, what: f.id, y: v.y || 0 }; }
+    for (const v of this.traffic.v) { const dx = v.x - x, dz = v.z - z; if (dx * dx + dz * dz > (r + 11) ** 2) continue; const f = this.traffic.types[v.t].fleet, s = f && this.shape(f); if (s) yield { f, q: v, s, k: 1, what: f.id, y: v.y || 0, traffic: true }; }
     for (const f of this.life?.live || []) if (/boat/.test(f.id)) for (const q of f.list) { const s = (q.x - x) ** 2 + (q.z - z) ** 2 < (r + 30) ** 2 && this.shape(f); if (s) yield { f, q, s, k: 1, what: f.id, y: q.y }; }
   }
   ground(x, z) { return this.water(x, z) ? WATER : this.streets.height(x, z); }

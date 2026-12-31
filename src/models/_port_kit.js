@@ -251,7 +251,7 @@ export const joined = (k, ...houses) => {
 };
 
 let rooms = null;
-/** Large panes with a restaurant or a shop behind them: the game's window glass by day; after dark whole bays glow, softly and each a little different, instead of single panes. */
+/** Large panes with a restaurant or a shop behind them: the game's window glass by day; after dark whole bays glow, softly and each a little different, instead of single panes, while the house is open. */
 export function roomlit(k) {
   if (rooms) return rooms;
   const base = k.materials().window,
@@ -262,9 +262,9 @@ export function roomlit(k) {
     was?.call(base, s, r);
     s.fragmentShader = s.fragmentShader.replace(
       /if \(uNight > \.05\) \{ vec3 c = floor\(kP \* vec3\(\.62, \.3, \.62\)[^}]*\}/,
-      `if (uNight > .01) { vec3 n_ = normalize(kN); float u_ = dot(kP, vec3(-n_.z, 0., n_.x)), f_ = kP.y / 3.7, y_ = fract(f_), h_ = kh(vec3(floor(u_ / 3.3), floor(f_), 1.)), g_ = kh(vec3(floor(u_ / .62), floor(f_), 5.));
+      `if (uNight > .01) { vec3 n_ = normalize(kN); float u_ = dot(kP, vec3(-n_.z, 0., n_.x)), f_ = kP.y / 3.7, y_ = fract(f_), h_ = kh(vec3(floor(u_ / 3.3), floor(f_), 1.)), g_ = kh(vec3(floor(u_ / .62), floor(f_), 5.)), in_ = kUse > 1015. ? 1. : inUse(kUse, floor(f_), floor(u_ / 10.), h_);
         float lamp_ = smoothstep(.16, .02, length(vec2((fract(u_ / 1.65) - .5) * 1.65, (y_ - .68) * 3.7))) * (1. - smoothstep(.1, .5, fwidth(u_))), low_ = mix(.35 + .3 * g_, 1., smoothstep(.12 + .16 * g_, .2 + .18 * g_, y_));
-        totalEmissiveRadiance += (mix(vec3(1., .5, .2), vec3(1., .68, .38), h_) * (.05 + .3 * smoothstep(.12, .75, h_)) * low_ * (.7 + .5 * y_) + vec3(1., .8, .55) * lamp_ * step(.3, h_) * .9) * uNight; }`
+        totalEmissiveRadiance += (mix(vec3(1., .5, .2), vec3(1., .68, .38), h_) * (.05 + .3 * smoothstep(.12, .75, h_)) * low_ * (.7 + .5 * y_) + vec3(1., .8, .55) * lamp_ * step(.3, h_) * .9) * in_ * uNight; }`
     );
   };
   m.customProgramCacheKey = () => 'port-rooms';

@@ -27,8 +27,10 @@ import { SelfDrive } from './self-drive.js';
 import { Summon } from './summon.js';
 import { Radio } from './radio/index.js';
 import { Taxi } from './taxi/index.js';
+import { Delivery } from './delivery/index.js';
+import { Parking } from './parking/index.js';
 
-const NEAR = 3.4, PLUG = 3.2, HOT_VIEWS = ['behind', 'bonnet'], ELSEWHERE = 150, LOOKED = 1.5;
+const NEAR = 3.4, PLUG = 3.2, HOT_VIEWS = ['behind', 'bonnet'], MOTO_VIEWS = ['behind', 'seat'], ELSEWHERE = 150, LOOKED = 1.5;
 
 /** Driving as a fourth way to be in the city, beside bike, walk and pigeon. While one drives, bike.pos is where the car is, so that maps, cells and traffic follow it, as they do on foot. */
 export class Drive {
@@ -42,6 +44,8 @@ export class Drive {
     this.summon = new Summon(this);
     this.radio = new Radio(this);
     this.taxi = new Taxi(this);
+    this.delivery = new Delivery(this);
+    this.parking = new Parking(this);
     this.hook();
     this.shots = new Shots(this); this.traffic.battered = new Battered(this.scene, this.prepare); this.theft = new Theft(this); this.boost = new Boost(this); this.chase = new Chase(this, o); this.back = 0;
   }
@@ -49,7 +53,7 @@ export class Drive {
     const wrap = (o, n, f) => { const was = o[n].bind(o); o[n] = (...a) => f(was, ...a); }, B = this.bike;
     wrap(B, 'update', (was, dt, I, bus) => { if (this.on) return this.update(dt, I); was(dt, I, bus); if (this.out) this.keepOut(); });
     wrap(B, 'camera', (was, cam, dt, I) => { if (this.on) return this.watch(cam, dt, I); was(cam, dt, I); if (this.boost.look > .001) this.boost.grade(dt); });
-    wrap(B, 'place', (was, x, z, yaw) => { this.taxi.close(); this.races.giveUp(); if (Math.hypot(x - B.pos.x, z - B.pos.z) > ELSEWHERE) this.chase.vanish(); if (!this.on) return was(x, z, yaw); const g = this.spot(x, z, yaw) || { x, z, yaw }; this.stand(g.x, g.z, g.yaw); });
+    wrap(B, 'place', (was, x, z, yaw) => { this.working?.close(); this.races.giveUp(); if (Math.hypot(x - B.pos.x, z - B.pos.z) > ELSEWHERE) this.chase.vanish(); if (!this.on) return was(x, z, yaw); const g = this.spot(x, z, yaw) || { x, z, yaw }; this.stand(g.x, g.z, g.yaw); });
     wrap(this.traffic, 'hit', (was, ...a) => !this.on && was(...a));
     wrap(this.traffic, 'update', (was, dt, at, ...a) => { this.beside(dt, at); was(dt, at, ...a); });
     wrap(this.traffic, 'clear', was => { this.obstacles.clear(); was(); });
@@ -58,7 +62,7 @@ export class Drive {
     this.foot.more.push({ key: k => k === 'use' && this.offer(true), hint: () => this.offer(false) });
     addEventListener('keydown', e => {
       if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA/.test(e.target.tagName) || this.mode() !== 'ride' || this.busy()) return;
-      if (this.taxi.key(e.code)) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+      if (this.taxi.key(e.code) || this.delivery.key(e.code)) { e.preventDefault(); e.stopImmediatePropagation(); return; }
       if (e.code === 'KeyJ' && this.selfDrive.available) { e.preventDefault(); e.stopImmediatePropagation(); return this.selfDrive.toggle(); }
       if (this.canUseDoors && this.hud.doorKey(e.code)) { e.preventDefault(); e.stopImmediatePropagation(); return; }
       if (e.code === 'Enter' && this.chase.board.shown) { e.preventDefault(); e.stopImmediatePropagation(); return void this.chase.close(); }
@@ -95,9 +99,11 @@ export class Drive {
     this.tesla?.choose(model, colour);
   }
   /** The views of a car without a cabin; undefined: all of them. */
-  get views() { return this.car || MODELS[this.tesla?.id]?.open ? HOT_VIEWS : undefined; }
+  get views() { return this.car && this.body.light ? MOTO_VIEWS : this.car || MODELS[this.tesla?.id]?.open ? HOT_VIEWS : undefined; }
+  /** The paid work that is going on: a taxi fare, or a delivery. */
+  get working() { return this.taxi.on ? this.taxi : this.delivery.on ? this.delivery : null; }
   get canUseDoors() {
-    if (!this.tesla?.own?.doors.available || this.mine.damage?.dead || this.car || this.selfDrive.active || this.races.on || this.taxi.on || this.held || this.mode() !== 'ride' || this.busy()) return false;
+    if (!this.tesla?.own?.doors.available || this.mine.damage?.dead || this.car || this.selfDrive.active || this.races.on || this.working || this.held || this.mode() !== 'ride' || this.busy()) return false;
     if (this.on) return this.mine.speed < .08 && !this.mine.gas && !this.leaving;
     const p = this.bike.pos;
     return this.out && this.foot.active && !bird.on && Math.hypot(p.x - this.mine.x, p.z - this.mine.z) < 4.5;
@@ -106,7 +112,7 @@ export class Drive {
   offer(now) {
     if (this.on || this.foot.away || !this.foot.active || this.foot.busy) return now ? false : '';
     const p = this.bike.pos, own = this.out && !this.mine.damage?.dead && Math.hypot(this.mine.x - p.x, this.mine.z - p.z) < NEAR;
-    const plug = own || this.mine.damage?.dead || this.summon.active ? null : this.plug(p);
+    const plug = own || this.mine.damage?.dead || this.summon.active || this.parking.towed ? null : this.plug(p);
     if (!own && !plug) return now ? this.theft.start() : this.theft.hint();
     if (now) { this.enter(plug); return true; }
     return `<kbd class="tap">E</kbd> ${own ? 'Get in' : 'Take the electric car'}`;
@@ -119,7 +125,7 @@ export class Drive {
   }
   /** The car button or N calls a replacement after a wreck. E boards a parked car or takes one from a charging point. */
   enter(at, summon = false) {
-    if (this.on || this.mode() !== 'ride' || this.summon.active || this.theft.busy) return; const from = this.walk.way;
+    if (this.on || this.mode() !== 'ride' || this.summon.active || this.theft.busy) return; const from = this.walk.way; if (this.parking.towed) return this.parking.refuse();
     if (from !== 'pigeon' && !this.walk.above) return this.ui.toast(...this.walk.foot.car?.leave ?? ['Up in the street first', 'There is no driving down here.'], '', 2400);
     if (summon && this.chase.on && !(this.out && Math.hypot(this.mine.x - this.bike.pos.x, this.mine.z - this.bike.pos.z) < NEAR)) return this.ui.toast('Nobody brings you a car now', 'The police are looking. Steal one, or hide.', '', 2600);
     if (!this.tesla) return this.ui.toast('The car could not load', 'Check your connection and reload the game.', '', 3200);
@@ -138,11 +144,11 @@ export class Drive {
     this.details ??= Promise.all([this.tesla.equip(this.prepare), ...this.extras.map(q => q.ready?.())]).catch(e => console.error(e));
   }
   /** Behind the wheel of somebody else's car. v: the vehicle of the traffic; body: how it drives. */
-  board(v, body) { this.hot ??= new HotLook(this.scene, this.streets); this.car = v; this.body = body; this.looks = this.hot; this.glide(.7); this.stand(body.x, body.z, body.yaw); this.seat(); }
+  board(v, body) { this.hot ??= new HotLook(this.scene, this.streets); this.car = v; this.body = body; this.looks = v.look || this.hot; this.glide(.7); this.stand(body.x, body.z, body.yaw); this.seat(); }
   /** What getting into any car has in common. */
   seat() {
     this.wrecked = false; this.evacuation = 0; this.on = true; this.sink(); this.looks.takeLamp(this.bike.lampL);
-    { const k = this.saved().carView; this.view.choose(this.views && !HOT_VIEWS.includes(k) ? 'behind' : k); } this.hud.inside(this.view.inside);
+    { const k = this.saved().carView; this.view.choose(this.views && !this.views.includes(k) ? 'behind' : k); } this.hud.inside(this.view.inside);
     this.hud.show(true); this.walk.unlock(); this.walk.mark(); this.motor.start();
     if (!this.car && this.body.gearbox) this.motor.ignite();
     emit('driving', { on: true });
@@ -152,6 +158,7 @@ export class Drive {
   /** Out of the car. The car stays where it is; one steps out on the side with room. quick: something else follows at once, so the camera does not travel. */
   leave(quick = false) {
     if (!this.on) return true;
+    if (this.streets.tunnels.on) this.climbOut();
     this.taxi.close();
     this.selfDrive.stop();
     this.leaving = false;
@@ -160,16 +167,18 @@ export class Drive {
       this.wrecked = true;
       this.races.giveUp();
       emit('wrecked', { x: this.body.x, z: this.body.z });
-      this.ui.toast('Car on fire', this.chase.on ? 'Take another car or hide from the police.' : 'Press N for Tesla Summon, or take another car with E.', '', 5500);
+      this.ui.toast(this.body.light ? 'Motorbike on fire' : 'Car on fire', this.chase.on ? 'Take another car or hide from the police.' : 'Press N for Tesla Summon, or take another car with E.', '', 5500);
     }
     const c = this.body, F = this.foot, hot = this.car; this.on = false; if (!hot) this.out = true; c.place(c.x, c.z, c.yaw); this.looks.giveLamp(); this.looks.park(c); this.hud.show(false); this.motor.stop(); this.traffic.riders[0] = this.traffic.bike; if (hot) { this.theft.drop(hot); this.car = null; this.body = this.mine; this.looks = this.tesla; }
     stepCabin(this, 0);
-    let best = null; for (const [a, b] of [[-.1, -1.5], [-.1, 1.5], [-3, 0], [3, 0]]) { const q = { x: c.x + c.fx * a - c.fz * b, z: c.z + c.fz * a + c.fx * b }, w = { ...q }; if (this.streets.resolve(w, .3) || this.streets.bumpPosts(w, .3) || !this.obstacles.free({ x: q.x, z: q.z, fx: c.fx, fz: c.fz, hl: .3, hw: .3 })) continue; best = q; break; }
-    best ??= { x: c.x - c.fz * -1.5, z: c.z + c.fx * -1.5 }; this.bike.v = 0; F.pos.set(best.x, 0, best.z); F.yaw = this.walk.head = this.bike.camYaw = c.yaw; this.bike.look = this.bike.camPitch = 0; F.stand(); F.tell(); this.ui.root.classList.add('strolling'); if (!quick) this.glide(.8); this.walk.mark(); emit('driving', { on: false }); emit('onfoot', { on: true, free: true }); return true;
+    let best = null; const beside = c.light ? .72 : 1.5; for (const [a, b] of [[-.1, -beside], [-.1, beside], [-3, 0], [3, 0]]) { const q = { x: c.x + c.fx * a - c.fz * b, z: c.z + c.fz * a + c.fx * b }, w = { ...q }; if (this.streets.resolve(w, .3) || this.streets.bumpPosts(w, .3) || !this.obstacles.free({ x: q.x, z: q.z, fx: c.fx, fz: c.fz, hl: .3, hw: .3 })) continue; best = q; break; }
+    best ??= { x: c.x + c.fz * beside, z: c.z - c.fx * beside }; this.bike.v = 0; F.pos.set(best.x, 0, best.z); F.yaw = this.walk.head = this.bike.camYaw = c.yaw; this.bike.look = this.bike.camPitch = 0; F.stand(); F.tell(); this.ui.root.classList.add('strolling'); if (!quick) this.glide(.8); this.walk.mark(); emit('driving', { on: false }); emit('onfoot', { on: true, free: true }); if (hot?.look) this.theft.motos.left(hot, quick); return true;
   }
+  /** Nobody walks in a tunnel: whoever gets out there stands in the street above, and so does the car. */
+  climbOut() { const c = this.body; this.streets.tunnels.forget(this.view); const g = this.spot(c.x, c.z, c.yaw); if (g) c.place(g.x, g.z, g.yaw); if (!c.damage?.dead) this.ui.toast('Out of the tunnel', 'Your car waits for you up in the street.', '', 3200); }
   /** The person is not drawn beside the car: out of sight, as the bike is during a walk. */
   sink() { this.bike.root.position.y = this.bike.hero.root.position.y = -80; }
-  stand(x, z, yaw) { this.selfDrive.stop(); this.body.place(x, z, yaw); if (this.car) this.body.rest(this.under); this.view.reset(yaw); this.looks?.park(this.body); this.tell(); }
+  stand(x, z, yaw) { this.selfDrive.stop(); this.streets.tunnels.forget(this.view); this.body.place(x, z, yaw); if (this.car) this.body.rest(this.under); this.view.reset(yaw); this.looks?.park(this.body); this.tell(); }
 
   /** A free place for the car on the street nearest to x, z, in the lane that goes the way of yaw; beside: at the kerb instead. */
   spot(x, z, yaw, beside = false) {
@@ -182,14 +191,14 @@ export class Drive {
 
   // ---------- keys
   key(k) {
-    if (k === 'drop' && this.taxi.on) { this.taxi.close(); return true; }
+    if (k === 'drop' && this.working) { this.working.close(); return true; }
     if (k === 'time') return false; const c = this.body; if (k === 'drop') { if (!this.races.on) return false; this.races.giveUp(); return true; }
     if (k === 'use' && this.races.on) { this.ui.toast('You are in a race', 'X gives it up.', '', 1800); return true; }
     if (k === 'use') { if (c.speed > 11) this.ui.toast('Slow down first', 'Then press E to get out.', '', 1800); else this.leaving = true; }
     if (k === 'view') { this.saved().carView = this.view.next(this.views); this.hud.inside(this.view.inside); this.save(); }
     if (k === 'bell') { this.motor.horn(); this.traffic.people.bell(c.x, c.z); }
     if (k === 'finger') this.flash();
-    if (k === 'recover' && !this.held) { const g = this.races.on ? this.races.back() : this.spot(c.x, c.z, c.yaw); if (g) { this.glide(.5); this.stand(g.x, g.z, g.yaw); } }
+    if (k === 'recover' && !this.held) { const T = this.streets.tunnels, b = !this.races.on && T.on, g = this.races.on ? this.races.back() : b ? T.back(c) : this.spot(c.x, c.z, c.yaw); if (g) { this.glide(.5); this.stand(g.x, g.z, g.yaw); if (b) { T.on = T.last = b; T.step(this); this.looks.park(c); } } }
     return true;
   }
   flash() { this.lit = .5; emit('flash', { x: this.body.x, z: this.body.z }); }
@@ -203,7 +212,7 @@ export class Drive {
   }
   update(dt, I) {
     if (!(dt > 0)) return this.tell();
-    const c = this.body, P = this.bike.pos, climb = rise(c.x, c.z, c.fx, c.fz, 1.4);
+    const c = this.body, P = this.bike.pos, tunnels = this.streets.tunnels; tunnels.step(this); const climb = tunnels.on ? tunnels.climb(c) : rise(c.x, c.z, c.fx, c.fz, 1.4);
     const h = this.shots.hands(dt, this.selfDrive.hands(dt, this.hands(I), climb));
     if (h.slow && !this.slowed) this.boost.toggle(); this.slowed = h.slow; this.boost.step(dt / this.boost.pace, h);
     if (Math.hypot(P.x - c.x, P.z - c.z) > .002) { c.x = P.x; c.z = P.z; c.vx *= .4; c.vz *= .4; }
@@ -221,7 +230,7 @@ export class Drive {
       h.go = h.steer = 0; h.brake = c.v > .5 ? 1 : 0; h.hold = true;
     }
     if (this.leaving) { if (c.speed < .6) { this.leaving = false; this.leave(); return; } if (h.go) this.leaving = false; else { h.brake = c.v > 0 ? 1 : 0; h.hold = true; } }
-    this.boost.lend(c); if (!this.races.on) c.frail = this.chase.on ? .7 : 1; const kind = this.streets.surface(c.x, c.z), world = { kind, under: this.under.look(c.x, c.z), ground: GROUND[kind] || GROUND[0], wet: U.uWet.value, climb, limit: Math.min(this.limit, c.top) }, n = Math.max(1, Math.ceil(c.speed * dt / .35)); let worst = 0;
+    this.boost.lend(c); if (!this.races.on) c.frail = this.chase.on ? .7 : 1; const kind = this.under.kind(c.x, c.z), world = { kind, under: this.under.look(c.x, c.z), ground: GROUND[kind] || GROUND[0], wet: tunnels.dark ? 0 : U.uWet.value, climb, limit: Math.min(this.limit, c.top) }, n = Math.max(1, Math.ceil(c.speed * dt / .35)); let worst = 0;
     const contact = (blow, t, what) => {
       if (what === 'prop') {
         this.motor.smash(blow);
@@ -232,7 +241,7 @@ export class Drive {
       for (const q of this.extras) q.touch?.(blow, t, what);
       if (blow > .4) this.struck(blow, t, what);
     };
-    for (let i = 0; i < n; i++) { c.drive(dt / n, h, world); this.obstacles.settle(c, contact); } this.boost.undo(c);
+    for (let i = 0; i < n; i++) { c.drive(dt / n, h, world); this.obstacles.settle(c, contact); } this.boost.undo(c); if (this.fell) { const blow = this.fell; this.fell = 0; if (this.theft.motos.thrown(blow)) return; }
     if (worst > .8) this.view.shake(worst); this.obstacles.dodge(c, dt); this.kind = kind; this.brake = h.brake && c.v > -.2 || h.hold ? 1 : 0; this.throttle = h.go; this.tell(); this.sink(); this.lit = Math.max(0, (this.lit || 0) - dt); this.leap.saved && this.hooted(); this.hud.update(dt, this); this.map(dt);
   }
   /** The live picture on the screen of the car, twelve times a second for the driver and now and then for whoever looks in from behind. */
@@ -247,17 +256,20 @@ export class Drive {
   /** Time slows and the eye turns round: something is coming down behind the car. */
   cinema() { if (this.view.still) return; this.boost.watch(LOOKED); this.back = LOOKED; }
   struck(blow, t, what) {
-    this.taxi.struck(blow);
+    this.working?.struck(blow);
     this.chase.struck(blow, what);
     const now = performance.now(); if (now - this.knock > 90) { this.knock = now; this.motor.crash(this, blow, t, what); }
     if (what !== 'wall' && blow > 1.5) emit('crashed', { x: t.x, z: t.z, blow });
+    if (this.body.light) this.fell = Math.max(this.fell || 0, blow);
   }
   /** Tells the rest of the game where the car is. */
-  tell() { const c = this.body, B = this.bike, o = this.outline; B.pos.set(c.x, 0, c.z); B.yaw = c.yaw; B.v = c.v; B.y = 0; o.x = c.x; o.z = c.z; o.fx = c.fx; o.fz = c.fz; o.v = c.v; o.hl = c.hl; o.hw = c.hw; if (this.on) this.traffic.riders[0] = o; if (this.car) this.looks.carry(this.car, c, this.brake); }
+  tell() { const c = this.body, B = this.bike, o = this.outline; B.pos.set(c.x, 0, c.z); B.yaw = c.yaw; B.v = c.v; B.y = 0; o.x = c.x; o.z = c.z; o.fx = c.fx; o.fz = c.fz; o.v = c.v; o.bore = c.bore; o.below = c.below; o.hl = c.hl; o.hw = c.hw; if (this.on) this.traffic.riders[0] = o; if (this.car) this.looks.carry(this.car, c, this.brake); }
   /** Before the traffic moves: what was knocked loose, who has to jump, and what else stands in the road. */
   beside(dt, at) {
     this.radio.update(dt);
     this.taxi.step(dt);
+    this.delivery.step(dt);
+    this.parking.step(dt);
     this.selfDrive.show();
     const doors = this.tesla?.own?.doors;
     if (doors) {
@@ -268,11 +280,11 @@ export class Drive {
     if (this.out) this.tesla.own?.step(dt, this.mine, 0, 0);
     for (const q of this.extras) q.step(dt); this.theft.step(dt); this.obstacles.mine = this.out ? this.mine : null; const T = this.traffic, eye = this.on ? this.body : at; this.races.step(dt, this.now()); this.chase.step(dt); this.obstacles.coast(dt, eye); T.riders = T.riders.filter(r => !r.drive);
     this.summon.step(dt);
-    for (const v of T.loose) T.riders.push({ x: v.x, z: v.z, fx: v.loose.fx, fz: v.loose.fz, hl: v.loose.hl, hw: v.loose.hw, v: v.loose.v, drive: true });
+    for (const v of T.loose) T.riders.push({ bore: v.bore, below: v.below, x: v.x, z: v.z, fx: v.loose.fx, fz: v.loose.fz, hl: v.loose.hl, hw: v.loose.hw, v: v.loose.v, drive: true });
     for (const r of [...this.races.rivals, ...this.races.dare.gone, ...this.chase.units]) T.riders.push(r.outline);
     for (const v of T.patrol) { const k = T.types[v.t]; T.riders.push({ x: v.x, z: v.z, fx: Math.sin(v.yaw), fz: -Math.cos(v.yaw), hl: k.L / 2, hw: k.w, v: v.v, drive: true }); }
     if (this.out) { const { x, z, fx, fz, hl, hw } = this.mine; T.riders.push({ x, z, fx, fz, hl, hw, v: 0, drive: true }); }
-    if (this.hushed) this.leap.blocked = false; else if (this.on || T.loose.length || this.chase.units.length) this.leap.update(dt, [...(this.on ? [this.body] : []), ...T.loose.map(v => v.loose).filter(b => b.speed > 1.5), ...this.chase.units.map(u => u.body).filter(b => b.speed > 1.5)]); T.eye = this.on ? this.body : null;
+    if (this.hushed) this.leap.blocked = false; else if (this.on || T.loose.length || this.chase.units.length) this.leap.update(dt, [...(this.on && !this.body.below ? [this.body] : []), ...T.loose.map(v => v.loose).filter(b => b.speed > 1.5 && !b.below), ...this.chase.units.map(u => u.body).filter(b => b.speed > 1.5)]); T.eye = this.on ? this.body : null;
   }
   /** In a race there is only the road: nobody walks about until it is over. Afterwards people come back from round the corners. */
   hush(on) { if (on === !!this.hushed) return; this.hushed = on; const P = this.traffic.people; P.clear(); P.hush = on; P.soft = P.t + 14; }
@@ -280,7 +292,7 @@ export class Drive {
   keepOut() { const c = this.mine, p = this.bike.pos, x = p.x - c.x, z = p.z - c.z; if (this.foot.away || bird.on || Math.abs(x) > 4 || Math.abs(z) > 4) return; const u = x * c.fx + z * c.fz, v = z * c.fx - x * c.fz, r = this.foot.active ? .3 : .45, a = c.hl + r - Math.abs(u), b = c.hw + r - Math.abs(v); if (a <= 0 || b <= 0) return; const k = a < b ? [Math.sign(u) * a, 0] : [0, Math.sign(v) * b]; p.x += k[0] * c.fx - k[1] * c.fz; p.z += k[0] * c.fz + k[1] * c.fx; if (!this.foot.active && Math.abs(this.bike.v) > 2) this.bike.v *= .3; }
 
   watch(cam, dt, I) {
-    const B = this.bike; if (!I.looking) { const k = Math.exp(-dt * 3.2); B.look *= k; B.camPitch *= k; } this.looks.seat(this.view.inside); this.looks.pose(dt, this.body, { brake: this.brake, night: Math.max(U.uNight.value, this.lit > 0 ? 1.4 : 0) });
+    const B = this.bike; if (!I.looking) { const k = Math.exp(-dt * 3.2); B.look *= k; B.camPitch *= k; } this.looks.seat(this.view.inside); this.looks.pose(dt, this.body, { brake: this.brake, night: Math.max(U.uNight.value, this.lit > 0 ? 1.4 : 0, this.streets.tunnels.dark) });
     const real = dt / this.boost.pace; this.back = Math.max(0, this.back - real); this.view.put(cam, this.boost.pace < 1 ? real : dt, this.body, this.looks.root, { look: B.look, tip: B.camPitch, held: I.looking }, I.back || this.back > 0); if (this.boost.look > .01 || this.boost.on) this.view.rush(cam, this.boost);
     this.shots.film(cam, dt);
     stepCabin(this, dt); this.boost.grade(real); const c = this.body, d = c.damage, E = this.motor.engine; this.hud.dash.draw(real, { spec: c.spec, kmh: Math.round(Math.abs(c.v) * 3.6), rev: E.share || 0, gear: E.name || 'P', boost: this.boost.gas, boosting: this.boost.on, focus: this.boost.focus, focused: this.boost.slow, wear: d?.wear || 0, flat: !!d?.flat });

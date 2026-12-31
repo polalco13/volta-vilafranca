@@ -1,0 +1,133 @@
+{
+ "sources": {
+  "22a": {
+   "file": "p22/Passeig_de_Gràcia_22.jpg",
+   "title": "Passeig de Gràcia 22.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3APasseig_de_Gr%C3%A0cia_22.jpg",
+   "date": "2016-11-03",
+   "author": "Xavier Badia Castellà",
+   "licence": "CC BY-SA 3.0",
+   "camera": {
+    "s": 72.28,
+    "t": 11.37,
+    "above_sea": 27.39,
+    "bearing": 48.1,
+    "pitch": 4.6,
+    "fov": 32.6
+   }
+  },
+  "22b": {
+   "url": "https://mangofashiongroup.com (Kids Lab, Passeig de Gràcia)",
+   "date": "2023-03-22",
+   "licence": "press photograph; looked at, not copied"
+  },
+  "24b": {
+   "url": "https://www.poblesdecatalunya.cat (Casa Pere Llibre)",
+   "date": "2021 and 2022",
+   "author": "Albert Esteves",
+   "licence": "not stated; looked at, not copied"
+  }
+ },
+ "plot": {
+  "name": "Passeig de Gràcia 22",
+  "model": "src/models/passeig_gracia_22.js",
+  "shop": "src/stores/mangokids.js",
+  "facts": [
+   {
+    "what": "three bays; floors at 5.44, 9.96, 13.88 and 17.68 m; cornice at 21.99 m; two iron balconies in the lower storeys, 0.75 and 0.62 m deep",
+    "grade": "B",
+    "sources": [
+     "22a",
+     "cad",
+     "lidar"
+    ]
+   },
+   {
+    "what": "joints of the ground floor end at the edges of the four piers",
+    "grade": "A",
+    "sources": [
+     "22a"
+    ]
+   },
+   {
+    "what": "storey added behind the parapet, top at 28.9 m, lattice parapet",
+    "grade": "B",
+    "sources": [
+     "24b",
+     "lidar"
+    ]
+   },
+   {
+    "what": "Mango Kids in 2024",
+    "grade": "B",
+    "sources": [
+     "22b"
+    ]
+   },
+   {
+    "what": "letters over the shop",
+    "grade": "C",
+    "sources": [
+     "22a"
+    ],
+    "note": "form of 2016; no photograph of the front after the refit of March 2023"
+   },
+   {
+    "what": "room as refitted in 2023",
+    "grade": "A",
+    "sources": [
+     "22b"
+    ]
+   }
+  ],
+  "front": [
+   67.29,
+   75.54
+  ],
+  "width": 8.25,
+  "pavement_above_sea": 23.701,
+  "roof": [
+   {
+    "what": "front terrace at 21.15 m, roofs at 28, 29 and 27.05 m, two light wells",
+    "grade": "A",
+    "sources": [
+     "ortho",
+     "lidar"
+    ]
+   },
+   {
+    "what": "green awning, white parasol, seats, white railing",
+    "grade": "B",
+    "sources": [
+     "ortho24",
+     "ortho25"
+    ],
+    "note": "heights of awning and parasol inferred"
+   },
+   {
+    "what": "four units, white boxes",
+    "grade": "A",
+    "sources": [
+     "ortho",
+     "ortho24"
+    ]
+   },
+   {
+    "what": "floors of the light wells",
+    "grade": "C",
+    "sources": [
+     "lidar"
+    ],
+    "note": "few points"
+   },
+   {
+    "what": "parapets, thin railings, antennas and the look of the walls between the roofs",
+    "grade": "C",
+    "sources": [
+     "ortho"
+    ],
+    "note": "their run is read from shadows on the orthophotograph; heights of 0.3 to 1 m, profiles and colours of the walls are inferred"
+   }
+  ]
+ }
+}

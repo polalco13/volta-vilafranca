@@ -1,0 +1,85 @@
+{
+  "via2": {
+    "photo": "cm-Estació_les_Tres_Torres_octubre_2023.jpg",
+    "p": [
+      -6.1,
+      1.6,
+      26
+    ],
+    "yaw": 14,
+    "pitch": 2,
+    "f": 22
+  },
+  "sarria": {
+    "photo": "fgc-P160629012.jpg",
+    "p": [
+      -6.2,
+      1.6,
+      -8
+    ],
+    "yaw": 14,
+    "pitch": 1,
+    "f": 20
+  },
+  "gates": {
+    "photo": "fgc-P160629017.jpg",
+    "p": [
+      -5.6,
+      1.6,
+      -9
+    ],
+    "yaw": 190,
+    "pitch": 2,
+    "f": 20
+  },
+  "columns": {
+    "photo": "fgc-P160330002.jpg",
+    "p": [
+      5.5,
+      1.6,
+      10
+    ],
+    "yaw": -58,
+    "pitch": 3,
+    "f": 20
+  },
+  "nave": {
+    "photo": "fgc-P160629007.jpg",
+    "zone": "h0",
+    "along": true,
+    "p": [
+      -10.4,
+      1.6,
+      -3
+    ],
+    "yaw": 9,
+    "pitch": 1,
+    "f": 20
+  },
+  "row": {
+    "photo": "fgc-P160629011.jpg",
+    "zone": "h0",
+    "along": true,
+    "p": [
+      -9.7,
+      1.6,
+      -1.8
+    ],
+    "yaw": 164,
+    "pitch": 1,
+    "f": 20
+  },
+  "north": {
+    "photo": "fgc-P101014042.jpg",
+    "zone": "h1",
+    "along": true,
+    "p": [
+      10,
+      1.6,
+      19.2
+    ],
+    "yaw": -3,
+    "pitch": 1,
+    "f": 20
+  }
+}

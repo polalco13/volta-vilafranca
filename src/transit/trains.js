@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { on } from '../play/bus.js';
 import { H } from '../land.js'; import { now } from './clock.js'; import { net, T, runs, place, path } from './timetable.js';
 import { ON } from './stock/facts.js'; import { shapes, Train, seriesOf } from './stock/index.js'; import { Floors } from './floor.js'; import { Tunnels, halfOf } from './tunnel.js'; import { Country } from './country.js';
-import { survey } from './kit/platform.js'; import { breath } from './kit/breath.js'; import { Ride } from './ride.js'; import { Aboard } from './aboard.js';
+import { survey } from './kit/platform.js'; import { breath } from './kit/breath.js'; import { Ride } from './ride.js'; import { Aboard } from './aboard.js'; import { Driver } from './drive/index.js';
 const SIGHT = 420, CLOSE = 150, soft = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** What one walks on in a car, in its own frame: the floor, benches, both ends. */
 export function carFloor(F, S, kind) {
@@ -20,6 +20,7 @@ export class Trains {
     const [first, line] = BCN ? ['9000', 'L4'] : ['465', 'R4']; await shapes(first); await new Promise(r => setTimeout(r, 60));
     this.pool.push(await this.make(first, T.lines.find(l => l.id === line)));
     new Ride(this);
+    this.driver = new Driver(this);
     on('ridealong', run => {
       if (run.pattern.bus) return;
       const series = seriesOf(run.line.id, run.id);
@@ -33,7 +34,7 @@ export class Trains {
     const s = seriesOf(run.line.id, run.id), k = this.pool.findIndex(t => t.series === s && t.lineId === run.line.id); if (k >= 0) return this.pool.splice(k, 1)[0]; if (!this.wait) this.wait = this.make(s, run.line).then(t => { this.recycle(t); this.wait = null; }, e => { console.error('train', e); this.wait = null; }); return null; }
   /** Which side of the train the platform is on: away from the other track, but between the two at an island. */
   side(run, stop = run.stop) { return stop ? this.sideOf(run.pattern.way, stop) : 1; }
-  sideOf(way, stop) { const key = way + ' ' + stop.id; let s = this.sides.get(key); if (s !== undefined) return s; s = 1; const st = stop.station; for (const S of this.below.here) if (S.id === st) { for (const p of S.facts.parts || []) { const V = survey(st, p), q = V?.all.find(q => q.i === way); if (!q || p.pair && Math.min(Math.abs(q.side), Math.abs(q.side - (V.B?.side ?? 0))) > 1) continue; /* another island's track */ const o = Math.abs(q.side) < 1 ? V.B : V.A, right = o ? Math.sign((o.x - q.x) * Math.cos(q.yaw) + (o.z - q.z) * Math.sin(q.yaw)) : -1; s = p.layout === 'island' ? right || 1 : -right || 1; if (p.layout === 'both') s = 2; /* out on one side, in on the other */ if (p.layout === 'stacked') s = p.sides?.[Math.abs(q.rail - V.A.rail) < 1.5 ? 0 : 1] ?? 1; /* one floor over the other, both beside the same well */ } this.sides.set(key, s); } return s; }
+  sideOf(way, stop) { const key = way + ' ' + stop.id; let s = this.sides.get(key); if (s !== undefined) return s; s = 1; const st = stop.station; for (const S of this.below.here) if (S.id === st) { for (const p of S.facts.parts || []) { const V = survey(st, p), q = V?.all.find(q => q.i === way); if (!q || p.pair && Math.min(Math.abs(q.side), Math.abs(q.side - (V.B?.side ?? 0))) > 1) continue; /* another island's track */ const o = Math.abs(q.side) < 1 ? V.B : V.A, right = o ? Math.sign((o.x - q.x) * Math.cos(q.yaw) + (o.z - q.z) * Math.sin(q.yaw)) : -1; s = /^(island|inner)$/.test(p.layout) ? right || 1 : -right || 1; if (p.layout === 'both') s = 2; /* out on one side, in on the other */ if (p.sides && p.layout !== 'stacked') s = p.sides[Math.abs(q.side) < 1 ? 0 : 1]; /* where the platforms do not lie as usual */ if (p.layout === 'single' && !V.B && p.side) s = q.back ? -p.side : p.side; /* one track, one platform: the facts say on which hand */ if (p.layout === 'stacked') s = p.sides?.[Math.abs(q.rail - V.A.rail) < 1.5 ? 0 : 1] ?? 1; /* one floor over the other, both beside the same well */ if (p.layout === 'single' && p.side && Math.abs(q.side) < 1) s = q.back ? -p.side : p.side; } this.sides.set(key, s); } return s; }
   /** Before she moves: every train to its place, so that she stands still in hers. */
   update(dt) {
     if (!this.ready) return;
@@ -42,13 +43,13 @@ export class Trains {
       if (this.clock) this.clear();
       return;
     }
-    const p = F.pos, c = this.clock = now();
+    this.driver.step(dt); const p = F.pos, c = this.clock = now();
     this.rail.near.x = p.x; this.rail.near.z = p.z; const L = this.list = runs(c, this.rail).filter(r => ON[r.line.id]), mine = this.ride?.run;
     if (mine && !L.includes(mine)) { const r = runs(c, q => q.id === mine.id)[0]; if (r) L.push(r); } // after a jump of the clock hers is far off, and she with it
     if ((this.t += dt) > .4) { this.t = 0; this.tunnels.follow(p.x, p.z, F.deep ? F.y : H(p.x, p.z)); this.country.follow(p.x, p.z, F.deep ? F.y : H(p.x, p.z), mine); }
     const seen = new Set(), lights = []; for (const r of L) { const o = place(r, 0, r.nose ||= {}), d = Math.hypot(o.x - p.x, o.z - p.z); let v = this.views.get(r.id); if (!v) { v = this.get(r); if (!v) continue; v.run = r; this.views.set(r.id, v); W.scene.add(v.group); v.told = null; } seen.add(r.id); v.run = r; v.d = d; this.lay(v, r, c); const b = place(r, v.length, v.tail ||= {}); lights.push({ d, x: o.x, z: o.z, y: o.y, bx: b.x, bz: b.z }); }
     for (const [id, v] of this.views) if (!seen.has(id)) this.remove(id, v);
-    lights.sort((a, b) => a.d - b.d); this.tunnels.light(lights); this.pass(); this.ride?.update(dt); this.people?.update(dt);
+    lights.sort((a, b) => a.d - b.d); this.tunnels.light(lights); this.pass(); this.driver.place(dt); this.ride?.update(dt); this.people?.update(dt);
   }
   frame(dt, camera) { this.country.frame(); }
   /** A platform and a train that comes in at a chosen second, for the film. */
@@ -56,7 +57,7 @@ export class Trains {
   lay(v, r, c) {
     const F = this.G.foot, at = r.pattern.at, L = v.length, stop = r.stop, left = r.leaves ? r.leaves - c.s : 99, closing = stop && r.open > 0 && left < 3.2, side = v.side = stop ? this.side(r) : v.side || 1, lamp = closing && (c.s * 3 % 1) < .55 ? 1 : 0;
     const hs = v.hs !== r.pattern.id ? (v.hs = r.pattern.id, v.half = null) : 0; if (!v.half || v.half.some(q => q === null)) v.half = r.pattern.stops.map(s => s.station ? halfOf(s, [r.line.id]) : 45); const air = b => { const m = r.m - b; let k = 0; for (let i = Math.max(0, r.i - 1); i < Math.min(at.length, r.i + 3); i++) { const h = v.half[i] ?? 45; if (h) k = Math.max(k, 1 - soft(h - 3, h + 5, Math.abs(m - (at[i] - L / 2)))); } return k; };
-    v.set((b, o) => place(r, b, o), { open: r.open, side, lamp, below: 1 - this.country.open(path(r.pattern), r.m - L / 2), air, sway: r.v > .05 ? r : null, beat: r.open > .9 ? 1 : 0 }); const near = v.d < CLOSE + L; v.detail(near);
+    v.set((b, o) => place(r, b, o), { open: r.open, side, lamp, below: 1 - this.country.open(path(r.pattern), r.m - L / 2), air, sway: r.v > .05 ? r : null, beat: r.open > .9 ? 1 : 0, manned: this.driver.is(r) ? 1 : 0 }); const near = v.d < CLOSE + L; v.detail(near);
     if (near) { const i = stop ? r.i : Math.min(r.i + 1, at.length - 1), beat = !stop && c.s % 1 < .5, m = Math.floor(c.s / 60); v.tell({ stops: r.pattern.stops.map(s => T.stations.get(s.station)?.name || s.name), i, at: !!stop, beat, to: r.to, number: String(400 + (r.start / 7 | 0) % 60 + (r.dir ? 1 : 0)), clock: `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`, side: this.side(r, r.pattern.stops[i]) }); }
     v.cars.forEach((q, i) => { const k = v.carriers[i], e = k.matrix; e.copy(q.M); const f = v.F.floor; e.elements[12] += q.y.x * f; e.elements[13] += q.y.y * f; e.elements[14] += q.y.z * f; const s = q.turned ? -side : side; for (const d of k.doors) d.open = side === 2 || d.side === s ? r.open : 0; if (v.d < 200) F.cars.add(k); else if (F.car !== k) F.cars.delete(k); });
   }

@@ -1,0 +1,6 @@
+{ "1": { "part": 0, "p": [-5.4, 1.62, 8.6], "yaw": 4, "pitch": 1, "f": 26, "photo": "Maria_Cristina_station_westbound_platform.jpg" },
+  "2": { "part": 0, "p": [-5.1, 1.62, 27], "yaw": -12, "pitch": -4, "f": 26, "photo": "Maria_Cristina_station__51971597528_.jpg" },
+  "3": { "part": 0, "p": [-5.1, 1.62, 45], "yaw": 6, "pitch": 0, "f": 26, "photo": "Maria_Cristina_Metro_L3.jpg" },
+  "4": { "part": 0, "p": [-4.6, 1.5, 33], "yaw": -90, "pitch": 4, "f": 34, "photo": "P050511073.jpg" },
+  "5": { "zone": "h0", "p": [2.2, 7.2, -1.5], "yaw": -30, "pitch": 4, "f": 26, "photo": "P050511048.jpg" },
+  "6": { "part": 0, "p": [-8.4, 1.5, 6], "yaw": -8, "pitch": 14, "f": 24, "photo": "P050511050.jpg" } }

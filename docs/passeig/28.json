@@ -1,0 +1,304 @@
+{
+ "sources": {
+  "28a": {
+   "file": "p28/034_Edifici_al_pg._de_Gràcia_28_Barcelona_balcó.jpg",
+   "title": "034 Edifici al pg. de Gràcia, 28 (Barcelona), balcó.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3A034_Edifici_al_pg._de_Gr%C3%A0cia%2C_28_%28Barcelona%29%2C_balc%C3%B3.jpg",
+   "date": "2016-01-01 17:25:20",
+   "author": "Enric",
+   "licence": "CC BY-SA 4.0",
+   "camera": {
+    "s": 106.76,
+    "t": 16.52,
+    "above_sea": 25.61,
+    "bearing": 46.0,
+    "pitch": 7.5,
+    "fov": 23.8
+   },
+   "note": "First floor, seen square on. The picture was straightened by its author, so heights read from it were set by the LiDAR."
+  },
+  "28b": {
+   "file": "p28/035_Edifici_al_pg._de_Gràcia_28_Barcelona_portal.jpg",
+   "title": "035 Edifici al pg. de Gràcia, 28 (Barcelona), portal.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3A035_Edifici_al_pg._de_Gr%C3%A0cia%2C_28_%28Barcelona%29%2C_portal.jpg",
+   "date": "2016-01-01 17:25:50",
+   "author": "Enric",
+   "licence": "CC BY-SA 4.0",
+   "camera": {
+    "s": 112.72,
+    "t": 20.79,
+    "above_sea": 26.43,
+    "bearing": 47.3,
+    "pitch": 0.9,
+    "fov": 29.2
+   }
+  },
+  "28c": {
+   "file": "cadastre/0526619.jpg",
+   "url": "https://ovc.catastro.meh.es (front photograph of plot 0526619)",
+   "date": "about 2015",
+   "licence": "Dirección General del Catastro",
+   "camera": {
+    "s": 112.66,
+    "t": 17.0,
+    "above_sea": 27.13,
+    "bearing": 62.64,
+    "pitch": 27.58,
+    "fov": 90.86
+   }
+  },
+  "26c": {
+   "file": "recent/Casa_Antoni_i_Marc_Rocamora.jpg",
+   "title": "Casa Antoni i Marc Rocamora.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3ACasa_Antoni_i_Marc_Rocamora.jpg",
+   "date": "2024-09-29",
+   "author": "Pere prlpz",
+   "licence": "CC BY-SA 3.0",
+   "camera": {
+    "s": 94.39,
+    "t": 22.69,
+    "above_sea": 26.17,
+    "bearing": 47.1,
+    "pitch": 31.6,
+    "fov": 99.8
+   }
+  },
+  "26d": {
+   "file": "recent/Casa_Antoni_i_Marc_Rocamora_-_Passeig_de_Gràcia_26_-_20240929_175245.jpg",
+   "title": "Casa Antoni i Marc Rocamora - Passeig de Gràcia 26 - 20240929 175245.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3ACasa_Antoni_i_Marc_Rocamora_-_Passeig_de_Gr%C3%A0cia_26_-_20240929_175245.jpg",
+   "date": "2024-09-29 17:52:45",
+   "author": "Pere López Brosa",
+   "licence": "CC BY-SA 4.0"
+  },
+  "28d": {
+   "file": "recent/180_Passeig_de_Gràcia_Barcelona_Sant_Jordi_2025_banc_fanal_i_parada_d_Abacus.jpg",
+   "title": "180 Passeig de Gràcia (Barcelona), Sant Jordi 2025, banc fanal i parada d'Abacus.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3A180_Passeig_de_Gr%C3%A0cia_%28Barcelona%29%2C_Sant_Jordi_2025%2C_banc_fanal_i_parada_d%27Abacus.jpg",
+   "date": "2025-04-23 19:00:26",
+   "author": "Enric",
+   "licence": "CC BY-SA 4.0",
+   "note": "Taken beside the bench-lamp at s 126.9; shows gable, parapets and attic. Kept aside until the house was built, then used for the crown."
+  },
+  "28e": {
+   "url": "https://www.mapillary.com",
+   "ids": [
+    "1111105432707448"
+   ],
+   "date": "2017-03-14",
+   "author": "ccossio",
+   "licence": "CC BY-SA 4.0"
+  },
+  "28f": {
+   "url": "https://restaurantguru.com/Five-Guys-Barcelona-4",
+   "date": "2022 to 2024",
+   "licence": "visitors’ photographs; looked at, not copied",
+   "note": "Shop front, awnings, banner, rooms, terrace, and one whole view of the house in winter."
+  },
+  "28g": {
+   "url": "https://www.alamy.com (video 3D94B88)",
+   "date": "2025-08-17",
+   "author": "klaatu11 / DepositPhotos",
+   "licence": "all rights reserved; preview looked at, not copied"
+  },
+  "28h": {
+   "url": "https://metropoliabierta.elespanol.com/economia/20220401/five-guys-abre-el-de-abril-en-paseo-gracia/661683966_0.html",
+   "date": "2022-04-01",
+   "licence": "text"
+  }
+ },
+ "plot": {
+  "name": "Passeig de Gràcia 28",
+  "model": "src/models/passeig_gracia_28.js",
+  "shop": "src/stores/fiveguys.js",
+  "terrace": "src/models/terrassa_gracia_28.js",
+  "facts": [
+   {
+    "what": "three bays: side windows 5.58 m from the middle, arches 1.61 m apart between them; middle part 7.1 m wide",
+    "grade": "B",
+    "sources": [
+     "28a",
+     "28b",
+     "28c",
+     "26c"
+    ]
+   },
+   {
+    "what": "floors at 5.53, 10.08, 14.04 and 17.84 m; top of the cornice 22.17 m; gable 24.05 m; terrace 21.3 m; attic 3.05 m back, up to 29.2 m",
+    "grade": "B",
+    "sources": [
+     "lidar",
+     "28c",
+     "26c"
+    ]
+   },
+   {
+    "what": "two portals under a basket arch 3.05 m wide with 40 and more dentils, courses of 0.41 m, dentilled band at 3.04 to 3.34 m",
+    "grade": "B",
+    "sources": [
+     "28b",
+     "28c"
+    ]
+   },
+   {
+    "what": "varnished double door, ten iron bars in each leaf, fan of 24 lancets, number 28, no-parking plate",
+    "grade": "A",
+    "sources": [
+     "28b"
+    ],
+    "note": "behind it a closed roller shutter, black below its pale box, as on 1 January 2016; about 2015 it stood open on a dark passage"
+   },
+   {
+    "what": "three arches on square pillars with incised hexagons on the ground floor",
+    "grade": "A",
+    "sources": [
+     "28b",
+     "28f",
+     "28g"
+    ]
+   },
+   {
+    "what": "first floor: four columns, egg moulding, lattice panels with three-lobed leaves, the year 1861 in the right spandrel, studded window frames",
+    "grade": "A",
+    "sources": [
+     "28a",
+     "26d"
+    ],
+    "note": "pattern and ground of the panels are of one stone"
+   },
+   {
+    "what": "railings: long loops 0.1425 m apart tied at two heights on the middle balconies, cast bars with little wheels on the side ones",
+    "grade": "A",
+    "sources": [
+     "28a",
+     "26d"
+    ]
+   },
+   {
+    "what": "second floor: panels beside the arches",
+    "grade": "C",
+    "sources": [
+     "28a",
+     "28c"
+    ],
+    "note": "only their feet are seen"
+   },
+   {
+    "what": "third and fourth floor, fluted bands, shells between consoles, cornice",
+    "grade": "A",
+    "sources": [
+     "26c",
+     "26d"
+    ]
+   },
+   {
+    "what": "gable with quatrefoil medallion, palmette and leaves; slots 3-5-3 in both parapets; five attic windows",
+    "grade": "A",
+    "sources": [
+     "28d",
+     "28e"
+    ]
+   },
+   {
+    "what": "ornament in the left spandrel; lower storey of the attic; back of the house",
+    "grade": "C",
+    "sources": [
+     "28a",
+     "lidar"
+    ]
+   },
+   {
+    "what": "Five Guys in the right portal and the third arch since 6 April 2022: lit letters, red awnings, banner, black glazing",
+    "grade": "A",
+    "sources": [
+     "28f",
+     "28g",
+     "28h",
+     "26d"
+    ],
+    "note": "the name stands whole above the awning, 2.95 to 3.3 m; the awnings come out of the openings and are narrower than the arches; amber lamps light the stone under both arches; sizes read by eye, about 0.1 m"
+   },
+   {
+    "what": "restaurant room: chequered counter, sacks of potatoes behind the glass, lamps, tables",
+    "grade": "A",
+    "sources": [
+     "28f"
+    ],
+    "note": "their places in the room are inferred"
+   },
+   {
+    "what": "terrace: red cloth roofs on black posts, s 98.5 to 108.5, t 21.5 to 25.8, trolley, folding board, planters",
+    "grade": "B",
+    "sources": [
+     "ortho24",
+     "28f",
+     "28g"
+    ],
+    "note": "it follows the fall of the pavement, 1.65 cm in a metre; two names on the road side of each planter, as seen at night"
+   },
+   {
+    "what": "number and places of the tables",
+    "grade": "C",
+    "sources": [
+     "28f"
+    ]
+   },
+   {
+    "what": "what the green card in the first fan light says",
+    "grade": "D",
+    "sources": [
+     "28g"
+    ]
+   }
+  ],
+  "front": [
+   99.73,
+   115.19
+  ],
+  "width": 15.46,
+  "pavement_above_sea": 24.368,
+  "roof": [
+   {
+    "what": "gravel roof at 28.1 m, red floor at 31.25 m, large ducts up to 33.1 m",
+    "grade": "A",
+    "sources": [
+     "ortho",
+     "lidar"
+    ]
+   },
+   {
+    "what": "silver duct, unit with six fans, skylights, screen",
+    "grade": "B",
+    "sources": [
+     "ortho",
+     "ortho24",
+     "lidar"
+    ]
+   },
+   {
+    "what": "pipes and racks",
+    "grade": "C",
+    "sources": [
+     "ortho"
+    ],
+    "note": "simplified"
+   },
+   {
+    "what": "two small dishes at the back",
+    "grade": "C",
+    "sources": [
+     "ortho24"
+    ],
+    "note": "the large dish of 2020 is gone"
+   },
+   {
+    "what": "parapets, thin railings, antennas and the look of the walls between the roofs",
+    "grade": "C",
+    "sources": [
+     "ortho"
+    ],
+    "note": "their run is read from shadows on the orthophotograph; heights of 0.3 to 1 m, profiles and colours of the walls are inferred"
+   }
+  ]
+ }
+}

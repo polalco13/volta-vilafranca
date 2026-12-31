@@ -1,0 +1,45 @@
+{
+ "landing": {
+  "photo": "P190124014.jpg",
+  "walk": 3,
+  "s": 3,
+  "back": true,
+  "f": 22
+ },
+ "stairs": {
+  "photo": "P180803029.jpg",
+  "part": 0,
+  "p": [
+   0,
+   1.6,
+   -30
+  ],
+  "yaw": 0,
+  "pitch": 2,
+  "f": 24
+ },
+ "spread": {
+  "photo": "P180803015.jpg",
+  "walk": 3,
+  "s": 0,
+  "back": true,
+  "f": 20
+ },
+ "hall": {
+  "photo": "P180803024.jpg",
+  "hall": "h1",
+  "f": 20,
+  "far": 6
+ },
+ "platform": {
+  "photo": "cm-FGC_UT115_01_L6_Estacio_de_Sarria.jpg",
+  "part": 0,
+  "p": [
+   3.5,
+   1.6,
+   20
+  ],
+  "yaw": -4,
+  "f": 26
+ }
+}

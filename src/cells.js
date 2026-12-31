@@ -5,6 +5,8 @@
 // in the same frame in which the horizon takes its boxes away.
 import * as THREE from 'three';
 import { packOf } from './data.js';
+import { kind, HEIGHT_KIND } from './land.js';
+import { carve } from './tunnel/cut.js';
 import { CELL, cellOf } from './pack.js';
 import { READY, SPAN, PATCH, COVER_AND_READY, cover, slot } from './outline.js';
 
@@ -65,7 +67,7 @@ export class Cells {
   next() { if (this.steady && [...this.live.values()].some(c => c.state === 'asked')) return null; /* for the bake: always in the same order, whatever comes first over the wire */ let b = null; for (const c of this.live.values()) if (c.state === 'here' && (!b || this.far(c) < this.far(b))) b = c; const old = b ? this.leaving.findIndex(c => c.key === b.key) : -1; if (old >= 0) return this.drop(this.leaving.splice(old, 1)[0]); if (b && this.leaving.length < 12) return this.build(b); const c = this.leaving.shift(); return c ? this.drop(c) : b ? this.build(b) : null; }
   *run(c, gen, name) { for (;;) { const t = performance.now(); this.s.own = c; let r; try { r = gen.next(); } catch (e) { console.error(`cells: ${name} in ${c.key}: ${e.stack || e}`); return; /* the rest of the cell still stands */ } finally { this.s.own = null; } const ms = performance.now() - t; if (!this.quick && ms > this.stats.worst) { this.stats.worst = ms; this.stats.worstIn = name; } if (this.times) this.times[name] = (this.times[name] || 0) + ms; if (r.done) return; yield r.value; } }
   *build(c) {
-    c.state = 'building'; const g = c.group = new THREE.Group(); g.name = 'cell ' + c.key; g.visible = false; g.matrixAutoUpdate = false; g.updateMatrixWorld = still; this.scene.add(g); c.put = o => { o.matrixAutoUpdate = false; o.updateMatrix(); o.matrixWorld.copy(o.matrix); o.matrixWorldNeedsUpdate = false; c.meshes.push(o); this.seen?.know(o); if (this.quick) g.add(o); else { c.wait++; this.fresh.push([o, c]); } return o; };
+    c.state = 'building'; const g = c.group = new THREE.Group(); g.name = 'cell ' + c.key; g.visible = false; g.matrixAutoUpdate = false; g.updateMatrixWorld = still; this.scene.add(g); c.put = o => { if (kind(o.material) === HEIGHT_KIND.each && !o.isInstancedMesh) carve(o.geometry, o.position.x, o.position.z); o.matrixAutoUpdate = false; o.updateMatrix(); o.matrixWorld.copy(o.matrix); o.matrixWorldNeedsUpdate = false; c.meshes.push(o); this.seen?.know(o); if (this.quick) g.add(o); else { c.wait++; this.fresh.push([o, c]); } return o; };
     for (const p of this.parts) { c.begun.push(p); yield* this.run(c, p.part.add(c), p.name); if (c.over) return; yield; } while (c.wait) { yield 'wait'; if (c.over) return; } this.show(c);
   }
   show(c) { c.group.visible = true; c.state = 'ready'; this.seen?.stand(c); READY[slot(c.cx, c.cz)] = 255; cover(c.cx, c.cz, c.ground); MASK.value.needsUpdate = GROUND.value.needsUpdate = true; this.stats.built++; for (const p of this.parts) p.part.shown?.(c); this.onchange?.(c, true); }

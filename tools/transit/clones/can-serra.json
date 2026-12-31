@@ -1,0 +1,52 @@
+{
+ "1": {
+  "part": 0,
+  "p": [
+   5.0,
+   1.6,
+   34
+  ],
+  "yaw": -14,
+  "pitch": 6,
+  "f": 23,
+  "photo": "C_Estaci-de-Can-Serra-01-2018_2018.jpg"
+ },
+ "2": {
+  "part": 0,
+  "p": [
+   5.0,
+   1.6,
+   2
+  ],
+  "yaw": -90,
+  "pitch": 2,
+  "f": 26,
+  "photo": "C_Estaci-de-Can-Serra_2012.jpg"
+ },
+ "h1": {
+  "hall": "h1",
+  "f": 20,
+  "far": 4,
+  "photo": "P4250092.jpg"
+ },
+ "h0": {
+  "hall": "h1",
+  "f": 20,
+  "far": 1.8,
+  "back": true,
+  "photo": "P4250093.jpg"
+ },
+ "k": {
+  "zone": "k0",
+  "along": true,
+  "p": [
+   0,
+   7,
+   82
+  ],
+  "yaw": 0,
+  "pitch": 0,
+  "f": 22,
+  "photo": "P4250094.jpg"
+ }
+}

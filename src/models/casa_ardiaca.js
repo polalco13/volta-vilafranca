@@ -125,7 +125,7 @@ function stained(k) {
   m.onBeforeCompile = (s, r) => { was?.call(base, s, r); s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', `vec2 zg = wallUv() * vec2(7.2, 5.4); float dg = kh(vec3(floor(zg), 5.)), hg = kh(vec3(floor(zg * vec2(.5, .34)), 9.)); vec2 eg = abs(fract(zg) - .5); float lead = smoothstep(.5, .4, max(eg.x, eg.y)), seen = clamp(1.4 - fwidth(zg.x) * 1.6, 0., 1.), church = step(vColor.r, vColor.b);
 diffuseColor.rgb *= mix(1., (.72 + .6 * dg) * mix(.35, 1., lead), seen);
 #include <emissivemap_fragment>
-{ vec3 c = hg < .34 ? vec3(.09, .2, .75) : hg < .58 ? vec3(.8, .09, .06) : hg < .78 ? vec3(.95, .6, .14) : hg < .9 ? vec3(.12, .5, .2) : vec3(.9, .82, .62); c = mix(vec3(.42, .3, .27), c, seen) * (.45 + .8 * dg) * mix(1., lead, seen); totalEmissiveRadiance += mix(vec3(1., .66, .33) * (.012 + .3 * step(.76, kh(floor(kP / vec3(2.9, 3.4, 2.9)) + 3.))), mix(vec3(dot(c, vec3(.33))) * vec3(1.2, 1., .8), c, .75) * .3, church) * uNight; }`); };
+{ vec3 c = hg < .34 ? vec3(.09, .2, .75) : hg < .58 ? vec3(.8, .09, .06) : hg < .78 ? vec3(.95, .6, .14) : hg < .9 ? vec3(.12, .5, .2) : vec3(.9, .82, .62); c = mix(vec3(.42, .3, .27), c, seen) * (.45 + .8 * dg) * mix(1., lead, seen); vec3 rc = floor(kP / vec3(2.9, 3.4, 2.9)); totalEmissiveRadiance += mix(vec3(1., .66, .33) * (.012 + .3 * inUse(kUse, rc.y, kh(vec3(rc.x, 1., rc.z)), kh(rc + 3.))), mix(vec3(dot(c, vec3(.33))) * vec3(1.2, 1., .8), c, .75) * .3 * inNave(kUse), church) * uNight; }`); };
   m.customProgramCacheKey = () => 'stained-glass'; m.name = 'stained-glass'; return m;
 }
 

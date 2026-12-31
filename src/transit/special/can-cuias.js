@@ -1,0 +1,45 @@
+import { platform, front, beam, lifts, sky, BLACK, L11, LETTERS } from './clones/l11.js';
+import { Hall, passage, flights, long, Way, finish, rail } from './clones/hall.js';
+
+const TRACK2 = -3.8, EMPTY = [-9.74, -5.24], LOW = 8, HIGH = 17, END = 20, CAVE = 24;
+
+/** Both halls lie on the slope behind the buffers, each level with its own street: the lower one up a stair, the upper one by lift. */
+export async function halls(K, S) {
+  const F = S.floors, P = S.parts[0], mat = (kind, color, o) => finish(S, kind, color, o), granite = S.finishes.add(BLACK), slats = S.finishes.add({ kind: 'metal', sheet: 2, color: '#9da19f', joint: '#1b1c1d', size: [900, 20], gap: .9, gloss: .9 }), grey = S.finishes.add({ kind: 'stone', color: '#a29f97', joint: '#7d7a73', size: [60, 30], gap: .15, gloss: .5 }), white = S.finishes.add({ kind: 'tile', color: '#e6e4de', joint: '#a5a29b', size: [20, 8], gap: .4, gloss: .8, bond: true }), plaster = mat('paint', '#cfcdc6', { gloss: .2 }), brick = [[0, 2.35, white], [2.35, 9, plaster]], tubes = (x0, x1, z0, z1, y = 2.82) => [[x0 + (x1 - x0) * .27, y, z0 + .6, x0 + (x1 - x0) * .27, y, z1 - .6, 1.2], [x0 + (x1 - x0) * .73, y, z0 + .6, x0 + (x1 - x0) * .73, y, z1 - .6, 1.2]], room = [[.05, .05, .05], [.24, .24, .23], [.1, .1, .1]], base = { floor: granite, roof: slats, room, amb: [.055, .055, .053] };
+  const wall = 25.6, L = [6.9, 4.4], stair = 9.4, X = [2.9, 10.6]; P.holes.push({ end: 1, x0: X[0], x1: 5.7 });
+  const lobby = new Hall(K, S, { ...base, zone: 'h0', h: 2.95, rects: [[X[0], END, X[1], wall]], ring: [[X[0], END], [X[1], END], [X[1], wall], [X[0], wall]], gaps: [{ x: 4.3, z: END, w: 1.4, h: 2.4 }, ...L.map(x => ({ x, z: wall, w: .5, h: 2.05 })), { x: stair, z: wall, w: 1.1, h: 2.6 }], wall: brick, tubes: [...tubes(...X, END, wall), [3.1, 2.475, wall - .19, 8.2, 2.475, wall - .19, 1.1]] });
+  front(lobby, 0, wall, Math.PI, [-8.2, -3.1], L.map(x => -x), { signs: [-5.65], sign: L11.out(S, 0) }); lobby.guide([[4.3, END], [4.3, wall - 1.2]]).guide([[4.1, wall - 1.2], [stair, wall - 1.2], [stair, wall]]); await lobby.end();
+  F.link(P.zone, 'h0');
+  const segs = [[.6, 0], ...flights(LOW), [.6, 0]], up = new Way([[stair, wall], [stair, wall + long(segs)]]), z0 = wall + long(segs); passage(S, up, { y: 0, segs, w: 1.1, zone: 'h0s1', h: 2.6, wall: brick, floor: granite, roof: slats, step: '#3a3a3a' }); F.link('h0', 'h0s1'); F.link('h0s1', 'h1');
+  await gatehall(K, S, { ...base, zone: 'h1', y: LOW, wall: brick, street: 'Les Fustes', mat }, { x0: .4, x1: 11, z0, z1: z0 + 12.5, way: stair, gates: z0 + 6.2, tubes });
+  await gatehall(K, S, { ...base, zone: 'h0', y: HIGH, wall: brick, street: 'Circumval·lació', mat }, { x0: .4, x1: 11, z0: wall - 13.5, z1: wall, lifts: L, gates: wall - 6.4, tubes, back: true });
+  lifts(S, L.map(x => [x, wall]), Math.PI, [0, HIGH], 'h0', lobby.light, ['Down to the trains', 'Up to Circumval·lació']); S.floors.in(null);
+}
+
+/** A hall between its gates and glass doors to the street, which stay shut: the town of the game ends before them. back: the street lies towards the platforms. */
+async function gatehall(K, S, o, { x0, x1, z0, z1, way, lifts: L = [], gates, tubes, back = false }) {
+  const { mat } = o, out = back ? z0 : z1, inn = back ? z1 : z0, d = back ? 1 : -1, mid = (x0 + x1) / 2, a = mid - 2.6, b = mid + 2.6, frame = mat('paint', '#3c4042', { gloss: .5 }), pane = mat('plain', '#e9f1f4', { gloss: .3 }), day = { x: mid, y: o.y + 2.9, z: out, w: 9, l: 7 };
+  const hall = new Hall(K, S, { ...o, h: 2.95, rects: [[x0, z0, x1, z1]], ring: [[x0, z0], [x1, z0], [x1, z1], [x0, z1]], gaps: [...(way ? [{ x: way, z: inn, w: 1.1, h: 2.6 }] : []), ...L.map(x => ({ x, z: inn, w: .5, h: 2.05 }))], tubes: [...tubes(x0, x1, z0, z1), ...(L.length ? [[3.1, 2.475, inn - .19, 8.2, 2.475, inn - .19, 1.1]] : [])] }); hall.light.day = day;
+  hall.solid(s => { const z = out + d * .03, n = 4; for (let i = 0; i < n; i++) { const p = a + (b - a) * i / n, q = a + (b - a) * (i + 1) / n, c = [[p, o.y + .1, z], [q, o.y + .1, z], [q, o.y + 2.5, z], [p, o.y + 2.5, z]]; sky(s, d > 0 ? c : [c[1], c[0], c[3], c[2]], pane, [.95 + .05 * (i % 2), 1, 1]); } for (let i = 0; i <= n; i++) { const p = a + (b - a) * i / n; s.box(p - .035, o.y, Math.min(z, z + d * .06), p + .035, o.y + 2.55, Math.max(z, z + d * .06), frame, 'y'); } for (const y of [0, 1.02, 2.5]) s.box(a, o.y + y, Math.min(z, z + d * .06), b, o.y + y + .07, Math.max(z, z + d * .06), frame); });
+  const yaw = back ? 0 : Math.PI, n = 3, lo = 1.5, width = x1 - x0, start = mid + (back ? -1 : 1) * (width / 2 - lo); hall.gates(start, gates, yaw, n, { lo, hi: width - lo - n * .92 }); beam(hall, start, gates, yaw, n); if (back) hall.guide([[mid, out], [mid, inn - 1.1]]).guide([[4.2, inn - 1.1], [7.2, inn - 1.1]]); else hall.guide([[way, inn], [way, gates + 3], [mid, gates + 3], [mid, out]]);
+  hall.machines(back ? x1 : x0, back ? gates - 4.6 : gates + 3.4, back ? -Math.PI / 2 : Math.PI / 2, 2); if (L.length) front(hall, 0, inn, Math.PI, [-8.2, -3.1], L.map(x => -x), { signs: [-5.65], sign: L11.trains(S, 0) });
+  hall.board(L11.out(S, 0, o.street), mid, gates + d * 2.6, yaw, 2.4, .34, 2.45, L11.trains(S, 1)); hall.put(LETTERS.plan(S.sheet, 0), back ? x0 : x1, .8, gates + d * 3.4, 1.1, 1.22, back ? Math.PI / 2 : -Math.PI / 2, .12, '#a9acab');
+  const grey = mat('paint', '#7f8381', { gloss: .35 }); hall.solid(s => { for (const [x, z] of [[x0, inn + d * -2.4], [x1, inn + d * -3.2]]) { const e = x === x0 ? 0 : -.03; s.box(x + e, o.y, z - .5, x + e + .03, o.y + 2.12, z + .5, grey, 'y'); } }); await hall.end();
+}
+
+export function stage(K, S, P, cut) {
+  P.tracks = [TRACK2, 0]; P.strips.push({ x0: EMPTY[0], x1: EMPTY[1], wall: -1, rims: [1] });
+  const steel = S.finishes.add({ kind: 'metal', sheet: 2, color: '#b9bdbb', joint: '#232425', size: [900, 20], gap: .9, gloss: .95 }), white = S.finishes.add({ kind: 'panel', color: '#cfcec8', joint: '#8b8a85', size: [240, 260], gap: .4, gloss: .35 }), rock = S.finishes.add({ kind: 'concrete', color: '#8d7c66', size: [0, 0] }), ring = S.finishes.add({ kind: 'concrete', color: '#75675a', size: [0, 0] });
+  return platform(K, S, P, cut, { h: 3.3, idle: -1, plans: 13.4, post: 10.9, bins: [9.9], benches: [[-19.7, 9.4]], shift: 1.4, exits: [-9, 1.6], twins: [[2.4, 2.45, -8], [2.4, 2.45, 10]], signs: [[2.4, 4, 1]], bands: [[-13.2, -11]],
+    roof: (s, st, sides, x0, x1) => { s.ceil(x0, -st.half, x1, st.half, 3.3, steel); const dark = st.mat('paint', '#1d1f20', { gloss: .3 }), a = sides.find(q => q.d > 0); for (const u of [.5, a.W - 1.05]) s.box(st.X(a, u) - .16, 3.285, -st.half, st.X(a, u) + .16, 3.31, st.half, dark, 'Y'); },
+    bare: (s, a, L, st) => { for (const [p, q] of L) st.skin(s, a, [[a.W, 0], [a.W, 2.25]], p, q, white); const grey = st.mat('paint', '#8c8e8a', { gloss: .35 }); for (const z of [-9, 6]) st.box(s, a, a.W - .03, a.W, 0, 2.1, z - .5, z + .5, grey, 'y'); }, upper: white, ends: white,
+    more: (st, R, a) => {
+      const { half } = st, yellow = st.mat('paint', '#d9b013', { gloss: .4 }), dark = st.mat('paint', '#1b1c1d', { gloss: .3 }), red = st.mat('glow', '#ff2a18', { glow: 5 }), steelRail = st.mat('metal', '#a9acab', { gloss: .7 }), mid = TRACK2 / 2;
+      const wide = 4.15, arch = t => { const u = wide * Math.cos(Math.PI * (1 - t)); return [mid + u, -1.3 + 5.0 * Math.sin(Math.PI * t)]; }, prof = Array.from({ length: 19 }, (_, i) => arch(1 - i / 18)), end = half + CAVE, bed = { x0: mid - wide, x1: mid + wide, color: '#8b8275' };
+      const [cave, way] = [[half, end], [-end, -half]].map(([z0, z1]) => st.room({ x0: mid - wide, x1: mid + wide, z0, z1, h: 3.8, floor: -1.35, tubes: [[mid - 2.2, 2.7, z0 + 1, z1 - 1, .5, .3]], amb: [.07, .066, .06] })), hoops = (s, z0, z1) => { for (let z = z0; z < z1; z += 1.7) st.skin(s, null, prof.map(([x, y]) => [mid + (x - mid) * .985, y - .05]), z, z + .35 + .3 * (Math.abs(z * 7) % 1), ring); };
+      way.solid(s => { st.skin(s, null, prof, -end, -half, rock); hoops(s, -end + 1, -half - 1); st.rails(s, { z0: -end, z1: -half - 1, ...bed }); st.mouth(s, -1, mid - wide, mid + wide, 3.8, rock, [{ x: 0, r: 1.85, ys: 1.7, ry: 1.7 }], -end); });
+      cave.solid(s => { st.skin(s, null, prof, half, end, rock); s.wall([mid + wide, end], [mid - wide, end], -1.35, 3.8, rock); st.rails(s, { z0: half + 1, z1: end - 4, ...bed }); hoops(s, half + 2, end); });
+      cave.solid(s => { for (const x of [0, TRACK2]) { const z = end - 4.4; s.box(x - .85, -1.0, z, x + .85, -.86, z + .3, yellow); s.box(x - .3, -.45, z - .1, x + .3, -.1, z + .4, yellow); for (const e of [-.72, .72]) s.rod([x + e, -.95, z + 1.1], [x + e * .25, -.25, z + .1], .07, yellow, 6); s.rod([x, -.1, z + .9], [x, 1.3, z + .9], .05, dark, 6); s.box(x - .16, 1.3, z + .82, x + .16, 1.62, z + .98, dark); for (const e of [-.08, .08]) s.rod([x + e, 1.5, z + .8], [x + e, 1.5, z + .82], .055, red, 10, .055, true); } });
+      const idle = st.sides.find(q => q.d < 0); R.solid(s => rail(s, [[st.X(idle, .12), 0, -half + .2], [st.X(idle, .12), 0, -half + 2]], steelRail));
+    } }).then(st => { S.spots = S.spots.filter(p => p.zone !== P.zone || p.side > 0); return st; });
+}

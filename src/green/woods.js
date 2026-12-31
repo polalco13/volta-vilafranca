@@ -10,6 +10,7 @@ import { G, LIGHT, MOONLIT, NOISE, TINT, WOOD } from './mat.js';
 import { above, reachFrom, riseOf } from '../sticky.js';
 import { L } from '../light/chunks.js';
 import { garden } from '../villa/plan.js';
+import { garden as courtyard } from '../tarongers/plan.js';
 
 export const KIND = { pine: 1, oak: 2, broadleaf: 3, cypress: 4, olive: 5, arbutus: 6 }, GROUND = { litter: 1, scrub: 2, meadow: 3, lawn: 4, bare: 5, rim: 6, vine: 7, field: 8 }; // rim: grass of the map within 15 m of scrub or bare earth. It is painted and grown over as wild ground, but the trees on it are the city's
 /** Metres from one row of vines to the next. */
@@ -92,7 +93,7 @@ export async function loadWoods(url = './data/woods.json') {
   if (D) return D; const f = await fetch(url).then(r => { if (!r.ok) throw new Error('woods ' + r.status); return r.json(); }), s = atob(f.data), z = new Uint8Array(s.length); for (let i = 0; i < z.length; i++) z[i] = s.charCodeAt(i); f.data = null;
   const q = new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()), n = f.nx * f.nz, a = new Uint8Array(n * 4); if (q.length !== n * 4) throw new Error('woods: not the file this game knows'); for (let k = 0; k < 4; k++) for (let i = 0, o = k * n; i < n; i++) a[i * 4 + k] = q[o + i];
   for (let ring = 0; ring < 3; ring++) { const add = []; for (let j = 1, i = f.nx * 4 + 2; j < f.nz - 1; j++) for (let k = 0; k < f.nx; k++, i += 4) if (!a[i] && k && k < f.nx - 1) for (const o of [4, -4, f.nx * 4, -f.nx * 4]) { const g = a[i + o]; if (g === GROUND.scrub || g > 4) { add.push(i); break; } } for (const i of add) a[i] = GROUND.rim; }
-  garden(f, a, GROUND.lawn); // of Vil·la Lorda
+  garden(f, a, GROUND.lawn); courtyard(f, a, GROUND.lawn); // of Vil·la Lorda and Casa dels Tarongers
   const t = new THREE.DataTexture(a, f.nx, f.nz, THREE.RGBAIntegerFormat, THREE.UnsignedByteType); t.internalFormat = 'RGBA8UI'; t.minFilter = t.magFilter = THREE.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true; woodUniforms.tWoods.value.dispose(); woodUniforms.tWoods.value = t; woodUniforms.uWoods.value.set(f.x0, f.z0, 1 / f.step, f.step); D = { ...f, a }; layMist(D); return D;
 }
 const at = (i, j) => i < 0 || j < 0 || i >= D.nx || j >= D.nz ? -1 : (j * D.nx + i) * 4;

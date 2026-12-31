@@ -1,0 +1,401 @@
+{
+ "sources": {
+  "17a": {
+   "file": "p17/17_civity_front.jpg",
+   "title": "WeWork, Pg. de Gràcia 17: the front from across the street",
+   "page": "https://www.civitygroup.com/proyecto/wework-passeig-de-gracia-17/",
+   "date": "after the refit, about 2020; uploaded January 2021",
+   "author": "Civity Group",
+   "licence": "all rights reserved; looked at and measured, not part of the game",
+   "camera": {
+    "s": 68.65,
+    "t": 8.47,
+    "above_sea": 25.14,
+    "bearing": 261.8,
+    "pitch": -0.0,
+    "fov": 58.3,
+    "note": "shift lens: the horizon lies 187 dots below the middle of the 800 x 533 picture"
+   }
+  },
+  "17b": {
+   "file": "p17/17_civity_lobby.jpg",
+   "title": "WeWork, Pg. de Gràcia 17: the lobby",
+   "page": "https://www.civitygroup.com/proyecto/wework-passeig-de-gracia-17/",
+   "date": "about 2020",
+   "author": "Civity Group",
+   "licence": "all rights reserved; looked at and measured, not part of the game"
+  },
+  "17c": {
+   "file": "p17/17_wework_terrace.jpg",
+   "title": "WeWork Passeig de Gràcia 17: the roof terrace",
+   "page": "https://coworkingview.com/es/oficina/wework-passeig-de-gracia-eixample-barcelona",
+   "date": null,
+   "author": "WeWork, shown by CoworkingView",
+   "licence": "all rights reserved; looked at and measured, not part of the game"
+  },
+  "17d": {
+   "file": "mly/25059193457002137.jpg",
+   "title": "Mapillary 25059193457002137",
+   "page": "https://www.mapillary.com/app/?pKey=25059193457002137",
+   "date": "2025-08-23",
+   "author": "m_esp_32",
+   "licence": "CC BY-SA 4.0",
+   "camera": {
+    "s": 129.83,
+    "t": -5.44,
+    "above_sea": 25.67,
+    "bearing": 138.6,
+    "pitch": 10.0,
+    "fov": 48.6
+   }
+  },
+  "17e": {
+   "file": "mly/1069338362071658.jpg",
+   "title": "Mapillary 1069338362071658",
+   "page": "https://www.mapillary.com/app/?pKey=1069338362071658",
+   "date": "2025-08-23",
+   "author": "m_esp_32",
+   "licence": "CC BY-SA 4.0"
+  },
+  "17f": {
+   "file": "mly/3987693978145991.jpg",
+   "title": "Mapillary 3987693978145991",
+   "page": "https://www.mapillary.com/app/?pKey=3987693978145991",
+   "date": "2025-05-27",
+   "author": "m_esp_32",
+   "licence": "CC BY-SA 4.0",
+   "camera": {
+    "s": 11.91,
+    "t": 15.26,
+    "above_sea": 25.72,
+    "bearing": 242.9,
+    "pitch": 4.2,
+    "fov": 52.7
+   }
+  },
+  "17g": {
+   "file": "recent/At_Barcelona_2019_003.jpg",
+   "title": "At Barcelona 2019 003.jpg",
+   "date": "2019-10-27",
+   "note": "the new stone grid is up, the attic is still being built",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAt_Barcelona_2019_003.jpg",
+   "author": "Photograph by Mike Peel (www.mikepeel.net).",
+   "licence": "CC BY-SA 4.0"
+  },
+  "17h": {
+   "file": "cadastre/0425203.jpg",
+   "title": "Front photograph of the Cadastre",
+   "date": "about 2015",
+   "author": "Dirección General del Catastro",
+   "note": "the front before the refit: dark stone, Banco Popular. Not used for the shape"
+  },
+  "17i": {
+   "title": "OpenStreetMap node 704065010, all versions",
+   "page": "https://www.openstreetmap.org/node/704065010/history",
+   "licence": "ODbL",
+   "note": "Banco Popular from 2010; Nike since 27 June 2021; check_date 28 October 2023 and 9 July 2025"
+  },
+  "17j": {
+   "title": "OpenStreetMap node 11296034088, all versions",
+   "page": "https://www.openstreetmap.org/node/11296034088/history",
+   "licence": "ODbL",
+   "note": "WeWork since 28 October 2023 (check_date the same day); still there on 24 May 2026"
+  },
+  "17k": {
+   "title": "Edificio en Paseo de Gracia 17",
+   "page": "https://www.pgiengineering.com/proyectos/edificio-en-paseo-de-gracia-17",
+   "note": "read as a search result: developer Hines, architect G4 Group, 2017, 8,303 m²"
+  }
+ },
+ "plot": {
+  "name": "Passeig de Gràcia 17",
+  "model": "src/models/passeig_gracia_17.js",
+  "shops": [
+   "src/stores/wework_gracia.js",
+   "src/stores/nike_gracia.js"
+  ],
+  "facts": [
+   {
+    "what": "the front was replaced after November 2017: pale stone instead of the dark grid of the bank",
+    "grade": "A",
+    "sources": [
+     "17a",
+     "17d",
+     "17f",
+     "17g",
+     "17h"
+    ],
+    "note": "the photographs of the Cadastre and those of 2017 show a front that was gone in September 2024"
+   },
+   {
+    "what": "nine columns of windows 1.17 m wide, 1.99 m apart, in six rows; sills at 8.42, 11.55, 14.77, 17.97, 21.11 and 24.33 m",
+    "grade": "B",
+    "sources": [
+     "17a",
+     "17d",
+     "lidar"
+    ]
+   },
+   {
+    "what": "piers cut as wedges that run back to the glass on alternating sides: top row, next two rows, lower three rows, first floor",
+    "grade": "B",
+    "sources": [
+     "17a",
+     "17d"
+    ],
+    "note": "in 17a the lit and the shaded faces show which way each one runs"
+   },
+   {
+    "what": "the bands between the second and third, fourth and fifth, fifth and sixth row stay behind the piers",
+    "grade": "B",
+    "sources": [
+     "17a"
+    ],
+    "note": "the lower two are partly behind trees"
+   },
+   {
+    "what": "grid 0.42 m before the wall, inner bands 0.27 m",
+    "grade": "C",
+    "sources": [
+     "17a",
+     "lidar"
+    ],
+    "note": "from the parallax of the side of the frame and the spread of the LiDAR points on the sills"
+   },
+   {
+    "what": "first floor with windows one, two, three, two and one column wide",
+    "grade": "B",
+    "sources": [
+     "17a",
+     "17d",
+     "17e"
+    ],
+    "note": "the left one is seen only in part"
+   },
+   {
+    "what": "upright strips of glass at both ends down to the first floor",
+    "grade": "B",
+    "sources": [
+     "17a",
+     "17e"
+    ],
+    "note": "seen down to 20 m on the left and 14 m on the right in 17a; the foot in 17e"
+   },
+   {
+    "what": "coping at 28.45 m, terrace at 27.72 m, attic 2.6 m back up to 31.9 m, second band 6.1 m back up to 35.2 m, blocks behind up to 38 m",
+    "grade": "B",
+    "sources": [
+     "17a",
+     "17c",
+     "17f",
+     "lidar"
+    ]
+   },
+   {
+    "what": "spacing of the upright fins and the windows of the attic",
+    "grade": "C",
+    "sources": [
+     "17c",
+     "17f"
+    ]
+   },
+   {
+    "what": "shape of the terrace walls at both ends",
+    "grade": "C",
+    "sources": [
+     "17c",
+     "17f",
+     "lidar"
+    ]
+   },
+   {
+    "what": "joints of the stone",
+    "grade": "C",
+    "sources": [
+     "17a"
+    ],
+    "note": "courses are visible, their height is not certain"
+   },
+   {
+    "what": "metal frames over the parapet in May 2025 are left out",
+    "grade": "D",
+    "sources": [
+     "17f"
+    ],
+    "note": "not there in 17a and 17c; it is not known when they came"
+   },
+   {
+    "what": "back and side walls",
+    "grade": "D",
+    "sources": [
+     "lidar"
+    ],
+    "note": "heights from the LiDAR, plain render assumed"
+   },
+   {
+    "what": "ground floor of five openings between four piers 0.56 m wide, glass 0.78 m behind the front of the piers",
+    "grade": "B",
+    "sources": [
+     "17a",
+     "17d"
+    ],
+    "note": "in 17a, before Nike, the glass stood further forward"
+   },
+   {
+    "what": "WeWork had the first opening from the left",
+    "grade": "A",
+    "sources": [
+     "17a",
+     "17d",
+     "17j"
+    ]
+   },
+   {
+    "what": "the bar with the sign over the door",
+    "grade": "C",
+    "sources": [
+     "17d"
+    ],
+    "note": "a pale bar at about 3.5 m; the writing cannot be read, letters after the older banner in 17a"
+   },
+   {
+    "what": "lobby with stone walls, hexagonal tiles, turnstiles, walnut wall, yellow stair and planted wall",
+    "grade": "B",
+    "sources": [
+     "17b"
+    ],
+    "note": "depth and the place of the stair are estimated"
+   },
+   {
+    "what": "doors of the lobby",
+    "grade": "D",
+    "sources": [],
+    "note": "no photograph shows them; steel and glass assumed"
+   },
+   {
+    "what": "Nike had the shop in September 2024",
+    "grade": "B",
+    "sources": [
+     "17i",
+     "17d",
+     "17f"
+    ],
+    "note": "mapped before and after that month; no photograph of the month itself"
+   },
+   {
+    "what": "red portal on the left of the third opening, pale swoosh above it, red band across the third and fourth opening",
+    "grade": "C",
+    "sources": [
+     "17d",
+     "17e",
+     "17f"
+    ],
+    "note": "seen in May and August 2025; it is not known whether it was red in September 2024"
+   },
+   {
+    "what": "the last opening on the right: dark glass",
+    "grade": "D",
+    "sources": [
+     "17d",
+     "17e"
+    ],
+    "note": "it is dark in both photographs; who used it is not known"
+   },
+   {
+    "what": "the room of Nike",
+    "grade": "D",
+    "sources": [],
+    "note": "no photograph found; shelves, tables, dummies and rails are an invention"
+   },
+   {
+    "what": "architect of the house before the refit",
+    "grade": "D",
+    "sources": [],
+    "note": "not found"
+   },
+   {
+    "what": "refit by G4 Group for Hines",
+    "grade": "C",
+    "sources": [
+     "17k"
+    ],
+    "note": "one source, read only as a search result"
+   }
+  ],
+  "roof": [
+   {
+    "what": "roofs at 27.7, 30.95, 34 and 30.95 m",
+    "grade": "A",
+    "sources": [
+     "ortho",
+     "lidar"
+    ]
+   },
+   {
+    "what": "three glass roofs, pale yellow box at 36.8 m, white plant room at 38 m, ducts, 11 double units",
+    "grade": "A",
+    "sources": [
+     "ortho",
+     "lidar"
+    ]
+   },
+   {
+    "what": "two rows of units at the back",
+    "grade": "B",
+    "sources": [
+     "ortho24",
+     "lidar"
+    ],
+    "note": "not there in 2020"
+   },
+   {
+    "what": "white box beside the middle glass roof",
+    "grade": "B",
+    "sources": [
+     "ortho24",
+     "lidar"
+    ]
+   },
+   {
+    "what": "front terrace: tables along the coping, bed of cactuses, seats at the left end",
+    "grade": "B",
+    "sources": [
+     "17c"
+    ],
+    "note": "number of tables inferred"
+   },
+   {
+    "what": "four white canopies on the front terrace",
+    "grade": "C",
+    "sources": [
+     "ortho24",
+     "ortho25"
+    ],
+    "note": "their outline is on the photographs from the air of 2024 and 2025; neither the LiDAR nor a photograph shows them, so their height of 2 m is inferred"
+   },
+   {
+    "what": "white canopy and wooden floors on the back terrace",
+    "grade": "B",
+    "sources": [
+     "ortho24",
+     "ortho25",
+     "lidar"
+    ]
+   },
+   {
+    "what": "wall towards no. 15 after the refit",
+    "grade": "C",
+    "sources": [],
+    "note": "plain render; before the refit a black net hung there"
+   },
+   {
+    "what": "parapets, thin railings, antennas and the look of the walls between the roofs",
+    "grade": "C",
+    "sources": [
+     "ortho"
+    ],
+    "note": "their run is read from shadows on the orthophotograph; heights of 0.3 to 1 m, profiles and colours of the walls are inferred"
+   }
+  ]
+ }
+}

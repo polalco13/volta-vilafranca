@@ -19,7 +19,8 @@ Open the map with M, search for `Lorda` and start there, or ride up the avenue. 
 | --- | --- |
 | `src/villa/plan.js` | the measures of plot, house and floors, the hill under it, what stops her, where to sit. No three.js, so model, game and node tools share it |
 | `src/models/vila_lorda.js` | the outside as an ordinary landmark, near and far |
-| `src/villa/index.js` | brings the rooms at 150 m and drops them at 230 m, plants the trees, puts her on the floors at the gate and back on the street |
+| `src/villa/house.js` | what any open house does: brings the rooms at 150 m and drops them at 230 m, plants the trees, puts her on the floors at the gate and back on the street, seats. Casa dels Tarongers uses it too |
+| `src/villa/index.js` | what is this house's own: its text, its trees, its gate |
 | `src/villa/rooms.js`, `furniture.js`, `picture.js` | the inside, its pieces, and the one picture that marble, rugs and paintings share. All drawn in code |
 
 ## How it works

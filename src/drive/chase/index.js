@@ -1,6 +1,7 @@
 import { project } from '../../city.js';
 import { clamp, hash } from '../../data.js';
 import { emit, on } from '../../play/bus.js';
+import { balance } from '../../play/wallet.js';
 import { bird } from '../../pigeon/bird.js';
 import { Unit } from './unit.js';
 import { BackupCall } from './backup.js';
@@ -206,7 +207,7 @@ export class Chase {
   bust() {
     this.drive.races.giveUp();
     if (this.drive.races.pending) this.drive.races.close();
-    const S = this.finish('busted'), D = this.drive, R = D.races.store, fine = Math.min(R.money, FINE * Math.floor(this.heat)); S.busts++; R.money -= fine; this.save(); this.radio.say('busted', this.last, { now: true }); this.sound.ping(110, 1.2, .1, 'sawtooth'); this.sound.ping(82, 1.6, .1, 'sawtooth', .12); emit('busted', {}); D.held = true; this.caughtAt = D.on; this.officers();
+    const S = this.finish('busted'), D = this.drive, R = D.races.store, fine = Math.min(R.money, balance(D.saved()), FINE * Math.floor(this.heat)); S.busts++; R.money -= fine; this.save(); this.radio.say('busted', this.last, { now: true }); this.sound.ping(110, 1.2, .1, 'sawtooth'); this.sound.ping(82, 1.6, .1, 'sawtooth', .12); emit('busted', {}); D.held = true; this.caughtAt = D.on; this.officers();
     this.board.result({ won: false, time: this.t, bounty: this.bounty, fine, money: R.money, heat: Math.floor(this.heat), cost: this.cost, ...this.tally }, () => this.close());
   }
   /** Two of them get out and walk up to the car. */

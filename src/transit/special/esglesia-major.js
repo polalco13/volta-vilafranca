@@ -1,0 +1,8 @@
+// Església Major (Sánchez i Piulachs): four large lifts, 58 m down; a hall of grey steel with one orange wall under a rim of slats, and from it a white vaulted tunnel to the far way out.
+import { towards, storeys, beside } from './clones/l9.js'; import { liftWell, shells, FINISH } from './clones/l9-lifts.js'; import { PICTURE } from './clones/viaduct.js'; import { H as ground } from '../../land.js';
+const WELL = [3538.1, -7498.7], STEEL = { ...FINISH.SHINE, color: '#8f918c', size: [120, 120] };
+export function facts(f) { f.lit = true; towards(f, 'esglesia-major', WELL); f.parts[0].look = shells(); }
+export async function annex(K, S) {
+  const [lo, up] = storeys(S), street = ground(...WELL) - S.frame.y; await liftWell(K, S, lo, up, { along: beside(S, lo, WELL), lifts: 4, top: street - 6.5, hall: { u: 27, walls: [[0, 9, STEEL]], exits: [{ x: -8, u: 22.5, turn: -Math.PI / 2, w: 2.5, h: 3.35, tube: 62 }],
+    set: (H, c) => { const orange = c.fin(FINISH.ORANGE); H.machines(-2.4, c.Z(26.6), Math.PI, 3).put(PICTURE.tickets(S), -3.4, 2.4, c.Z(26.7), 1.5, .36, 0, .6, '#121315'); const stone = c.fin({ kind: 'stone', color: '#a8a59b', joint: '#7f7c73', gloss: .45, size: [90, 60], gap: .3 }), white = c.fin({ kind: 'panel', color: '#eeeeea', joint: '#c3c4c0', gloss: .6, size: [60, 30], gap: .4 }); H.solid(s => { s.wall([-8, c.Z(26.7)], [3, c.Z(26.7)], c.y, c.y + 3.4, stone); s.wall([3, c.Z(26.7)], [3, c.Z(27)], c.y, c.y + 3.4, stone); s.wall([-7.96, c.Z(11)], [-7.96, c.Z(19.9)], c.y, c.y + 3.4, white); /* white tiles before the tunnel, the machines on grey stone beside it */ s.wall([c.X - .03, c.Z(8)], [c.X - .03, c.Z(-9)], c.y, c.y + 3.4, orange); s.wall([c.X, c.Z(-8.97)], [12, c.Z(-8.97)], c.y, c.y + 3.4, orange); }); } } });
+}

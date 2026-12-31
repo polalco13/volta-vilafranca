@@ -1,0 +1,9 @@
+{
+  "l1": { "photo": "C_Pla-a-de-Sants-L1-2025_2025.jpg", "part": 0, "p": [4.9, 1.55, 30], "yaw": -6, "pitch": 1, "f": 24 },
+  "l1-wall": { "photo": "P260521022.jpg", "part": 0, "p": [-4.9, 1.55, 13], "yaw": 2, "pitch": 2, "f": 26 },
+  "l5": { "photo": "C_Pla-a-de-Sants-L5-2025-direcci-Cornell-Centre-_2025.jpg", "part": 1, "p": [5.1, 1.55, 34], "yaw": 3, "f": 24 },
+  "l5-far": { "photo": "C_Pla-a-de-Sants-L5-2025-direcci-Vall-d-Hebron-_2025.jpg", "part": 1, "p": [-4.9, 1.55, 34], "yaw": 8, "f": 24 },
+  "passage": { "photo": "P4270202.jpg", "walk": 6, "s": 78, "side": 0.6, "f": 27 },
+  "landing": { "photo": "P050606015.jpg", "zone": "hl1", "walk": 5, "s": 0, "back": true, "f": 24 },
+  "hall": { "hall": "h4", "f": 20, "far": 6 }
+}

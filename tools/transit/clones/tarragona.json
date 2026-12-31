@@ -1,0 +1,4 @@
+{ "1": { "part": 0, "p": [5.2, 1.62, 30], "yaw": 0, "pitch": 1, "f": 26, "photo": "Estaci__metro_Tarragona_2019.jpg" },
+  "2": { "part": 0, "p": [4.4, 1.55, -4], "yaw": -90, "pitch": 5, "f": 30, "photo": "P050512256.jpg" },
+  "h0": { "hall": "h0", "far": 3.4, "side": 0, "yaw": 0, "f": 18, "photo": "P050512241.jpg" },
+  "3": { "part": 0, "p": [5.0, 1.5, -45.5], "yaw": 0, "pitch": 12, "f": 24, "photo": "P050512260.jpg" } }

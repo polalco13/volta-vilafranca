@@ -1,0 +1,6 @@
+{ "1": { "part": 0, "p": [-4.6, 1.62, 20], "yaw": 12, "pitch": 1, "f": 24, "photo": "Estaci__de_Penitents.jpg" },
+  "2": { "part": 0, "p": [-3.9, 1.62, 27.4], "yaw": -40, "pitch": 5, "f": 24, "photo": "Ascensor_andana_Penitents.jpg" },
+  "3": { "part": 0, "p": [5.0, 1.62, 26], "yaw": 186, "pitch": 4, "f": 22, "photo": "P050510069.jpg" },
+  "4": { "zone": "h0", "p": [2.4, 14.6, 36], "yaw": 168, "pitch": 1, "f": 20, "photo": "P050510060.jpg" },
+  "5": { "zone": "h1", "p": [-1.2, 8.1, 65.6], "yaw": 14, "pitch": 6, "f": 18, "photo": "P050510063.jpg" },
+  "6": { "zone": "h1", "p": [1, 8.0, 64], "yaw": 184, "pitch": -2, "f": 22, "photo": "P050510064.jpg" } }

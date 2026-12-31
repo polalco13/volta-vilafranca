@@ -4,6 +4,7 @@ import { H } from '../land.js';
 import { LOOK } from '../light/finish.js';
 import { Spring } from './spring.js';
 import { Room } from './room.js';
+import { Tunnels } from '../tunnel/index.js';
 import { Jolts } from './jolts.js';
 
 /** The views in the order in which V goes through them. */
@@ -14,7 +15,7 @@ const ABOARD = {
   seat: { at: [-.332, 1.147, .235], tip: .075, lens: [64, 75], into: 1, steady: .5, felt: [.55, .8] },
   wheel: { at: [-1.56, .6, .62], tip: .02, lens: [50, 60], into: .12, turn: .17, steady: .1, felt: [.8, .5] },
 };
-const BEHIND = { far: [7.25, 6.65], high: [3.55, 3.8], lens: [55, 69], tip: .2, aside: .42, felt: [1, 1] }, FAST = [4, 44], LAUNCH = 1.3, SLIDES = .62, NARROW = 1.15, NECK = .24, RAISED = .35;
+const BEHIND = { far: [7.25, 6.65], high: [3.55, 3.8], lens: [55, 69], tip: .2, aside: .42, felt: [1, 1] }, CLOSE = { ...BEHIND, far: [4.5, 4.7], high: [2.15, 2.25], lens: [56, 72], tip: .17, aside: .3, felt: [.5, .6] } /* behind a motorbike */, FAST = [4, 44], LAUNCH = 1.3, SLIDES = .62, NARROW = 1.15, NECK = .24, RAISED = .35;
 const P = new THREE.Vector3(), Q = new THREE.Quaternion(), R = new THREE.Quaternion(), E = new THREE.Euler(0, 0, 0, 'YXZ');
 const calm = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 const ease = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, tall = (lens, aspect) => aspect >= NARROW ? lens : Math.min(92, Math.atan(Math.tan(lens * Math.PI / 360) * NARROW / aspect) * 360 / Math.PI);
@@ -28,7 +29,7 @@ export class CarView {
   }
   get still() { return calm.matches || this.settings.calm || this.settings.blur === 0; }
   get inside() { return this.kind === 'seat'; }
-  get room() { return this.space ??= new Room(this.feel.B.s, this.feel.B.traffic); }
+  get room() { return this.den?.room ?? (this.space ??= new Room(this.feel.B.s, this.feel.B.traffic)); }
   /** kind: one of VIEWS; anything else is the one from behind. */
   choose(kind) { this.kind = VIEWS.includes(kind) ? kind : 'behind'; this.changed = true; return this.kind; }
   next(list = VIEWS) { return this.choose(list[(list.indexOf(this.kind) + 1) % list.length]); }
@@ -44,7 +45,7 @@ export class CarView {
   put(cam, dt, car, root, drag, behind) {
     if (this.changed) { this.reset(car.yaw); this.changed = false; }
     dt = clamp(dt, 0, .1); const r = cam.userData.rider ??= {}, still = this.still, v = car.speed, back = car.v < -.4 ? -1 : 1; r.x = car.x; r.z = car.z; r.h = H(car.x, car.z);
-    const kind = ABOARD[this.kind] || BEHIND, shook = this.jolts.step(dt, car, this.feel.ground(car.x, car.z) === 'setts'), fast = still ? 0 : ease(FAST[0], FAST[1], v);
+    const kind = ABOARD[this.kind] || (car.light ? CLOSE : BEHIND), shook = this.jolts.step(dt, car, this.feel.ground(car.x, car.z) === 'setts'), fast = still ? 0 : ease(FAST[0], FAST[1], v);
     const turning = clamp(car.v * Math.tan(car.steer) / car.length, -1.1, 1.1), bend = Math.tanh((car.spin * back * .65 + turning * .35) * 1.05) * ease(1.5, 9, v); this.bend.to(back > 0 ? bend : bend * .3, 3.4, dt);
     this.lean.to(clamp(car.side2, -12, 12), 7, dt, .75); this.push.to(clamp(car.push2, -12, 9), 5.5, dt, .7); if (dt > 0) this.off = Math.max(0, this.off - dt / LAUNCH);
     LOOK.shutter = still ? -1 : lerp(8, 13, fast); if (this.cut || this.behind !== behind) { cam.userData.cut = true; this.cut = false; this.behind = behind; }
@@ -57,10 +58,10 @@ export class CarView {
   lens(cam, to, dt) { const want = tall(to, cam.aspect); cam.fov = this.fov = this.fresh || this.still || !(dt > 0) ? want : damp(this.fov, want, 5, dt); }
 
   chase(cam, dt, car, root, drag, behind, fast, back) {
-    const v = car.speed, still = this.still, G = BEHIND, b = this.bend.at, push = this.push.at, start = still ? 0 : ease(0, .8, this.off) * ease(1, .8, this.off), M = this.feel.B.s;
+    const v = car.speed, still = this.still, G = car.light ? CLOSE : BEHIND, b = this.bend.at, push = this.push.at, start = still ? 0 : ease(0, .8, this.off) * ease(1, .8, this.off), M = this.den?.inside ?? this.feel.B.s;
     const slides = back > 0 && v > 1.5 ? clamp(angleTo(car.yaw, Math.atan2(car.vx, -car.vz)), -.85, .85) * SLIDES * ease(2, 8, v) : 0;
     this.way.to(this.way.at + angleTo(this.way.at, car.yaw + slides), back > 0 ? lerp(4.6, 6.6, ease(3, 25, v)) : 3.2, dt, 1, back > 0 ? lerp(1.2, 1.9, ease(4, 11, v)) : 1.2);
-    const lift = (root.userData.eye?.[1] ?? 1.147) - 1.147;
+    const lift = car.light ? 0 : (root.userData.eye?.[1] ?? 1.147) - 1.147;
     const goal = Math.max(0, car.hl - 2.36) + lerp(G.far[0], G.far[1], fast) - 1.35 * start + clamp(push, -10, 9) * (still ? .02 : .085); this.far.to(goal, 6, dt, .85);
     this.raise = damp(this.raise, this.raised ? RAISED : 0, 2.5, dt); const high = lift + lerp(G.high[0], G.high[1], fast) + this.raise - .72 * start + Math.min(0, push) * .009, climb = root.userData.climb * Math.cos(angleTo(car.yaw, this.way.at + drag.look));
     const about = this.way.at + drag.look + (behind ? Math.PI : 0), far = this.far.at, mine = { mine: car }, open = a => this.room.open(car.x, car.z, -Math.sin(a), Math.cos(a), far, mine); let to = 0, best = open(about + this.sway);
@@ -77,6 +78,7 @@ export class CarView {
     if (this.fresh) this.high.set(root.position.y); this.high.to(root.position.y, 9, dt); const top = this.high.at + high + near * .75 - climb * d * .85 - drag.tip * 2, soon = { x: w.x + car.vx * .3, z: w.z + car.vz * .3 };
     const floor = this.room.over(w.x, w.z, car), rise = this.high.at + Math.max(floor, this.room.over(soon.x, soon.z, car)) - top;
     this.lift.to(Math.max(0, rise), 8, dt); cam.position.set(w.x, Math.max(top + this.lift.at, root.position.y + Math.max(.45, floor)), w.z);
+    if (this.den) cam.position.y = Math.min(cam.position.y, Tunnels.under(this.den, w.x, w.z, H(car.x, car.z)));
     this.lens(cam, lerp(G.lens[0], G.lens[1], fast) + (still ? 0 : 5 * start + clamp(push, 0, 8) * .3), dt); const half = Math.tan(cam.fov * Math.PI / 360), ax = car.x + fx * 1.6 - w.x, az = car.z + fz * 1.6 - w.z;
     const dip = Math.atan2(cam.position.y - root.position.y - .7, Math.hypot(w.x - car.x, w.z - car.z)) - Math.atan(.16 * half);
     cam.rotation.order = 'YXZ'; cam.rotation.set(lerp(Math.atan(climb) * .85 - G.tip - (this.lift.at + this.raise) * .09 + Math.min(0, push) * (still ? 0 : .0016) + drag.tip * .5, -dip, ease(0, .32, near)), -Math.atan2(ax, -az) - Math.atan(b * .2 * half * Math.min(cam.aspect, 1.8)) * (behind ? -1 : 1), still ? 0 : -this.lean.at * .0011);

@@ -30,7 +30,7 @@ export class Room {
   /** How many metres one can go from x, z along dx, dz without coming within r of a house or something one cannot see over. low: cars are in the way too. */
   open(x, z, dx, dz, far, { r = .34, low = false, mine = null } = {}) {
     const S = this.streets, mx = x + dx * far / 2, mz = z + dz * far / 2; let best = far;
-    for (const i of S.solid.near(mx, mz, far / 2 + r)) { const w = S.side(i); best = Math.min(best, toWall(x, z, dx, dz, r, w[0], w[1], w[2], w[3])); }
+    for (const i of S.solid.near(mx, mz, far / 2 + r)) { if (S.mouths?.has(i)) continue; const w = S.side(i); best = Math.min(best, toWall(x, z, dx, dz, r, w[0], w[1], w[2], w[3])); }
     if (low) for (const [px, pz, radius] of S.posts.near(mx, mz, far / 2 + r)) best = Math.min(best, toWall(x, z, dx, dz, r + radius, px, pz, px, pz));
     for (const b of this.cars(mx, mz, far / 2 + r, mine)) if (low || b[4] * 2 > TALL) best = Math.min(best, toBox(x, z, dx, dz, r, b));
     return best;

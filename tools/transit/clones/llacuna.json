@@ -1,0 +1,8 @@
+{
+ "1": {"part": 0, "p": [5.2, 1.5, 12.6], "yaw": -90, "pitch": 2, "f": 27, "photo": "s3-01.jpg"},
+ "2": {"part": 0, "p": [4.2, 1.5, 30], "yaw": -24, "pitch": 6, "f": 26, "photo": "tc-04llacuna-03.jpg"},
+ "3": {"part": 0, "p": [0, 4.35, 52.4], "yaw": 0, "pitch": -2, "f": 27, "photo": "tc-04llacuna-02.jpg"},
+ "4": {"part": 0, "p": [-5.4, 3.9, 51.4], "yaw": 13, "pitch": -9, "f": 16, "photo": "ku-04.jpg"},
+ "5": {"part": 0, "p": [-13.2, 4.9, 55], "yaw": 62, "pitch": -3, "f": 17, "photo": "ku-02.jpg"},
+ "6": {"part": 0, "p": [6.7, 1.4, 31.5], "yaw": 193, "pitch": 2, "f": 26, "photo": "tc-04llacuna-05.jpg"}
+}

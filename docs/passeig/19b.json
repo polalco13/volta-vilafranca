@@ -1,0 +1,233 @@
+{
+  "sources": {
+    "19ba": {
+      "file": "p19b/Edifici_d_oficines_Passeig_de_Gràcia_19b.jpg",
+      "title": "File:Edifici d'oficines Passeig de Gràcia, 19b.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AEdifici_d%27oficines_Passeig_de_Gr%C3%A0cia%2C_19b.jpg",
+      "date": "2025-04-30",
+      "licence": "CC BY-SA 3.0",
+      "author": "Pere prlpz",
+      "camera": {
+        "s": 157.01,
+        "t": -17.15,
+        "above_sea": 26.05,
+        "bearing": 183.6,
+        "pitch": 21.1,
+        "fov": 64.9
+      }
+    },
+    "19bb": {
+      "file": "p19b/DIESEL_in_Passeig_de_Gracia_-_panoramio.jpg",
+      "title": "File:DIESEL in Passeig de Gracia - panoramio.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ADIESEL_in_Passeig_de_Gracia_-_panoramio.jpg",
+      "date": "Taken on 28 June 2013",
+      "licence": "CC BY 3.0",
+      "author": "Dora Dragoni",
+      "camera": {
+        "s": 133.09,
+        "t": -19.35,
+        "above_sea": 26.06,
+        "bearing": 227.0,
+        "pitch": 9.5,
+        "fov": 40.2
+      }
+    },
+    "19bc": {
+      "file": "p19/Borsa_de_Barcelona_febrer2018.jpg",
+      "title": "File:Borsa de Barcelona febrer2018.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ABorsa_de_Barcelona_febrer2018.jpg",
+      "date": "2018-02-17 12:26:59",
+      "licence": "CC BY-SA 4.0",
+      "author": "Asolepascual",
+      "camera": {
+        "s": 92.73,
+        "t": 10.24,
+        "above_sea": 26.08,
+        "bearing": 253.5,
+        "pitch": 15.0,
+        "fov": 48.4
+      }
+    },
+    "19bd": {
+      "file": "cadastre/0425201.jpg",
+      "date": "about 2014 to 2017",
+      "author": "Direccion General del Catastro",
+      "note": "the side on Carrer de la Diputació; its camera could not be solved well: heights come out wrong, places along the wall are good to about 1.5 m"
+    },
+    "19be": {
+      "files": "mly/121787263275369, 602260747843747, 2902343810009039",
+      "date": "2017-11-18",
+      "author": "richlv (Mapillary)",
+      "licence": "CC BY-SA 4.0"
+    },
+    "19bf": {
+      "url": "https://overpass-api.de (OpenStreetMap as it stood on 2024-09-15)",
+      "date": "2024-09-15",
+      "licence": "ODbL"
+    }
+  },
+  "plot": {
+    "name": "Passeig de Gràcia 19 bis",
+    "model": "src/models/passeig_gracia_19b.js",
+    "shop": "src/stores/diesel.js",
+    "facts": [
+      {
+        "what": "five glass panels of 3.3 to 3.9 m round the corner, each about half a metre behind the end of the one before; lower edge at 7.84 m, upper edge at 27.3 m above the pavement",
+        "grade": "B",
+        "sources": [
+          "19ba",
+          "19bb",
+          "19bc"
+        ]
+      },
+      {
+        "what": "rows of panes: the two upper floors are lower than the four below",
+        "grade": "A",
+        "sources": [
+          "19ba",
+          "19bc"
+        ]
+      },
+      {
+        "what": "panels along Carrer de la Diputació, 4.33 m apart",
+        "grade": "B",
+        "sources": [
+          "19ba"
+        ],
+        "note": "the first five are measured, the others follow the same step"
+      },
+      {
+        "what": "the far part of the side, 24.1 m high from about 43 m behind the front",
+        "grade": "C",
+        "sources": [
+          "19bd",
+          "lidar"
+        ],
+        "note": "height from LiDAR, panes supposed to be alike"
+      },
+      {
+        "what": "round wall of black marble, its five windows and door, entablature, long window of the first floor",
+        "grade": "B",
+        "sources": [
+          "19ba",
+          "19bb"
+        ],
+        "note": "Upright slab joints about a metre apart and white veins as in the photograph of 2013; the course of each vein is not copied."
+      },
+      {
+        "what": "pairs of green Ionic pilasters beside the first window and after it",
+        "grade": "A",
+        "sources": [
+          "19bb"
+        ]
+      },
+      {
+        "what": "the other pilasters: places",
+        "grade": "C",
+        "sources": [
+          "19ba"
+        ]
+      },
+      {
+        "what": "storeys set back on the roof, lift house",
+        "grade": "C",
+        "sources": [
+          "19ba",
+          "19bc",
+          "lidar"
+        ]
+      },
+      {
+        "what": "Diesel in September 2024",
+        "grade": "A",
+        "sources": [
+          "19bf",
+          "19ba",
+          "19bb"
+        ],
+        "note": "on the open map on 15 September 2024; photographed in 2013, 2017 and April 2025"
+      },
+      {
+        "what": "Diesel: light tubes round the windows, red signs, white letters, red box, two posters and black panel on the side street",
+        "grade": "B",
+        "sources": [
+          "19ba"
+        ],
+        "note": "April 2025, seven months after the reference date"
+      },
+      {
+        "what": "pictures on the posters, goods and figures in the windows, the room behind",
+        "grade": "C",
+        "sources": [
+          "19ba"
+        ],
+        "note": "drawn after the kind of April 2025, not copied"
+      },
+      {
+        "what": "office sign and flag on the glass in April 2025",
+        "grade": "D",
+        "sources": [
+          "19ba"
+        ],
+        "note": "left out: not known whether they hung there in September 2024"
+      },
+      {
+        "what": "Hi Cream and DHL on the side street in September 2024",
+        "grade": "B",
+        "sources": [
+          "19bf"
+        ],
+        "note": "DHL's yellow front as in the Cadastre's photograph; the front of Hi Cream was not seen and is supposed"
+      },
+      {
+        "what": "who had the three other premises on the side street",
+        "grade": "D",
+        "sources": [
+          "19bd",
+          "19bf"
+        ],
+        "note": "nothing on the open map for September 2024; shown with closed shutters"
+      }
+    ],
+    "front": [
+      129.24,
+      136.93
+    ],
+    "width": 7.69,
+    "pavement_above_sea": 24.704,
+    "roof": [
+      {
+        "what": "steps at 26.6, 29.3, 31.75 and 32.25 m that follow the round corner, stair house at 35.7 m",
+        "grade": "A",
+        "sources": [
+          "ortho",
+          "lidar"
+        ]
+      },
+      {
+        "what": "long skylights on the step, units along the party wall",
+        "grade": "A",
+        "sources": [
+          "ortho",
+          "ortho24"
+        ]
+      },
+      {
+        "what": "roofs behind z = -49",
+        "grade": "C",
+        "sources": [
+          "ortho"
+        ],
+        "note": "no LiDAR there; heights carried on from the part before"
+      },
+      {
+        "what": "parapets, thin railings, antennas and the look of the walls between the roofs",
+        "grade": "C",
+        "sources": [
+          "ortho"
+        ],
+        "note": "their run is read from shadows on the orthophotograph; heights of 0.3 to 1 m, profiles and colours of the walls are inferred"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+ "platform": {"part": 0, "p": [-2.5, 1.6, 38.6], "yaw": 20, "pitch": 1, "f": 25, "photo": "2020-1.jpg"},
+ "well": {"part": 0, "p": [0.2, 1.65, 34.2], "yaw": 0, "pitch": -4, "f": 25, "photo": "P200203042.jpg"},
+ "open": {"part": 0, "p": [-1.4, 1.6, -55], "yaw": 172, "pitch": 9, "f": 25, "photo": "P200203056.jpg"},
+ "brick": {"part": 0, "p": [-3.3, 1.6, -3.2], "yaw": 184, "pitch": 1, "f": 25, "photo": "P200203050.jpg"},
+ "hall": {"part": 0, "along": 1, "zone": "h0", "p": [-0.5, -7.3, 6.1], "yaw": 172, "pitch": 3, "f": 25, "photo": "P200203099.jpg"},
+ "lift": {"part": 0, "along": 1, "zone": "h0", "p": [-4.4, -7.3, 9.6], "yaw": 16, "pitch": 5, "f": 25, "photo": "P200203104.jpg"},
+ "kiosk": {"part": 0, "along": 1, "zone": "h0", "p": [0.3, -7.3, -23.6], "yaw": 180, "pitch": 8, "f": 25, "photo": "P200203115.jpg"}
+}

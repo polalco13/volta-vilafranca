@@ -1,0 +1,342 @@
+{
+ "sources": {
+  "24a": {
+   "file": "p24/Passeig_de_Gràcia_24.jpg",
+   "title": "Passeig de Gràcia 24.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3APasseig_de_Gr%C3%A0cia_24.jpg",
+   "date": "2005-07-06",
+   "author": "Xavier Badia Castellà",
+   "licence": "CC BY-SA 3.0",
+   "camera": {
+    "s": 80.3,
+    "t": -9.77,
+    "above_sea": 30.9,
+    "bearing": 46.2,
+    "pitch": 9.9,
+    "fov": 28.0
+   }
+  },
+  "24b": {
+   "url": "https://www.poblesdecatalunya.cat (Casa Pere Llibre)",
+   "date": "2021 and 2022",
+   "author": "Albert Esteves",
+   "licence": "not stated; looked at, not copied"
+  },
+  "24c": {
+   "url": "https://nanarquitectura.com (Oassis)",
+   "date": "2019-03-14",
+   "licence": "not stated; looked at, not copied"
+  },
+  "gate": {
+   "file": "wide/Barcelona_-_El_Nacional.jpg",
+   "title": "Barcelona - El Nacional.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABarcelona_-_El_Nacional.jpg",
+   "date": "Taken on 29 May 2017, 11:34:57",
+   "author": "Fred Romero",
+   "licence": "CC BY 2.0"
+  },
+  "24d": {
+   "file": "view24/pc_103405.jpg",
+   "url": "https://www.poblesdecatalunya.cat (Casa Pere Llibre)",
+   "date": "2021",
+   "author": "Albert Esteves",
+   "licence": "not stated; looked at, not copied",
+   "camera": {
+    "s": 91.2,
+    "t": 17.2,
+    "above_sea": 25.5,
+    "bearing": 92.2,
+    "pitch": 25.0,
+    "fov": 55.8
+   }
+  },
+  "26c": {
+   "file": "recent/Casa_Antoni_i_Marc_Rocamora.jpg",
+   "title": "Casa Antoni i Marc Rocamora.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File%3ACasa_Antoni_i_Marc_Rocamora.jpg",
+   "date": "2024-09-29",
+   "author": "Pere prlpz",
+   "licence": "CC BY-SA 3.0",
+   "camera": {
+    "s": 94.39,
+    "t": 22.69,
+    "above_sea": 26.17,
+    "bearing": 47.1,
+    "pitch": 31.6,
+    "fov": 99.8
+   }
+  },
+  "24e": {
+   "file": "p24/047_Casa_Pere_Llibre_pg._de_Gràcia_24_Barcelona_façana_lateral.jpg",
+   "title": "047 Casa Pere Llibre, pg. de Gràcia 24 (Barcelona), façana lateral.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:047_Casa_Pere_Llibre,_pg._de_Gr%C3%A0cia_24_(Barcelona),_fa%C3%A7ana_lateral.jpg",
+   "date": "2016-02-13 14:38:06",
+   "author": "Enric",
+   "licence": "CC BY-SA 4.0",
+   "camera": {
+    "s": 91.89,
+    "t": 73.08,
+    "above_sea": 22.99,
+    "bearing": 205.6,
+    "pitch": 28.7,
+    "fov": 58.1
+   }
+  },
+  "24f": {
+   "file": "p24/Passeig_de_Gràcia_24.portal.jpg",
+   "title": "Passeig de Gràcia 24.portal.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Passeig_de_Gr%C3%A0cia_24.portal.jpg",
+   "date": "2015-03-17",
+   "author": "Xavier Badia Castellà",
+   "licence": "CC BY-SA 3.0"
+  },
+  "24g": {
+   "file": "p24/045_Casa_Pere_Llibre_pg._de_Gràcia_24_Barcelona_finestres_de_la_façana_lateral.jpg",
+   "title": "045 Casa Pere Llibre, pg. de Gràcia 24 (Barcelona), finestres de la façana lateral.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:045_Casa_Pere_Llibre,_pg._de_Gr%C3%A0cia_24_(Barcelona),_finestres_de_la_fa%C3%A7ana_lateral.jpg",
+   "date": "2016-02-13 14:43:26",
+   "author": "Enric",
+   "licence": "CC BY-SA 4.0"
+  },
+  "24h": {
+   "file": "p24/046_Casa_Pere_Llibre_pg._de_Gràcia_24_Barcelona_fris_de_la_façana_lateral.jpg",
+   "title": "046 Casa Pere Llibre, pg. de Gràcia 24 (Barcelona), fris de la façana lateral.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:046_Casa_Pere_Llibre,_pg._de_Gr%C3%A0cia_24_(Barcelona),_fris_de_la_fa%C3%A7ana_lateral.jpg",
+   "date": "2016-02-13 14:37:56",
+   "author": "Enric",
+   "licence": "CC BY-SA 4.0"
+  },
+  "hotel": {
+   "url": "https://www.hotelpraktikessens.com and its page on booking.com",
+   "date": "2019 to 2024",
+   "licence": "not stated; looked at, not copied"
+  },
+  "gta": {
+   "url": "https://gtaeuropa.com/ca/project/passeig-de-gracia-24/",
+   "date": "works finished in 2019",
+   "licence": "text only"
+  }
+ },
+ "plot": {
+  "name": "Casa Pere Llibre",
+  "model": "src/models/casa_pere_llibre.js",
+  "shop": "src/stores/oassis.js",
+  "facts": [
+   {
+    "what": "three bays; storeys at 6.22, 10.12, 13.6 and 17.1 m; cornice at 21.7 m; strapwork, scalloped arches and railings floor by floor",
+    "grade": "B",
+    "sources": [
+     "24a",
+     "24b",
+     "lidar"
+    ]
+   },
+   {
+    "what": "windows of the first floor open down to the slab behind pierced railings; canopy with eleven shells and stepped merlons",
+    "grade": "A",
+    "sources": [
+     "24b"
+    ]
+   },
+   {
+    "what": "esgrafiat: raised yellow interlace of crosses, squares and crossing bands on red, tile 0.34 by 0.27 m",
+    "grade": "B",
+    "sources": [
+     "24b"
+    ],
+    "note": "height of the bands estimated at 0.02 m"
+   },
+   {
+    "what": "parapet: ten, fourteen and eleven balusters with pointed arches between four piers",
+    "grade": "A",
+    "sources": [
+     "24a",
+     "24b"
+    ],
+    "note": "counted in 2005, seen again in 2022"
+   },
+   {
+    "what": "two reliefs over the ground floor, ancient and modern world",
+    "grade": "A",
+    "sources": [
+     "24b",
+     "gate"
+    ],
+    "note": "figures traced from photographs of both panels; depth of 0.11 m estimated from the shadows"
+   },
+   {
+    "what": "Oassis Natural Cooking: grid of small panes, golden letters, red line below",
+    "grade": "A",
+    "sources": [
+     "24b"
+    ]
+   },
+   {
+    "what": "that Oassis still stood there in September 2024",
+    "grade": "C",
+    "sources": [
+     "24b"
+    ],
+    "note": "last photograph 2022"
+   },
+   {
+    "what": "dining room",
+    "grade": "A",
+    "sources": [
+     "24c"
+    ],
+    "note": "2019"
+   },
+   {
+    "what": "a hotel from the ground floor to the top since 2019, Praktik Èssens; flats before. White sheer curtains, dark brown frames",
+    "grade": "B",
+    "sources": [
+     "hotel",
+     "gta",
+     "24b"
+    ]
+   },
+   {
+    "what": "passage side: bays at 2.92, 5.88 and 8.84 m from the front, the stairs from 11.1 to 16.1 m and 0.22 m further out, bays at 18.84, 21.74 and 24.71 m, then a blank end with small arched windows under hoods",
+    "grade": "B",
+    "sources": [
+     "24e",
+     "24d"
+    ],
+    "note": "squared up from the photograph of 2016, which has both ends of the house in it: camera solved on both corners at two heights, seventeen dots of the four strings and seven of the low house, eye 1.5 m above the passage. The front bays from 2021, scaled to it. An earlier reading had six equal bays"
+   },
+   {
+    "what": "windows of the stairs half a storey off the others, wide round arches on corbelled slabs between narrow panels",
+    "grade": "B",
+    "sources": [
+     "24e",
+     "24d"
+    ],
+    "note": "depth of 0.22 m from the shift against the wall; panels simplified"
+   },
+   {
+    "what": "marble doorway under the stairs: horseshoe arch of nineteen scallops, two free columns, two raised rings and a frame, dark double door with a carved fan, number 24",
+    "grade": "A",
+    "sources": [
+     "24f",
+     "24e"
+    ],
+    "note": "sizes from the photograph of 2015, scaled to 24e. That it stands so after the works of 2019 is inferred (C)"
+   },
+   {
+    "what": "passage side of the ground floor: mauve for 0.6 m, then beige with deep openings, the first one behind the leaf of the gate, and lattice between them",
+    "grade": "A",
+    "sources": [
+     "24d",
+     "26c"
+    ],
+    "note": "a photograph of about 2015 shows it brown with a window, a sign and a board; those of 2021 and 2024 do not"
+   },
+   {
+    "what": "ground floor behind the stairs: stone blocks, two doors and two small windows, over them a low storey of twin arches with balustrades and lattice",
+    "grade": "B",
+    "sources": [
+     "24e"
+    ],
+    "note": "state of 2016"
+   },
+   {
+    "what": "low house behind it: 10.4 m on the passage and 12 m deep, two pairs of keyhole windows with stars of iron, a door with the same star, three horseshoe windows with railings, chains on the stone, cornice, parapet with posts",
+    "grade": "B",
+    "sources": [
+     "24e",
+     "24g",
+     "hotel",
+     "lidar"
+    ],
+    "note": "chains red since 2019; private terraces with wooden screens on its roof from the orthophotographs, their number inferred"
+   },
+   {
+    "what": "entrance of the hotel in the one-storey part at its end: doubled pilasters, frieze with a procession, pierced balustrade, name on a black bar, square sign, two olive trees in clay pots",
+    "grade": "A",
+    "sources": [
+     "24h",
+     "hotel"
+    ],
+    "note": "the seventeen figures are simplified and the carved line of the jeweller Valentí on the cornice is left out"
+   },
+   {
+    "what": "terrace over the entrance: planks, spiked railing, doors like the windows, striped couches, box trees, bulbs",
+    "grade": "A",
+    "sources": [
+     "hotel",
+     "24e",
+     "lidar"
+    ],
+    "note": "the first door 2 m from the corner is measured, the other two and the places of the furniture are inferred (C)"
+   },
+   {
+    "what": "rear wall of the tall house: strings and one column of wide windows, 1.9 by 1.5 m",
+    "grade": "C",
+    "sources": [
+     "24e"
+    ],
+    "note": "the rest of it is hidden in the photograph; state of 2016"
+   },
+   {
+    "what": "height of the low house and of the storey behind the stairs",
+    "grade": "D",
+    "sources": [
+     "lidar"
+    ],
+    "note": "known to differ: the passage falls by 1.6 m at the end of the tall house and by 2.2 m at the entrance, the land of the game (a grid of 16 m) is level there. The low house therefore stands 1.32 m too high and the storey of twin arches is 2.7 m high, not 4 m"
+   },
+   {
+    "what": "what fills the openings on the passage; the red neon sign seen in the second one in 2024",
+    "grade": "D",
+    "sources": [
+     "26c"
+    ],
+    "note": "not legible, left out"
+   }
+  ],
+  "front": [
+   75.54,
+   85.61
+  ],
+  "width": 10.07,
+  "pavement_above_sea": 23.871,
+  "roof": [
+   {
+    "what": "terrace at 21.15 m, plant deck at 24.6 m behind a white parapet, box over the passage side at 25.9 m",
+    "grade": "A",
+    "sources": [
+     "ortho",
+     "lidar"
+    ]
+   },
+   {
+    "what": "dark violet panels, white boxes, ducts, blue panel",
+    "grade": "B",
+    "sources": [
+     "ortho",
+     "ortho24",
+     "lidar"
+    ],
+    "note": "what the panels are is not known"
+   },
+   {
+    "what": "pale squares on the front terrace built as pergolas",
+    "grade": "C",
+    "sources": [
+     "ortho",
+     "ortho24"
+    ],
+    "note": "could be awnings or mats"
+   },
+   {
+    "what": "parapets, thin railings, antennas and the look of the walls between the roofs",
+    "grade": "C",
+    "sources": [
+     "ortho"
+    ],
+    "note": "their run is read from shadows on the orthophotograph; heights of 0.3 to 1 m, profiles and colours of the walls are inferred"
+   }
+  ]
+ }
+}

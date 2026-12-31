@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#20252d">
+  <title>Expression studio · Portrait and mannequin</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <main>
+    <section class="stage" aria-label="Linked views">
+      <div class="views">
+        <section class="view" aria-labelledby="model-title">
+          <header>
+            <h2 id="model-title">Mannequin</h2>
+            <button id="points" class="switch" role="switch" aria-checked="true" aria-label="Motion points" aria-describedby="point-help"><span>Motion </span>points<i></i></button>
+          </header>
+          <div class="viewport" id="model-view" tabindex="0">
+            <div class="picture"><canvas id="mannequin" aria-label="Untextured Blender head"></canvas></div>
+            <span id="loading" role="status">Loading mesh…</span>
+          </div>
+        </section>
+        <section class="view" aria-labelledby="portrait-title">
+          <header>
+            <h2 id="portrait-title">Portrait</h2>
+            <span id="status" role="status">Loading…</span>
+            <button id="retry" hidden>Try again</button>
+            <a id="save" hidden aria-label="Save transparent portrait PNG" title="Save transparent portrait PNG" download="Portrait.png"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Save PNG</span></a>
+          </header>
+          <div class="viewport" id="viewport" tabindex="0">
+            <div class="picture" id="picture">
+              <canvas id="preview" hidden></canvas>
+              <img id="render" alt="" draggable="false" hidden>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="view-controls">
+        <div id="meter" title="Distance from neutral, in millimetres. Turning the head does not count.">
+          <span id="point-help">Points show surface movement from neutral, starting at 0.1 mm. Red marks 5 mm or more. Turns do not count.</span>
+          <span class="scale" aria-hidden="true">0.1<i></i>5+ mm</span>
+          <span id="peak">Peak 0.0 mm</span>
+        </div>
+        <div class="toolbar" role="group" aria-label="Zoom and center both heads">
+          <button id="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+          <button id="zoom" title="Reset zoom">1×</button>
+          <button id="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+          <button id="center" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <span id="angles"><svg viewBox="0 0 24 24"><path d="M7 6 3 10l4 4M3 10h13m1 0 4 4-4 4M21 14H8"/></svg>Drag either head to turn</span>
+      </div>
+    </section>
+    <aside>
+      <section>
+        <header>
+          <h1 id="expression-title">Expression</h1>
+          <button id="reset"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg>Reset all</button>
+        </header>
+        <div id="expressions" role="group" aria-labelledby="expression-title"></div>
+        <div class="intensity">
+          <label for="strength">Intensity</label>
+          <input type="range" min="0" max="100" value="100" id="strength" disabled>
+          <output for="strength">100%</output>
+          <button id="compare" aria-label="Hold to see neutral expression" disabled><svg viewBox="0 0 24 24"><path d="M3 5v14M21 5v14M3 12h18M10 6h4v12h-4z"/></svg>Hold for neutral</button>
+        </div>
+      </section>
+      <section>
+        <header>
+          <h2 id="hair-title">Hair</h2>
+          <button id="rain" class="switch" role="switch" aria-checked="false"><svg viewBox="0 0 24 24"><path d="M9 15H7a5 5 0 0 1-.2-10A6.2 6.2 0 0 1 18 7a4 4 0 1 1 0 8h-1M7 18l-1 2m7-6-2 5m6-1-1 2"/></svg>Rain<i></i></button>
+        </header>
+        <div id="hair" role="group" aria-labelledby="hair-title"></div>
+        <div class="color-label"><span id="color-title">Hair color</span><span id="color-name"></span></div>
+        <div id="colors" role="group" aria-labelledby="color-title"></div>
+      </section>
+    </aside>
+  </main>
+  <script type="module" src="studio.js"></script>
+</body>
+</html>

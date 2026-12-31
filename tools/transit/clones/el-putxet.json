@@ -1,0 +1,72 @@
+{
+  "vault": {
+    "photo": "cm-Estació_del_Putxet.jpg",
+    "p": [
+      -4.4,
+      1.6,
+      -26
+    ],
+    "yaw": 164,
+    "pitch": 5,
+    "f": 24
+  },
+  "via1": {
+    "photo": "fgc-P170915012.jpg",
+    "p": [
+      4.7,
+      1.6,
+      -26
+    ],
+    "yaw": 194,
+    "pitch": 3,
+    "f": 18
+  },
+  "mouth": {
+    "photo": "fgc-P170915067.jpg",
+    "p": [
+      -4.8,
+      1.6,
+      -1.4
+    ],
+    "yaw": 90,
+    "pitch": 4,
+    "f": 34
+  },
+  "bench": {
+    "photo": "fgc-P170915071.jpg",
+    "p": [
+      -4.8,
+      1.6,
+      13.4
+    ],
+    "yaw": 90,
+    "pitch": 2,
+    "f": 33
+  },
+  "pavilion": {
+    "photo": "fgc-P170915047.jpg",
+    "zone": "h0",
+    "along": true,
+    "p": [
+      -31.4,
+      9.15,
+      -9.2
+    ],
+    "yaw": 78,
+    "pitch": -4,
+    "f": 18
+  },
+  "stair": {
+    "photo": "fgc-P170915052.jpg",
+    "zone": "h3",
+    "along": true,
+    "p": [
+      -9.6,
+      4.35,
+      -12.4
+    ],
+    "yaw": -84,
+    "pitch": 12,
+    "f": 20
+  }
+}

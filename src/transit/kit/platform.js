@@ -2,20 +2,31 @@
 import * as THREE from 'three'; import { T, track, point } from '../timetable.js'; import { Shape, Way, breath } from './shape.js'; import { signs, hang, Screen, plainStreet } from './signs.js'; import { screen } from './screen.js';
 
 export const RAIL = -1.05;
-const wide = line => /^L1$/.test(line) ? 1.62 : line === 'R4' ? 1.58 : /^(L6|L7|S|L8|R|FGC)/.test(line) ? 1.48 : 1.44; // from the middle of the track to the rim of the platform
+const wide = line => /^L1$/.test(line) ? 1.62 : line === 'R4' ? 1.58 : /^(L6|L7|L8|L12|S|R|FGC)/.test(line) ? 1.48 : 1.44; // from the middle of the track to the rim of the platform
 const gauge = line => line === 'L1' ? 1.674 : 1.435, dark = c => new THREE.Color(c).getHSL({}).l;
 
 /** The tracks of a part: which run through it, where they lie. Null if the timetable does not know it. */
 export function survey(id, part, S) {
   const ids = [part.line, ...(part.lines || [])].join('/').split(/[\/:, ]+/).flatMap(l => /^L(9|10)$/.test(l) ? [l + 'S', l + 'N'] : [l]), L = []; T.tracks.forEach((t, i) => { for (const s of t.stops) if (s.stop.station === id && t.lines.map(q => typeof q === 'number' ? T.lines[q].id : q.id || q).some(q => ids.includes(q))) { const W = track(i), m = s.m - (t.length || 86) / 2, p = point(W, m, {}); L.push({ i, W, m, front: s.m, x: p.x, z: p.z, yaw: p.yaw, y: s.stop.y ?? p.y - RAIL, rail: p.y, stop: s.stop, line: T.lines.find(l => ids.includes(l.id)) }); } }); if (!L.length) return null;
-  const A = L[part.pair?.[0] ?? 0] || L[0], c = Math.cos(A.yaw), s = Math.sin(A.yaw); for (const q of L) { q.side = (q.x - A.x) * c + (q.z - A.z) * s; q.back = Math.cos(q.yaw - A.yaw) < 0; } let B = L.filter(q => q.back).sort((a, b) => Math.abs(a.side) - Math.abs(b.side))[0] || null; if (part.layout === 'island') { const w = ([].concat(part.platform || 6)[0]) + 2 * wide(A.line.id), fit = L.filter(q => Math.abs(q.side) > 4.4).sort((a, b) => Math.abs(Math.abs(a.side) - w) - Math.abs(Math.abs(b.side) - w))[0]; if (fit) B = fit; else if (B) part.layout = 'side'; } /* an island lies between tracks that leave room for it */ if (part.pair) B = L[part.pair[1]]; /* a station of several islands says which two tracks each of them lies between */ return { A, B: B && Math.abs(B.side) < 22 ? B : null, all: L, line: A.line };
+  const A = L[part.pair?.[0] ?? 0] || L[0], c = Math.cos(A.yaw), s = Math.sin(A.yaw); for (const q of L) { q.side = (q.x - A.x) * c + (q.z - A.z) * s; q.back = Math.cos(q.yaw - A.yaw) < 0; } let B = L.filter(q => q.back).sort((a, b) => Math.abs(a.side) - Math.abs(b.side))[0] || null; if (part.layout === 'island') { const w = ([].concat(part.platform || 6)[0]) + 2 * wide(A.line.id), fit = L.filter(q => Math.abs(q.side) > 4.4).sort((a, b) => Math.abs(Math.abs(a.side) - w) - Math.abs(Math.abs(b.side) - w))[0]; if (fit) B = fit; else if (B) part.layout = 'side'; } /* an island lies between tracks that leave room for it */ if (part.twin) B = { ...A, side: part.twin }; /* the other track of a terminus, which no train of the timetable uses, so many metres to the right of the one that does */ if (part.pair) B = L[part.pair[1]]; /* a station of several islands says which two tracks each of them lies between */ if (part.layout === 'single' && part.side && B && Math.abs(B.side) < 1) B = null; return { A, B: B && Math.abs(B.side) < 22 ? B : null, all: L, line: A.line };
+}
+
+const STEP = 4, BEYOND = 30;
+/** The way of a platform, in the frame of its station: half-way between its two tracks where the platform has its middle, and beside the first one all along. Where the second track comes nearer or goes farther off by a hand's breadth or more, all that lies on its side goes with it. */
+export function between(V, half, rim, frame) {
+  const D = V.B?.side || 0, P = [], C = Math.cos(frame.yaw), K = Math.sin(frame.yaw), seen = []; for (let s = -half - BEYOND; s <= half + BEYOND + .1; s += STEP) { const p = point(V.A.W, V.A.m + s, {}), x = p.x + Math.cos(p.yaw) * D / 2 - frame.x, z = p.z + Math.sin(p.yaw) * D / 2 - frame.z; P.push([x * C + z * K, z * C - x * K]); if (D) seen.push({ s, by: apart(p, V.B, s) - D }); }
+  const way = new Way(P, -half - BEYOND), known = seen.filter(q => !Number.isNaN(q.by)), most = Math.max(...known.filter(q => Math.abs(q.s) <= half).map(q => Math.abs(q.by)), 0); if (most < .3 || most > Math.abs(D) * .45) return way;
+  const by = seen.map(q => Number.isNaN(q.by) ? known.reduce((a, b) => Math.abs(b.s - q.s) < Math.abs(a.s - q.s) ? b : a).by : q.by), sg = Math.sign(D), near = Math.min(rim + .6, Math.abs(D) * .38); return way.stray(sg * (near - Math.abs(D) / 2), sg * (Math.abs(D) / 2 - near), by);
+}
+/** How far to the right of a point p of the first track the other one lies, s metres on from the middle of the platform. NaN beyond its end. */
+function apart(p, B, s) {
+  const c = Math.cos(p.yaw), k = Math.sin(p.yaw), to = B.back ? -1 : 1, q = {}; let m = B.m + to * s, on = 0; for (let i = 0; i < 5; i++) { point(B.W, m, q); on = (q.x - p.x) * k - (q.z - p.z) * c; m -= to * on; } return Math.abs(on) > .5 ? NaN : (q.x - p.x) * c + (q.z - p.z) * k;
 }
 
 /** Builds it into S (frame of the station) and tells what the halls need: { way, y, half, exits, ... }. */
 export function platform(S, part, V, sheet, zone) {
   const line = V.line, half = (part.length || 90) / 2, D = V.B ? Math.abs(V.B.side) : 0, rightOfA = V.B ? Math.sign(V.B.side) : 0, mid = V.B ? V.B.side / 2 : 0, Wd = [].concat(part.platform || 3.4), rim = wide(line.id), F = S.floors, f = S.finishes, fr = S.frame, y = V.A.y - fr.y;
-  // the way runs half-way between the two tracks, in the frame of the station
-  const P = [], c0 = Math.cos(-fr.yaw), s0 = Math.sin(-fr.yaw); for (let s = -half - 30; s <= half + 30.1; s += 4) { const p = point(V.A.W, V.A.m + s, {}), x = p.x + Math.cos(p.yaw) * mid - fr.x, z = p.z + Math.sin(p.yaw) * mid - fr.z; P.push([x * c0 - z * s0, x * s0 + z * c0]); } const way = new Way(P, -half - 30);
+  const way = between(V, half, rim, fr);
   const xA = -mid, xB = V.B ? mid : null, tracks = V.B ? [Math.min(xA, xB), Math.max(xA, xB)] : [0], lay = part.layout, box = part.shape !== 'vault', h = part.doors ? Math.max(3.2, Math.min(3.6, part.ceiling?.height || 3.4)) : part.high || (box ? 4.15 : 4.9);
   // which strips of floor there are: [x0, x1, side the wall is on (0 none), rims]
   const strips = [], last = tracks[tracks.length - 1]; if (lay === 'island') strips.push({ x0: tracks[0] + rim, x1: last - rim, wall: 0, rims: [-1, 1] }); else { if (lay === 'both' && last - tracks[0] > 2 * rim + 2) strips.push({ x0: tracks[0] + rim, x1: last - rim, wall: 0, rims: [-1, 1] }); if (V.B || lay !== 'single') { const a = last + rim; strips.push({ x0: a, x1: a + (Wd[lay === 'both' ? 2 : 0] || Wd[0]), wall: 1, rims: [-1] }); } if (V.B) { const a = tracks[0] - rim; strips.push({ x0: a - (Wd[lay === 'both' ? 0 : 1] || Wd[0]), x1: a, wall: -1, rims: [1] }); } if (!V.B && lay === 'single') strips.push(part.side < 0 ? { x0: -rim - Wd[0], x1: -rim, wall: -1, rims: [1] } : { x0: rim, x1: rim + Wd[0], wall: 1, rims: [-1] }); }

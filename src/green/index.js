@@ -10,6 +10,11 @@ import * as P from './place.js';
 import { Wild, TILE } from './wild.js';
 import { Woods, loadWoods, groundAt, treesNear, KIND } from './woods.js';
 import { CELL, cellOf, unpackTrees, unpackPlants } from '../pack.js';
+import * as tarongers from '../tarongers/plan.js';
+import * as agency from '../agency/site.js';
+import { gardensOf } from '../fargues/index.js';
+
+const plots = [tarongers, agency], plotReach = CELL / 2 + 40;
 
 const macia = CAT.placa_francesc_macia;
 const [gardenX, gardenZ] = project(...macia.meta.at);
@@ -37,12 +42,17 @@ export class Greenery {
       else if (dx > 0) T[i] = [P.KINDS.indexOf('nettle_tree/0'), 1.22, .97, 0, .51];
       else if (dz > 12) T[i] = [P.KINDS.indexOf('tipuana/0'), 1.12, 1.09, 0, .36];
     });
-    yield; trees.forEach((o, i) => { const [k, sx, sy, pit, tint] = T[i] || [1, 1, 1, 0, .5], K = kinds[k]; if (!K || pit !== 1 && pit !== 2 && groundAt(o.x, o.z)) return; /* the woods have their own trees, measured from the air */ Object.assign(o, { kind: K, sx, sy, scale: sy, tint, phase: hash(o.id, 12), yaw: this.lean(o, k, pit), y: KERB, tall: P.SIZE[P.KINDS[k]][0] * sy, pit }); all.push(o); this.s.post(o.x, o.z, Math.max(.1, (K.geo.userData.girth || .1) * sx * 1.15)); });
+    for (const { ORIGIN: [x, z], inPlot } of plots) {
+      if (Math.abs(c.x - x) > plotReach || Math.abs(c.z - z) > plotReach) continue;
+      trees.forEach((tree, i) => { if (inPlot(tree.x, tree.z)) T[i] = [-1]; });
+    }
+    const villas = yield* gardensOf(c); yield; trees.forEach((o, i) => { const [k, sx, sy, pit, tint] = T[i] || [1, 1, 1, 0, .5], K = kinds[k]; if (!K || pit !== 1 && pit !== 2 && groundAt(o.x, o.z)) return; /* the woods have their own trees, measured from the air */ if (villas && pit !== 1 && pit !== 2 && villas.ousts(o.x, o.z, .4)) return; Object.assign(o, { kind: K, sx, sy, scale: sy, tint, phase: hash(o.id, 12), yaw: this.lean(o, k, pit), y: KERB, tall: P.SIZE[P.KINDS[k]][0] * sy, pit }); all.push(o); this.s.post(o.x, o.z, Math.max(.1, (K.geo.userData.girth || .1) * sx * 1.15)); });
     const wide = o => (o.kind.geo.userData.girth || .1) * o.sx; yield;
     trees.forEach(o => { if (!o.pit) return; const w = wide(o), k = o.pit === 3 ? Math.max(.7, w / .3) : Math.min(1.5, Math.max(.8, w / .36)), q = o.pit === 3 ? 0 : (this.s.nearest(o.x, o.z, 20, 7)?.dx ?? 1); all.push({ x: o.x, y: (BCN ? KERB : this.s.deck?.(o.x, o.z) ?? KERB) + (o.pit === 3 ? .012 : 0), z: o.z, yaw: o.pit === 3 ? o.yaw : Math.acos(Math.max(-1, Math.min(1, q))) * Math.sign(this.s.nearest(o.x, o.z, 20, 7)?.dz || 1), sx: k, sy: 1, tint: o.tint, phase: 0, kind: pot[o.pit - 1] }); });
     // what has blown against the kerb under planes, tipuanas and jacarandas in flower
     yield; let n = 0; for (const o of trees) { if (++n % 60 === 0) yield; const v = { plane_tree: 0, tipuana: 1, jacaranda: 2 }[o.kind?.id]; if (v === undefined || (o.pit !== 1 && o.pit !== 2) || hash(o.id, 14) > (v ? .85 : .6)) continue; const q = this.s.nearest(o.x, o.z, 12, 6); if (!q) continue; const w = this.s.w[q.e] / 2 - .42, l = Math.hypot(o.x - q.x, o.z - q.z) || 1, nx = (o.x - q.x) / l, nz = (o.z - q.z) / l, a = (hash(o.id, 15) - .5) * 3, x = q.x + nx * w + q.dx * a, z = q.z + nz * w + q.dz * a; if (l < w || cellOf(x) !== c.cx || cellOf(z) !== c.cz || cellOf(x + nx * .9) !== c.cx || cellOf(z + nz * .9) !== c.cz /* the ground next door may not be there yet */ || this.s.surface(x, z) !== 0 || this.s.surface(x + nx * .9, z + nz * .9) !== 1) continue; all.push({ x, y: .012, z, yaw: Math.atan2(nx, -nz), sx: .9 + o.tint * .3, sy: 1, tint: hash(o.id, 16), phase: 0, kind: drift[v] }); }
-    yield; for (const [k, x, z, y, yaw, s, tint] of (g?.plants ? unpackPlants(g.plants, c.cx, c.cz) : [])) { if (++n % 300 === 0) yield; if (this.s.bare?.(x, z) || garden && macia.onIsland(x, z)) continue; const K = more[k], hedge = K.id === 'hedge' || K.id === 'pittosporum'; all.push({ x, y: KERB + y + (/hedge|shrub|bed|oleander|pittosporum/.test(K.id) ? .01 : 0), z, yaw: hedge && tint > .5 ? yaw + Math.PI : yaw, sx: s, sy: hedge ? (K.id === 'hedge' ? 1 : s) * (.95 + tint * .1) : s, tint: hedge ? .4 + tint * .2 : tint, phase: tint, kind: K }); if ((hedge && (K.v || K.id === 'pittosporum')) || K.id === 'oleander') this.s.post(x, z, .75); }
+    yield; for (const [k, x, z, y, yaw, s, tint] of (g?.plants ? unpackPlants(g.plants, c.cx, c.cz) : [])) { if (++n % 300 === 0) yield; if (this.s.bare?.(x, z) || garden && macia.onIsland(x, z)) continue; const K = more[k], hedge = K.id === 'hedge' || K.id === 'pittosporum'; if (villas?.ousts(x, z, hedge ? .62 : .4)) continue; all.push({ x, y: KERB + y + (/hedge|shrub|bed|oleander|pittosporum/.test(K.id) ? .01 : 0), z, yaw: hedge && tint > .5 ? yaw + Math.PI : yaw, sx: s, sy: hedge ? (K.id === 'hedge' ? 1 : s) * (.95 + tint * .1) : s, tint: hedge ? .4 + tint * .2 : tint, phase: tint, kind: K }); if ((hedge && (K.v || K.id === 'pittosporum')) || K.id === 'oleander') this.s.post(x, z, .75); }
+    if (villas) yield* this.p.w.gardens.plant(c, all, kinds, P.SIZE, more[P.PLANTS.indexOf('hedge/2')]);
     { const L = []; treesNear(c.x, c.z, 363, (x, z, h) => { if (cellOf(x) === c.cx && cellOf(z) === c.cz) L.push([x, z, h]); }); let m = 0; for (const [x, z, h] of L) { if (++m % 150 === 0) yield; if (this.s.nearest(x, z, 14, 7)) this.s.post(x, z, .08 + h * .012); } } // trunks of the woods beside a road are solid
     { const n = Math.ceil(CELL / 2 / TILE), i0 = Math.round(c.x / TILE), j0 = Math.round(c.z / TILE); let m = 0; for (let j = j0 - n; j <= j0 + n; j++) for (let i = i0 - n; i <= i0 + n; i++) { if (++m % 900 === 0) yield; const o = this.woods.wild.thorn(i, j); if (o && cellOf(o.x) === c.cx && cellOf(o.z) === c.cz && this.s.nearest(o.x, o.z, 14, 7)) this.s.post(o.x, o.z, o.wide); } } // so are agaves and prickly pears
     yield; yield* this.forest.plant(c, all); yield* this.lawn.add(c);

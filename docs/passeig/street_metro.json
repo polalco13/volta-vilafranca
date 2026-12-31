@@ -1,0 +1,274 @@
+{
+ "sources": {
+  "metro_a": {
+   "file": "mly/477025486946110.jpg",
+   "title": "Mapillary 477025486946110",
+   "page": "https://www.mapillary.com/app/?pKey=477025486946110",
+   "date": "2017-05-07",
+   "licence": "CC BY-SA 4.0",
+   "note": "The whole parapet from the road",
+   "camera": {
+    "s": 76.14,
+    "t": -4.54,
+    "above_road": 1.3,
+    "fov": 46.9
+   }
+  },
+  "metro_b": {
+   "file": "mly/489374888873681.jpg",
+   "title": "Mapillary 489374888873681",
+   "page": "https://www.mapillary.com/app/?pKey=489374888873681",
+   "date": "2017-11-18",
+   "licence": "CC BY-SA 4.0",
+   "note": "The upper end: pier, escalator, panes, lit hand rails, sign",
+   "camera": {
+    "s": 90.57,
+    "t": -28.4,
+    "above_road": 1.6,
+    "fov": 47.4
+   }
+  },
+  "metro_c": {
+   "file": "mly/586647045629625.jpg",
+   "title": "Mapillary 586647045629625",
+   "page": "https://www.mapillary.com/app/?pKey=586647045629625",
+   "date": "2017-11-18",
+   "licence": "CC BY-SA 4.0",
+   "note": "The same from further up"
+  },
+  "metro_d": {
+   "file": "mly/1111105432707448.jpg",
+   "title": "Mapillary 1111105432707448",
+   "page": "https://www.mapillary.com/app/?pKey=1111105432707448",
+   "date": "2017-03-14",
+   "licence": "CC BY-SA 4.0",
+   "note": "Lift and stairwell of the car park; camera solved on nine corners, residuals 1 to 21 dots at 2048 wide",
+   "camera": {
+    "s": 61.75,
+    "t": 3.86,
+    "above_road": 3.05,
+    "fov": 92.2
+   }
+  },
+  "metro_e": {
+   "file": "mly/1120567316765862.jpg",
+   "title": "Mapillary 1120567316765862",
+   "page": "https://www.mapillary.com/app/?pKey=1120567316765862",
+   "date": "2025-05-27",
+   "licence": "CC BY-SA 4.0",
+   "note": "The even side fenced off for works"
+  },
+  "metro_map": {
+   "title": "City map 1:500, edition 2026",
+   "author": "ICGC and AMB",
+   "licence": "CC BY 4.0"
+  },
+  "metro_lidar": {
+   "title": "LiDAR survey, the points of the block",
+   "author": "ICGC",
+   "licence": "CC BY 4.0"
+  },
+  "metro_o20": {
+   "title": "Orthophotograph 2020, 10 cm",
+   "date": "2020",
+   "author": "ICGC",
+   "licence": "CC BY 4.0"
+  },
+  "metro_o24": {
+   "title": "Orthophotograph 2024, 25 cm",
+   "date": "2024",
+   "author": "ICGC",
+   "licence": "CC BY 4.0"
+  }
+ },
+ "plots": [
+  {
+   "name": "Metro Passeig de Gràcia, entrance at Gran Via",
+   "model": "boca_passeig_de_gracia",
+   "facts": [
+    {
+     "what": "It stood there in September 2024",
+     "grade": "A",
+     "sources": [
+      "metro_o24",
+      "metro_map"
+     ],
+     "note": "The orthophotograph of 2024 shows the end wall, the two lanes and the bright floor plate; the map of 2026 draws the same walls."
+    },
+    {
+     "what": "Walls on three sides, two lanes, open at the upper end",
+     "grade": "A",
+     "sources": [
+      "metro_map",
+      "metro_o20"
+     ],
+     "note": "Walls about 0.28 m thick; the thickness is read from the orthophotograph."
+    },
+    {
+     "what": "First step at s 60.3, foot at s 55.2, 2.8 m down",
+     "grade": "A",
+     "sources": [
+      "metro_lidar"
+     ],
+     "note": "Straight line through the points in the stair lane. The map draws lines from s 61.3; the first of them is not a step."
+    },
+    {
+     "what": "The escalator bends down at s 60.1 at 30 degrees; floor plate s 62 to 63.4",
+     "grade": "A",
+     "sources": [
+      "metro_lidar",
+      "metro_o20"
+     ],
+     "note": "That it carries people up is inferred (C)."
+    },
+    {
+     "what": "Parapet: dark stone 0.46 m, pale band to 0.64 m, iron railing with a broad top to 0.89 m",
+     "grade": "B",
+     "sources": [
+      "metro_a",
+      "metro_b",
+      "metro_lidar"
+     ],
+     "note": "LiDAR finds the top of the wall 0.5 to 0.7 m above the ground. The kind and colour of the dark stone are judged from shaded photographs."
+    },
+    {
+     "what": "Balusters about 0.18 m apart, every fifth a post",
+     "grade": "B",
+     "sources": [
+      "metro_a"
+     ],
+     "note": ""
+    },
+    {
+     "what": "Panes and two steel tubes that close in a loop, 1.12 and 0.86 m high, between the lanes",
+     "grade": "B",
+     "sources": [
+      "metro_b",
+      "metro_c"
+     ],
+     "note": ""
+    },
+    {
+     "what": "Hand rails with a line of amber light",
+     "grade": "A",
+     "sources": [
+      "metro_b",
+      "metro_c"
+     ],
+     "note": "On the stairs and beside the escalator. That on the wall of the side road is inferred (C)."
+    },
+    {
+     "what": "Red box with white lozenges on a pole, 0.5 by 0.5 by 0.92 m, foot at 3.65 m",
+     "grade": "B",
+     "sources": [
+      "metro_b",
+      "metro_c"
+     ],
+     "note": "Seen in November 2017; that it still hung there in September 2024 is grade C. The small round mark is lettered TMB by inference."
+    },
+    {
+     "what": "Steps with a landing after 2.5 m once the station is built",
+     "grade": "D",
+     "sources": [],
+     "note": "The game's own stairs have it. The real flight has none."
+    },
+    {
+     "what": "Colours of the walls below the pavement",
+     "grade": "C",
+     "sources": [
+      "metro_b"
+     ],
+     "note": "Taken from the hall that the game builds below."
+    }
+   ]
+  },
+  {
+   "name": "Saba car park Passeig de Gràcia, way down on foot",
+   "model": "aparcament_saba_gracia",
+   "facts": [
+    {
+     "what": "Stairwell and lift stood there in September 2024",
+     "grade": "A",
+     "sources": [
+      "metro_o24",
+      "metro_o20"
+     ],
+     "note": "Both orthophotographs show them at one place. In May 2025 a fence hid the place (metro_e)."
+    },
+    {
+     "what": "Two flights with a landing 1.73 m down between s 63.8 and 64.9; the first begins at s 67.6 on the pavement side",
+     "grade": "A",
+     "sources": [
+      "metro_lidar",
+      "metro_o20"
+     ],
+     "note": "How far the second goes down is only known to s 67 (-2.85 m)."
+    },
+    {
+     "what": "Glass 1.0 m high on dark posts with a bronze-coloured bar, open towards the lift",
+     "grade": "B",
+     "sources": [
+      "metro_d",
+      "metro_map"
+     ],
+     "note": ""
+    },
+    {
+     "what": "Dark iron rail between the flights, steel hand rail at the pavement side",
+     "grade": "A",
+     "sources": [
+      "metro_d"
+     ],
+     "note": ""
+    },
+    {
+     "what": "Round panel with a round hole on the wall between the flights",
+     "grade": "B",
+     "sources": [
+      "metro_d"
+     ],
+     "note": "Its place and size, 2.1 m across with a hole of 0.9 m, are read by eye. The hole goes through: the other flight shows in it."
+    },
+    {
+     "what": "Lift: glass box 3.2 by 2.35 m, 4.3 m high, flat roof of greenish glass",
+     "grade": "A",
+     "sources": [
+      "metro_lidar",
+      "metro_o20",
+      "metro_map"
+     ],
+     "note": "47 points on the roof at 4.25 to 4.5 m."
+    },
+    {
+     "what": "Names 'saba°' and 'VIA T' on the lift and 'saba°' on the parapet",
+     "grade": "B",
+     "sources": [
+      "metro_d"
+     ],
+     "note": "March 2017. Whether they were the same in September 2024 is grade C; two small lines under VIA T cannot be read and are left out."
+    },
+    {
+     "what": "Doors of the lift towards the inner pavement, the car and its gear",
+     "grade": "C",
+     "sources": [
+      "metro_d"
+     ],
+     "note": "No photograph shows the door."
+    },
+    {
+     "what": "Low steel rail between the lift and the kerb",
+     "grade": "B",
+     "sources": [
+      "metro_d"
+     ],
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "left_out": [
+  "Advertising column of November 2017 near s 75 (metro_b, metro_c)",
+  "Large advertising panel beyond the entrance in May 2017 (metro_a)",
+  "Cones and iron covers that a rule had put into the openings"
+ ]
+}

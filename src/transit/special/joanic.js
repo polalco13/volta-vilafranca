@@ -1,0 +1,17 @@
+// Joanic, L4 (1973): a tube of bent, perforated sheet over each track, dark as an oven, and along the platform one long wall of glossy orange boards under fins of pale metal; the hall across the tracks is orange too.
+import { gallery, tubes, ledge, finish, LETTERS } from './clones/l4.js';
+
+const orange = S => S.finishes.add({ kind: 'panel', color: '#a64e14', joint: '#4a1f08', size: [240, 58], gap: .35, gloss: .9 }), cream = S => S.finishes.add({ kind: 'stone', color: '#a59f8f', joint: '#7d786b', size: [60, 40], gap: .2, gloss: 1 }), black = S => finish(S, 'concrete', '#121213', { size: [0, 0] });
+export function halls(K, S) {
+  const wall = orange(S), floor = cream(S), granite = S.finishes.add({ kind: 'stone', color: '#6d6a64', joint: '#4b4944', size: [120, 60], gap: .2, gloss: .35 }), dark = S.finishes.add({ kind: 'panel', color: '#4a433e', joint: '#14110f', size: [500, 16], gap: 1, gloss: .5 }), steel = finish(S, 'metal', '#a9aba9', { gloss: .7 });
+  return gallery(K, S, S.parts[0], { e: -1, up: 3.3, h: 2.55, deep: 6.2, out: 8.6, gates: 5, gateAt: .35, moving: [-1], tubes: q => [1.2, 3.1, 5.1].flatMap(k => [[-6.8, 4], [4.4, q.X2 - .7]].map(([a, b]) => [a, 2.43, q.BACK + k, b, 2.43, q.BACK + k, 1.05])),
+    m: { wall: [[0, 9, wall]], side: wall, string: black(S), black: black(S), floor, landing: floor, roof: dark, cover: black(S), tread: S.finishes.add({ kind: 'stone', color: '#8b867a', joint: '#5f5b52', size: [96, 30], gloss: .3 }), riser: finish(S, 'plain', '#6d695f'), nose: S.finishes.add({ kind: 'ribs', color: '#3c3b38', size: [1.2, 1] }), steel }, look: { wall: [[0, 9, granite]], floor, roof: black(S), step: '#77746c', h: 2.45 },
+    ways: { 'E.42801': { on: 'out', at: -55.2, via: [[23.7, -55.2]] }, 'E.1042801': { on: 'out', at: -58.4, via: [[30.4, -58.4]] }, 'E.42802': { on: 'back', at: 10.7, via: [[-9.4, -63.3], [10.7, -63.3]] } } });
+}
+export function stage(K, S, P, cut) {
+  const { half } = P, floor = cream(S), fins = S.finishes.add({ kind: 'slats', color: '#a6a29a', size: [11, 46], gloss: .5 }), sheet = S.finishes.add({ kind: 'panel', color: '#29231e', joint: '#0d0a08', size: [92, 1800], gap: .5, gloss: .3 }), seat = S.finishes.add({ kind: 'wood', color: '#3c261b', gloss: .4 }), base = finish(S, 'concrete', '#77736a', { size: [0, 0] });
+  return tubes(K, S, P, cut, { vault: sheet, crown: 4.7, shelf: [-.3, 3.32], ceiling: fins, halls: [-1], ends: orange(S), rows: [[.42, 3.0, -2.5], [-.24, 2.86, -1.1]], wire: 3.5, above: black(S), ads: a => [[-28, 1], [-22.5, 4], [6, 2], [24, 0]].map(([z, i]) => [z * a.d, i]),
+    deck: { field: floor, edge: floor, w: .34, guide: [1.7, 2.1], lines: [[.34, .03], [.46, .03], [.6, .03]], strip: S.finishes.add({ kind: 'tile', color: '#a59f8f', joint: '#2b2823', size: [60, 10], gap: 1.1, gloss: .6 }) }, wall: (s, a, L, st) => { for (const [p, q] of L) { st.skin(s, a, [[a.W, 0], [a.W, 2.32]], p, q, orange(S)); st.skin(s, a, [[a.W - .01, 0], [a.W - .01, .06]], p, q, st.dark); } },
+    info: a => ({ z: a.d * 2, l: 4.2, deep: .36, top: 2.74, color: '#cfd0cc', plans: 2 }), posters: a => [[-34, 0], [32, 3]].map(([z, i]) => [z * a.d, i, { w: 1.18, h: 1.74, y: .3, glow: .55, deep: .12 }]), hoses: a => [a.d * -12, a.d * 21], bins: a => [a.d * -8.6, a.d * 17], up: .55, signs: () => [[9 - half, LETTERS.out(S.sheet, '', 0), null]], screens: () => [-half * .5, half * .45],
+    more: st => { for (const a of st.sides) for (const [z0, z1] of [[-31, -25.5], [-22, -14.5], [6.5, 14], [23.5, 30]]) ledge(st, a, ...(a.d > 0 ? [z0, z1] : [-z1, -z0]), { seat, base }); } });
+}

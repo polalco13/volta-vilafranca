@@ -1,0 +1,6 @@
+{
+ "1": { "part": 0, "p": [6.9, 1.55, 26], "yaw": 5, "pitch": -1, "f": 24, "photo": "C_metro-2018.jpg" },
+ "2": { "part": 0, "p": [6.8, 1.6, -20], "yaw": 184, "pitch": 1, "f": 24, "photo": "P4260335.jpg" },
+ "3": { "part": 0, "p": [-7.0, 1.6, -24], "yaw": 176, "pitch": 1, "f": 24, "photo": "C_Train-S-rie-4000-TMB-Ligne-1-Station-Arc-de-Triomf-Barc_2023.jpg" },
+ "h0": { "hall": "h0", "f": 20, "far": 7, "side": 0, "yaw": 8, "photo": "C_hall-2020.jpg" }
+}
