@@ -59,6 +59,7 @@ Open [localhost:5199](http://localhost:5199/). `npm run dev` without the name of
 
 - **What belongs to Vilafranca:** [`cities/vilafranca/`](cities/vilafranca/) (its data), [`src/cities/`](src/cities/) (places and missions), [`src/vila/`](src/vila/) (interiors, jobs, market, shops) and the landmarks in [`src/models/`](src/models/) marked `city: 'vilafranca'`.
 - **How another town is made:** [docs/CITIES.md](docs/CITIES.md).
+- **The Catalan texts:** [docs/LANGUAGE.md](docs/LANGUAGE.md). The game speaks Catalan and, if you ask it to, English.
 - **How the engine works:** the [README of Volta](https://github.com/jcllobet/volta#readme) and [docs/](docs/).
 
 Improvements to the engine or to Barcelona belong in [the original](https://github.com/jcllobet/volta/blob/main/CONTRIBUTING.md), not here.

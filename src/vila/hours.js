@@ -4,6 +4,7 @@
 import { clamp } from '../data.js'; import { emit, on } from '../play/bus.js'; import { Signs } from './hours-signs.js';
 import { now, at, dayAfter, weekday, sunTimes, text } from '../transit/clock.js';
 export const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const BRIEF = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const SHORT = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], WEEK = [1, 2, 3, 4, 5, 6, 0];
 /** Hours of the day, days in English: after midnight they go on, 25.5 is half past one. Real where a source stands beside them (read in December 2026), else ESTIMATED: the usual hours of such a place here. mission: what its first visit is for (src/cities/vilafranca-missions.js). The signs themselves: hours-signs.js. */
 export const PLACES = {
@@ -34,7 +35,7 @@ export class Hours {
   constructor(G) { this.G = G; this.F = G.foot; this.crews = []; }
   start() {
     const G = this.G, s = document.createElement('style'); s.textContent = css; document.head.append(s); this.veil = document.createElement('div'); this.veil.className = 'passing'; this.veil.innerHTML = '<span></span><b></b>'; document.querySelector('canvas').after(this.veil); this.veil.setAttribute('aria-live', 'polite');
-    G.ui.town = Object.assign(G.ui.town || {}, { week: row => row('Day', WEEK.map(d => [d, DAYS[d].slice(0, 3)]), weekday(now().day), k => this.choose(+k)) });
+    G.ui.town = Object.assign(G.ui.town || {}, { week: row => row('Day', WEEK.map(d => [d, BRIEF[d]]), weekday(now().day), k => this.choose(+k)) });
     this.tags = (G.ui.moment?.times || []).map(([, b]) => { const i = document.createElement('i'); b.append(i); return i; }); /* the day of the week, beside the hour that is chosen */
     on('clock', () => this.look()); this.look(); this.timer = setInterval(() => this.look(), 900); this.signs = new Signs(this); this.signs.start().then(() => this.look()).catch(e => console.error('signs of the doors', e)); return this;
   }
@@ -86,7 +87,7 @@ export class Hours {
 
   // ---- the signs
   look() {
-    const t = now(), w = weekday(t.day), tag = DAYS[w].slice(0, 3); for (const i of this.tags || []) if (i.textContent !== tag) i.textContent = tag;
+    const t = now(), w = weekday(t.day), tag = BRIEF[w]; for (const i of this.tags || []) if (i.textContent !== tag) i.textContent = tag;
     const L = Object.keys(PLACES).map(id => this.open(id)); if (L.join() !== this.was) { this.was = L.join(); emit('hours', {}); } for (const q of this.crews) this.crew(q, this.open(q.id)); this.signs?.write();
   }
 }

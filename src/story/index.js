@@ -1,10 +1,10 @@
 // The story: missions that follow one another, each a file in cities/<name>/data/story. A mission is a list of steps; the kinds of step are at the foot of this file, and src/story/check.js says what each may have.
 //   G.vila.story.begin('not-my-van')   resume()   leave()     now   the mission being played, or null
 // Kept in the browser: saved.story = { done: [ids], at: { id, step, spot } }, where spot is the place of the last checkpoint: { x, z, yaw, van: was she driving it? }.
-import { project } from '../city.js'; import { emit, on } from '../play/bus.js'; import { isReady } from '../outline.js'; import { Marks } from '../drive/race/marks.js'; import { bird } from '../pigeon/bird.js';
+import { said } from '../lang.js'; import { project } from '../city.js'; import { emit, on } from '../play/bus.js'; import { isReady } from '../outline.js'; import { Marks } from '../drive/race/marks.js'; import { bird } from '../pigeon/bird.js';
 import { StoryHud } from './hud.js'; import { Talk } from './talk.js'; import { Film } from './film.js'; import { complaints } from './check.js'; import { DEEDS } from './deeds.js';
 const WINE = 0xc21d4d, LEFT = 60, LOST = 150, /** The police of the story stay at their first level: a van cannot outrun more. */ CALM = { t: 50, heat: 1.9 };
-const far = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), read = f => fetch(`./data/story/${f}.json`).then(r => { if (!r.ok) throw new Error(`story ${f}: ${r.status}`); return r.json(); });
+const far = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), read = f => fetch(`./data/story/${f}.json`).then(r => { if (!r.ok) throw new Error(`story ${f}: ${r.status}`); return r.json(); }).then(said);
 
 export class Story {
   constructor(G) {

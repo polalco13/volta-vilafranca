@@ -2,7 +2,7 @@
 // The rules of a street that is lively and not noisy: one voice at a time, five seconds from one shout to the next, no line twice within four minutes.
 import { H, under } from '../land.js';
 import { Vector3 } from 'three'; import { project, clamp } from '../data.js'; import { SHORE } from '../life.js'; import { Channel } from '../sound/mixer.js';
-import { ALL } from './lines.js'; import { english } from './english.js'; import { emit } from './bus.js';
+import { CA } from '../lang.js'; import { ALL } from './lines.js'; import { english } from './english.js'; import { emit } from './bus.js';
 export const GAP = 5, AGAIN = 240; const KEEP = 24, LOUD = 1.5, HOME = './data/voices/';
 const WHO = { office_man: 'm', suit_man: 'm', builder: 'm', tourist_man: 'm', dad: 'm', polo_man: 'm', beach_man: 'm', waiter: 'm', guardia: 'm', sweeper: 'm', chore_man: 'm', runner_man: 'm', office_woman: 'f', dress_woman: 'f', linen_woman: 'f', hijab_woman: 'f', runner_woman: 'f', tourist_woman: 'f', mum: 'f', shopper_woman: 'f', boss_woman: 'f', beach_woman: 'f', beach_food: 'f', beach_masseuse: 'f', old_man: 'o', old_woman: 'w', student_f: 'y', student_m: 'y', skater: 'y', teen: 'y', biker_woman: 'y' };
 /** Which voice of lines.js fits this person: m, f, o, w or y. */
@@ -37,7 +37,7 @@ export class Voices {
   soon(when, L, wait = 9, o = {}) { if (!this.say(when, L, o)) this.queue.push({ when, L, o, till: this.t + wait }); }
   start(l, p) {
     const f = this.files?.get(l.id), sec = f?.s || clamp(.9 + l.show.length * .055, 1.3, 4); this.now = { l, p, x: p.x, z: p.z, t: 0, sec, src: null }; this.said.set(l.id, this.t); this.free = this.t + Math.max(GAP, sec + .3);
-    this.el.children[0].textContent = l.show; this.el.children[1].textContent = l.en || english(l.id); this.el.classList.remove('off'); this.log.push({ t: +this.t.toFixed(2), id: l.id, sec: +sec.toFixed(2), by: p.id || p.voice, x: Math.round(p.x), z: Math.round(p.z) }); if (this.log.length > 400) this.log.shift(); if (f) this.fetch(l.id);
+    this.el.children[0].textContent = l.show; this.el.children[1].textContent = CA && l.lang === 'ca' ? '' /* it stands above */ : l.en || english(l.id); this.el.classList.remove('off'); this.log.push({ t: +this.t.toFixed(2), id: l.id, sec: +sec.toFixed(2), by: p.id || p.voice, x: Math.round(p.x), z: Math.round(p.z) }); if (this.log.length > 400) this.log.shift(); if (f) this.fetch(l.id);
     emit('shout', { id: l.id, when: l.when, lang: l.lang, who: l.who, text: l.show, x: p.x, z: p.z });
   }
   /** What may be said soon: [moment, person] pairs. Their clips are fetched beforehand, two at a time. */

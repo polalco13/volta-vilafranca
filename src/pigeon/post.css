@@ -68,3 +68,5 @@
   .post-actions kbd { display: none; }
   #ui.aiming.flying .post-actions::before { content: 'Drag to move the sight'; }
 }
+:lang(ca) #ui.aiming.flying .post-actions::before { content: 'WASD o arrossega per moure la mira'; }
+@media (pointer: coarse) { :lang(ca) #ui.aiming.flying .post-actions::before { content: 'Arrossega per moure la mira'; } }

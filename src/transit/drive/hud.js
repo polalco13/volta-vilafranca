@@ -37,7 +37,7 @@ export class Hud {
   update(q, say, bad) {
     const P = this.part; this.put('line', q.line); this.put('to', `${q.standing ? 'At the platform' : 'Next stop'} · ${q.to}`); this.put('name', q.name);
     this.put('far', q.standing ? q.due === null ? 'End of the line' : `Leave at ${clock(q.due)}` : q.gap > 995 ? `${(q.gap / 1000).toFixed(1)} km` : `${q.gap < 25 ? q.gap.toFixed(1) : Math.round(q.gap)} m`);
-    this.put('speed', `${Math.round(q.speed)} km/h`); this.put('limit', `Limit ${Math.round(q.standing ? q.limit : q.permitted)}`); this.put('late', Math.abs(q.lag) < 10 ? 'On time' : `${lateness(q.lag).slice(1)} ${q.lag > 0 ? 'late' : 'early'}`); this.put('say', say || NAME(q.notch));
+    this.put('speed', `${Math.round(q.speed)} km/h`); this.put('limit', `Limit ${Math.round(q.standing ? q.limit : q.permitted)}`); this.put('late', Math.abs(q.lag) < 10 ? 'On time' : `${lateness(q.lag).slice(1)}${q.lag > 0 ? ' late' : ' early'}`); this.put('say', say || NAME(q.notch));
     P.say.classList.toggle('td-bad', !!bad); P.assist.classList.toggle('td-on', q.assist); P.line.style.background = P.bar.style.background = q.color; P.line.style.color = q.text; P.bar.style.width = `${(q.share * 100).toFixed(1)}%`;
     P.cells.forEach((e, i) => { const v = LOW + i, on = v === 0 || v > 0 && q.notch >= v || v < 0 && q.notch <= v; e.style.background = q.notch === EMERGENCY ? '#ff5a48' : on ? v > 0 ? '#4fd08a' : v < 0 ? '#f2b632' : '#fff' : ''; });
   }

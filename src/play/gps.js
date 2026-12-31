@@ -1,7 +1,7 @@
 // Goals, the way there, and the signs on both maps. Other parts of the play need only set, clear, target, add and remove, and the events on the bus:
 //   goal {name, kind, id}   arrived {name, kind, id}   goalgone {}   wantinterview {company, name}
 // Without streets (new Gps()) it only keeps goals and signs, for trying out other parts.
-import { named } from './layers.js';
+import { mine } from '../lang.js'; import { named } from './layers.js';
 import { emit, on } from './bus.js';
 import { Blips, ICONS } from './blips.js';
 import { at, onWay, wrap } from './ways.js';
@@ -13,7 +13,7 @@ const el = (t, c, h, p) => { const e = document.createElement(t); if (c) e.class
 /** The looks: a plain link, so that it works with and without a bundler. */
 const sheet = () => new Promise(done => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('./gps.css', import.meta.url).href; l.onload = l.onerror = done; document.head.append(l); });
 export const metres = m => m < 30 ? `${Math.max(0, Math.round(m / 5) * 5)} m` : m < 950 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(m < 9950 ? 1 : 0)} km`;
-export const minutes = s => s < 50 ? 'under a minute' : s < 3570 ? `${Math.round(s / 60)} min` : `${Math.floor(s / 3600)} h ${Math.round(s % 3600 / 60)} min`;
+export const minutes = s => !(s >= 50) /* no way at all has no time */ ? 'under a minute' : s < 3570 ? `${Math.round(s / 60)} min` : `${Math.floor(s / 3600)} h ${Math.round(s % 3600 / 60)} min`;
 /** An arrow that comes from below and bends by so many radians. */
 export const bend = a => { const q = Math.max(-2.3, Math.min(2.3, a)), x = Math.sin(q), y = -Math.cos(q), X = x * 9, Y = y * 9 + 1, l = (r, s) => `${(X - Math.sin(q + r) * s).toFixed(1)} ${(Y + Math.cos(q + r) * s).toFixed(1)}`; return `M${Math.abs(q) > 2 ? (q > 0 ? -4 : 4) : 0} 11V1L${X.toFixed(1)} ${Y.toFixed(1)}M${l(.7, 7)}L${X.toFixed(1)} ${Y.toFixed(1)}L${l(-.7, 7)}`; };
 
@@ -64,7 +64,7 @@ export class Gps {
   /** Landmarks stand on the maps as small pictures (tools/map-marks.mjs) in place of the star or house that others have. */
   async marks() {
     let L, image; try { const r = await fetch('./data/map-marks.json'); L = await r.json(); image = new Image(); image.src = './data/map-marks.webp'; await image.decode(); } catch (e) { console.warn('maps: no pictures of the landmarks', e); return; }
-    L.forEach((m, rank) => { const [x, z] = m.at, mark = { id: m.id, box: m.box, rank, image }, old = this.blips.get(m.sign); this.blips.add(old ? { ...old, x, z, mark } : { id: 'sight ' + m.name, x, z, icon: 'sight', label: m.name, data: {}, mark }); });
+    L.forEach((m, rank) => { m.sign = m.sign.replace(/(?<=^\w+ ).+/, mine); m.name = mine(m.name); const [x, z] = m.at, mark = { id: m.id, box: m.box, rank, image }, old = this.blips.get(m.sign); this.blips.add(old ? { ...old, x, z, mark } : { id: 'sight ' + m.name, x, z, icon: 'sight', label: m.name, data: {}, mark }); });
   }
   /** Tells the search what there is; once, when the big map is first opened. */
   async learn() { if (this.learnt) return; this.learnt = true; const more = await named().catch(e => { console.error('heritage', e); return []; }); this.tiles.places([...known(this.blips), ...more]); }

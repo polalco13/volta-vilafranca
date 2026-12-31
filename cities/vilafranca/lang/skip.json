@@ -1,0 +1,1948 @@
+{
+ "src/bicing-live.js": [
+  "IN_SERVICE",
+  "NFD"
+ ],
+ "src/bike.js": [
+  "YXZ"
+ ],
+ "src/cities/barcelona.js": [
+  "Barcelona"
+ ],
+ "src/cities/vilafranca-dispatches.js": [
+  "Alice",
+  "Bill",
+  "Brian",
+  "Casa de la Festa Major",
+  "Isidre",
+  "Joana",
+  "Laura",
+  "Magí",
+  "Neus",
+  "Plaça de Jaume I",
+  "Rambla de Nostra Senyora",
+  "Remei"
+ ],
+ "src/cities/vilafranca-missions.js": [
+  "Cal Figarot",
+  "Casino",
+  "Cinema Kubrick",
+  "Cudié",
+  "El Drac",
+  "El Grill Vilafranca",
+  "Els Nans",
+  "Ferragut i Elisenda",
+  "L'Àliga",
+  "L’Espirall",
+  "Plaça de Jaume I",
+  "Plaça de Milà i Fontanals",
+  "Plaça de la Vila",
+  "Plaça de les Arts",
+  "Rambla de Nostra Senyora",
+  "Rambla de la Girada",
+  "VINYES"
+ ],
+ "src/cities/vilafranca-places.js": [
+  "Asil Inglada Via",
+  "Auditori",
+  "Barcelona",
+  "Basílica de Santa Maria",
+  "Bodegues Pinord",
+  "Bodegues Torres",
+  "Cal Figarot",
+  "Capella de Sant Pelegrí",
+  "Carrer de Ferran",
+  "Carrer de Pati del Gall",
+  "Carrer del Comerç",
+  "Carrer del Sol",
+  "Carrer dels Escudellers",
+  "Casa Albert Moliner",
+  "Casa Amàlia Soler",
+  "Casa Antoni Galtés",
+  "Casa Batlle",
+  "Casa Berger",
+  "Casa Carbonell",
+  "Casa Claramunt",
+  "Casa Gaietà Font-rodona",
+  "Casa Germanes Estadella",
+  "Casa Josep Bertran",
+  "Casa Josep Cañas",
+  "Casa Josep Guasch",
+  "Casa Josep Jané i Alegret",
+  "Casa Josep Serdà",
+  "Casa Josepa Florit",
+  "Casa Manel Pecero",
+  "Casa Maria Raurell",
+  "Casa Maria Torres",
+  "Casa Mercè Torres",
+  "Casa Miró",
+  "Casa Ramon Quer i Via",
+  "Casa Rigual Artigues",
+  "Casa Solé",
+  "Casa Torres",
+  "Casa Vicenç Mestre",
+  "Casa de la Festa Major",
+  "Casa de la Pia Almoina",
+  "Casa de la Vila",
+  "Casino Unió Comercial",
+  "Centre Agrícola",
+  "Cinema Kubrick",
+  "Columna d’Hèrcules",
+  "Creu de Sant Salvador",
+  "Creu de la Pelegrina",
+  "Creu dels Cirerers",
+  "El Grill Vilafranca",
+  "Font de Sant Joan",
+  "Font del Carme",
+  "Font dels alls",
+  "Font dels jueus",
+  "La Creueta",
+  "La Fassina Just",
+  "La Girada",
+  "La Principal",
+  "Lluís Companys",
+  "L’Espirall",
+  "Magatzem Magí Figueres",
+  "Magatzems Berger",
+  "Magatzems Mory",
+  "Marta de la Girada",
+  "Mastinell",
+  "Mercat de Sant Salvador",
+  "Mercat de gallines",
+  "Mercat de la Carn",
+  "Milà i Fontanals",
+  "Miravinya Sant Pau",
+  "Monument als Castellers",
+  "Monument als Falcons",
+  "Padró de Santa Magdalena",
+  "Palau Baltà",
+  "Palau del Marquès d’Alfarràs",
+  "Passatge del Mig",
+  "Plaça de Jaume I",
+  "Plaça de la Vila",
+  "Poble Nou",
+  "Quim, taxi 14",
+  "Rambla de Nostra Senyora",
+  "Rambla de Sant Francesc",
+  "Sant Francesc",
+  "Sant Joan",
+  "Sant Ramon de Penyafort",
+  "Santíssima Trinitat",
+  "Tarragona",
+  "Teatre Cal Bolet",
+  "Vinseum"
+ ],
+ "src/cities/vilafranca.js": [
+  "Vilafranca del Penedès"
+ ],
+ "src/climb/poses.js": [
+  "YXZ"
+ ],
+ "src/climb/rules.js": [
+  "footR",
+  "handL"
+ ],
+ "src/cover/chooser.js": [
+  "Enter",
+  "Escape",
+  "background-image:url(./cover/people.webp);background-position:{0}% 0",
+  "round faces"
+ ],
+ "src/cover/graphics.js": [
+  "WEBGL_debug_renderer_info",
+  "chrome://settings/system"
+ ],
+ "src/cover/studio.js": [
+  "ArrowLeft",
+  "ArrowRight",
+  "Could not load {0}"
+ ],
+ "src/credits.js": [
+  "&amp;",
+  "&gt;",
+  "&lt;",
+  "&quot;",
+  "100STYLE",
+  "AMB open data",
+  "APX '70 - Low poly model",
+  "Apache 2.0",
+  "CC BY 3.0",
+  "CC BY 4.0",
+  "CC BY-SA 4.0",
+  "CC0",
+  "Concept car",
+  "FGC Open Data",
+  "Fictional supercar - V12 Goblin",
+  "GNM Body 4.0",
+  "Human Base Meshes 1.4.1",
+  "ICGC",
+  "Institut Cartogràfic i Geològic de Catalunya (ICGC)",
+  "Open City",
+  "Open Data BCN",
+  "Open Data BCN · Obres",
+  "Open Motion Project",
+  "OpenStreetMap contributors",
+  "Poly Haven",
+  "Port de Barcelona, Escales",
+  "Ride a bike through New York",
+  "Sede Electrónica del Catastro",
+  "TMB Developers",
+  "Vehículos 3D de España",
+  "openspires.com/sagrada",
+  "{0} by {1}, {2}. Changed: {3}."
+ ],
+ "src/data.js": [
+  "LDN1",
+  "LDN2"
+ ],
+ "src/drive/bits.js": [
+  "originTime"
+ ],
+ "src/drive/cabin.js": [
+  "YXZ"
+ ],
+ "src/drive/car-mesh.js": [
+  "Not a complete GLB: {0}",
+  "RAW",
+  "Unknown car format: {0}",
+  "aSh",
+  "{0}/own_{1}.glb"
+ ],
+ "src/drive/car.js": [
+  "own plate"
+ ],
+ "src/drive/chase/backup.js": [
+  "backup caller",
+  "data:image/svg+xml,"
+ ],
+ "src/drive/chase/block.js": [
+  "YXZ",
+  "reflective barrier"
+ ],
+ "src/drive/chase/board.js": [
+  "\"Avenir Next Condensed\", \"Roboto Condensed\", \"Arial Narrow\", \"Helvetica Neue\", var(--font-sans)",
+  "&amp;",
+  "&gt;",
+  "&lt;",
+  "<h2>{0}</h2><table>{1}</table><button>{2} (Enter)</button>",
+  "air lost",
+  "air off",
+  "airMode",
+  "className",
+  "dispatch off",
+  "innerHTML",
+  "l on",
+  "pursuit off",
+  "shout go {0}",
+  "shout off",
+  "textContent",
+  "trapMode",
+  "verdict off",
+  "wanted off"
+ ],
+ "src/drive/chase/compass.js": [
+  "translate(-50%,-50%) rotate({0}rad)"
+ ],
+ "src/drive/chase/helicopter.js": [
+  "Could not load the police helicopter",
+  "Fenestron",
+  "Rotor",
+  "YXZ",
+  "police helicopter"
+ ],
+ "src/drive/chase/index.js": [
+  "Ensaïmada!",
+  "Guàrdia Urbana"
+ ],
+ "src/drive/chase/police-lines.js": [
+  "A totes les unitats, vehicle robat.",
+  "Aquí Cóndor. Lo tenemos a la vista.",
+  "Atenció, enviem reforços.",
+  "Central, el tenim al davant.",
+  "Central… només hi ha un colom.",
+  "Control amb punxes.",
+  "Control muntat.",
+  "Demanem suport aeri.",
+  "Direcció Besòs.",
+  "Ens ha aixafat una ensaïmada!",
+  "Ens ha caigut tot a sobre!",
+  "Fi de la recerca. Tornem a les bicis.",
+  "Forat a la dreta!",
+  "Forat a l’esquerra!",
+  "Forat al mig!",
+  "Ha cambiado de coche.",
+  "Ja el torno a veure!",
+  "Lo he perdido.",
+  "Lo tenemos. Traed el formulario largo.",
+  "Prepareu els controls.",
+  "Punxes a la dreta!",
+  "Punxes a l’esquerra!",
+  "Seguimos detrás.",
+  "Siniestro total. Nos vamos en metro.",
+  "Sube hacia la montaña.",
+  "Treballeu per parelles.",
+  "Va cap al mar.",
+  "Va hacia el Llobregat.",
+  "Va sobre les llandes!",
+  "Ya vamos. ¿Dónde aparcamos?",
+  "¡Central, nos han embestido!",
+  "¡Cierro por la derecha!",
+  "¡Cierro por la izquierda!",
+  "¡Se ha saltado el control!"
+ ],
+ "src/drive/chase/radio.js": [
+  "{car}",
+  "{side}",
+  "{street}",
+  "{way}"
+ ],
+ "src/drive/chase/traps.js": [
+  "Forn l’Espiral",
+  "YXZ",
+  "les ensaïmades més grans de Barcelona",
+  "trap arrow",
+  "trap barrel",
+  "trap net",
+  "trap pastry",
+  "trap pipe",
+  "trap sack",
+  "trap sign",
+  "trap steel",
+  "trap wood"
+ ],
+ "src/drive/dash.js": [
+  "KM/H"
+ ],
+ "src/drive/delivery/box.js": [
+  "delivery box"
+ ],
+ "src/drive/delivery/clients.js": [
+  "Pizzeria"
+ ],
+ "src/drive/dents.js": [
+  " transformed += dentGo;",
+  "dentA",
+  "dentB",
+  "dentGo = dG * mat3(dM); objectNormal = dN * mat3(dM);",
+  "dentGo = dG; objectNormal = dN;",
+  "dentHull",
+  "fragmentShader",
+  "lGoA",
+  "lGoB",
+  "vertexShader"
+ ],
+ "src/drive/gauge.js": [
+  "flatPlane",
+  "highGear"
+ ],
+ "src/drive/hud.js": [
+  "KeyU",
+  "wiring off"
+ ],
+ "src/drive/index.js": [
+  "BUTTON",
+  "Enter",
+  "KeyC",
+  "KeyF",
+  "KeyJ",
+  "KeyN",
+  "Tab"
+ ],
+ "src/drive/look.js": [
+  "Keeping the stand-in car",
+  "LR",
+  "The electric car did not load",
+  "YXZ",
+  "ZXY"
+ ],
+ "src/drive/models.js": [
+  "Audi TT RS",
+  "BMW M3 GTR",
+  "Ferrari F40",
+  "Ford Mustang GT",
+  "Hispano Suiza Carmen",
+  "Lamborghini Aventador",
+  "Nissan Skyline GT-R R34",
+  "Porsche Taycan Turbo S",
+  "Tesla {0}",
+  "Toyota GR Supra",
+  "Toyota GR Yaris"
+ ],
+ "src/drive/moto/pose.js": [
+  "YXZ",
+  "handL",
+  "handR"
+ ],
+ "src/drive/paint.js": [
+  "material.clearcoat *= 1. - kFilm * .9; material.clearcoatRoughness = min(1., material.clearcoatRoughness + kFilm * .4);",
+  "material.specularColor *= kF1.y; material.specularColorBlended *= kF1.y;",
+  "metalnessFactor = 0.;",
+  "metalnessFactor = cHow.x * (1. - kFilm);",
+  "metalnessFactor = kF1.x;",
+  "normal = bent(normal, kQ, kG);",
+  "roughnessFactor = clamp(.03 + kFilm * .2, .03, 1.);",
+  "roughnessFactor = clamp(kRo, .03, 1.);",
+  "roughnessFactor = mix(kRo, .85, kFilm);"
+ ],
+ "src/drive/race/board.js": [
+  " (Enter)",
+  "&amp;",
+  "&gt;",
+  "&lt;",
+  "&quot;",
+  "<button class=\"main\">{0} (Enter)</button>",
+  "<kbd class=\"tap\">Enter</kbd> ",
+  "lights dare"
+ ],
+ "src/drive/race/detour.js": [
+  "Gran Via",
+  "Passeig de Gràcia"
+ ],
+ "src/drive/race/index.js": [
+  "<kbd class=\"tap\">Enter</kbd> {0}: {1}",
+  "no room for the grid of "
+ ],
+ "src/drive/race/marks.js": [
+  "race beam ",
+  "race paint"
+ ],
+ "src/drive/race/places.js": [
+  "Doctora Puig",
+  "Marta de Gràcia",
+  "Nil, 19",
+  "Quim, taxi 2214",
+  "Senyor Vilar",
+  "Àvia Rosario"
+ ],
+ "src/drive/race/ribbon.js": [
+  "race bend signs"
+ ],
+ "src/drive/race/route.js": [
+  "no way to gate {0} of the race {1}"
+ ],
+ "src/drive/race/signals.js": [
+  "Bus right indicator",
+  "Guàrdia Urbana radar"
+ ],
+ "src/drive/race/tuners.js": [
+  "Cannot build "
+ ],
+ "src/drive/race/vinyl.js": [
+  "BRASA",
+  "MONTSENY",
+  "R  / /  MOTOR",
+  "tuner vinyl"
+ ],
+ "src/drive/radio-catalog.js": [
+  "Garatge",
+  "Gol 90",
+  "Itnig Podcast",
+  "La Tertulia · Bernat y Jordi",
+  "Moll Vell",
+  "Nit Elèctrica",
+  "Palau Clàssic",
+  "Radio: {0} index returned {1}",
+  "Ràdio Brisa",
+  "Ràdio Ciutat",
+  "Startups · ES",
+  "Synth pop"
+ ],
+ "src/drive/radio/index.js": [
+  "BracketLeft",
+  "BracketRight",
+  "Escape",
+  "KeyY",
+  "Tab"
+ ],
+ "src/drive/radio/panel.js": [
+  " MHz",
+  "INPUT"
+ ],
+ "src/drive/radio/station.js": [
+  "Invalid radio schedule"
+ ],
+ "src/drive/salo-cars.js": [
+  "Follet V12",
+  "Garbí 70",
+  "Llampec E"
+ ],
+ "src/drive/screen.js": [
+  "M17 25h-6v8h6l11 8V13ZM36 20q8 6 0 13",
+  "M7 36l5-19 27-4 3 23ZM16 27h17",
+  "car screen",
+  "km/h",
+  "totalEmissiveRadiance *= texture2D(emissiveMap, vEmissiveMapUv, -.55).rgb * mix(.88, .16, uNight);"
+ ],
+ "src/drive/shots.js": [
+  "YXZ"
+ ],
+ "src/drive/smoke.js": [
+  "originTime"
+ ],
+ "src/drive/summon.js": [
+  "Could not load {0}",
+  "Tesla Summon"
+ ],
+ "src/drive/taxi/job-panel.js": [
+  "header span"
+ ],
+ "src/drive/taxi/job.js": [
+  "KeyI"
+ ],
+ "src/drive/taxi/panel.js": [
+  "<path d=\"M9 8h16l4 15H5zM4 25h26v2H4z\"/><text x=\"17\" y=\"20\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"900\">TAXI</text>",
+  "Taxi"
+ ],
+ "src/drive/taxi/passengers.js": [
+  "Aina",
+  "Biel",
+  "Ferran",
+  "Mar",
+  "Núria",
+  "Pol",
+  "Rosa"
+ ],
+ "src/drive/teslas.js": [
+  "Cybertruck Cyberbeast",
+  "Model 3 Performance",
+  "Model S Plaid",
+  "Model Y Performance"
+ ],
+ "src/drive/view.js": [
+  "YXZ",
+  "headX",
+  "headZ"
+ ],
+ "src/far-town.js": [
+  "far town"
+ ],
+ "src/feel.js": [
+  "YXZ"
+ ],
+ "src/first.js": [
+  "heads/rosie.bin",
+  "m/ambulance_bcn.car.json",
+  "m/ambulance_bcn_far.car.json",
+  "m/car_electric.car.json",
+  "m/car_electric_far.car.json",
+  "m/car_hatch.car.json",
+  "m/car_hatch_far.car.json",
+  "m/car_saloon.car.json",
+  "m/car_saloon_far.car.json",
+  "m/car_small.car.json",
+  "m/car_small_far.car.json",
+  "m/car_suv.car.json",
+  "m/car_suv_far.car.json",
+  "m/guardia_urbana.car.json",
+  "m/guardia_urbana_far.car.json",
+  "m/taxi_bcn.car.json",
+  "m/taxi_bcn_far.car.json",
+  "m/van_white_bcn.car.json",
+  "m/van_white_bcn_far.car.json",
+  "m/white_van.car.json",
+  "m/white_van_far.car.json",
+  "people/beach_man.json",
+  "people/beach_woman.json",
+  "people/biker_woman.json",
+  "people/boss_woman.json",
+  "people/builder.json",
+  "people/chore_man.json",
+  "people/dad.json",
+  "people/dress_woman.json",
+  "people/guardia.json",
+  "people/hijab_woman.json",
+  "people/linen_woman.json",
+  "people/mum.json",
+  "people/office_man.json",
+  "people/office_woman.json",
+  "people/old_man.json",
+  "people/old_woman.json",
+  "people/polo_man.json",
+  "people/runner_man.json",
+  "people/runner_woman.json",
+  "people/shopper_woman.json",
+  "people/skater.json",
+  "people/student_f.json",
+  "people/student_m.json",
+  "people/suit_man.json",
+  "people/sweeper.json",
+  "people/teen.json",
+  "people/tourist_man.json",
+  "people/tourist_woman.json",
+  "people/waiter.json",
+  "voices/index.json",
+  "wear/jacket-n.webp",
+  "wear/jacket.json",
+  "wear/jacket.webp",
+  "wear/jeans-n.webp",
+  "wear/jeans.json",
+  "wear/jeans.webp",
+  "wear/trainers-n.webp",
+  "wear/trainers.json",
+  "wear/trainers.webp"
+ ],
+ "src/firsts.js": [
+  "drawn before as"
+ ],
+ "src/footing.js": [
+  "aBase"
+ ],
+ "src/game.js": [
+  "Bronze",
+  "image/jpeg"
+ ],
+ "src/heritage.js": [
+  "AMEFBC"
+ ],
+ "src/hero.js": [
+  "Rosie",
+  "YXZ",
+  "heroUnseen",
+  "no action ",
+  "setView"
+ ],
+ "src/hero/acts.js": [
+  "YXZ",
+  "footL",
+  "footR",
+  "handL",
+  "handR"
+ ],
+ "src/hero/body.js": [
+  "LR",
+  "YXZ",
+  "lipD",
+  "lipU"
+ ],
+ "src/hero/clothes.js": [
+  "skinIndex",
+  "skinWeight"
+ ],
+ "src/hero/face.js": [
+  "Head",
+  "Neck",
+  "herCards",
+  "herMouth",
+  "herSkin",
+  "smoothstep(.05, .4, texture2D(tMask, uv).g)"
+ ],
+ "src/hero/finish.js": [
+  "kRo = ro; kCo = co; kQ = q; }"
+ ],
+ "src/hero/helmet.js": [
+  "heroHelmet"
+ ],
+ "src/hero/rig.js": [
+  "lipD",
+  "lipU"
+ ],
+ "src/hero/skin.js": [
+  "RE_Direct_Physical( const in IncidentLight directLight",
+  "RE_Direct_Physical( in IncidentLight directLight",
+  "diffuseColor.rgb *= mix(uSkin, sqrt(uSkin), .5 * smoothstep(.50, .78, diffuseColor.g));",
+  "hN.b",
+  "hN.b = mix(hN.b, max(hN.b, .9), vCuff * uBare);",
+  "herArms",
+  "herHands",
+  "herHands5",
+  "vCuff = cuff;",
+  "vThin"
+ ],
+ "src/hire/brands.js": [
+  "Bicing",
+  "Bolt",
+  "Cooltra",
+  "Lime"
+ ],
+ "src/hire/index.js": [
+  "Bicing"
+ ],
+ "src/hire/live.js": [
+  "Cooltra's bikes: {0}"
+ ],
+ "src/light/chunks.js": [
+  "\n  #ifdef STANDARD\n  #ifdef USE_CLEARCOAT\n  iblRadiance *= lV;\n  #else\n  iblRadiance = mirrored(iblRadiance, lW, lN, reflect(-geometryViewDir, geometryNormal) * mat3(viewMatrix), material.roughness, lV);\n  #endif\n  #endif\n  radiance += iblRadiance;",
+  " - (1.5 + 7.5 * far) * k.y",
+  "(at > 0 ? .26 : .17)",
+  "c.xy + o * (.2 * k.x * sqrt((float(i / 2) + .5) / {0}.))",
+  "c.xy + o * (r * k.x * sqrt((float(i) + .5) / {0}.))",
+  "c.xy + o * r * k.x",
+  "clearcoatRadiance += getIBLRadiance( geometryViewDir, geometryClearcoatNormal, material.clearcoatRoughness );",
+  "clearcoatRadiance += mirrored(getIBLRadiance( geometryViewDir, geometryClearcoatNormal, material.clearcoatRoughness ), lW, lN, reflect(-geometryViewDir, geometryClearcoatNormal) * mat3(viewMatrix), material.clearcoatRoughness, lV);",
+  "getPointLightInfo",
+  "getShadow( directionalShadowMap",
+  "highp sampler2DArrayShadow",
+  "if ( lSh.z > .5 ) for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) { pointLight = pointLights[ i ]; getPointLightInfo( pointLight, geometryPosition, directLight ); directLight.color *= .55; RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight ); }",
+  "if (at > 0) c.xy -= sunward(at, stir(w)).xy * k.x * min(way * .06, 1.);",
+  "irradiance += getIBLIrradiance( geometryNormal );",
+  "radiance += iblRadiance;",
+  "return smoothstep( coneCosine, penumbraCosine, angleCosine );",
+  "sampler2DShadow",
+  "sunShade( directionalShadowMap[ i ], vDirectionalShadowCoord[ i ], directionalLightShadow.shadowBias, directionalLightShadow.shadowMapSize, lW, lN ) ",
+  "vFogDepth = - mvPosition.z;"
+ ],
+ "src/light/hours.js": [
+  "Golden hour",
+  "Midday",
+  "Morning",
+  "Night"
+ ],
+ "src/light/kept.js": [
+  "CLAMP_TO_EDGE",
+  "COMPARE_FUNC",
+  "COMPARE_MODE",
+  "COMPARE_REF_TO_TEXTURE",
+  "LEQUAL",
+  "LINEAR",
+  "MAG_FILTER",
+  "MIN_FILTER",
+  "TEXTURE_",
+  "WRAP_S",
+  "WRAP_T"
+ ],
+ "src/light/motion.js": [
+  "lGoA",
+  "lGoB",
+  "where it was"
+ ],
+ "src/light/pictures.js": [
+  "Sky without its full range of light:"
+ ],
+ "src/main.js": [
+  ", some still to come",
+  "Arrow",
+  "BUTTON",
+  "Barcelona Cathedral",
+  "Enter",
+  "Escape",
+  "INPUT",
+  "KHR_parallel_shader_compile",
+  "KeyH",
+  "KeyM",
+  "KeyP",
+  "LAND_EACH",
+  "Space",
+  "YXZ",
+  "compiling {0} of {1} materials, {2} objects",
+  "far city ",
+  "position:fixed;inset:0;background:#0b0d10;opacity:0;pointer-events:none;transition:opacity .22s"
+ ],
+ "src/modernista.js": [
+  "RUTA MODERNISTA · VILAFRANCA · "
+ ],
+ "src/moment.js": [
+  "Auto",
+  "Ultra",
+  "pick quality"
+ ],
+ "src/parking.js": [
+  "aLamp",
+  "aM",
+  "bay marks",
+  "car shade",
+  "diffuseColor.rgb *= mix(.16, 3.4, vF);",
+  "hazard lights"
+ ],
+ "src/pharmacy/goods.js": [
+  "AQUA",
+  "ARREL",
+  "BABY",
+  "BOTÀNICA",
+  "CAPIL·LAR",
+  "CARE",
+  "Cabell",
+  "Cura corporal",
+  "DENTAL",
+  "Dermocosmètica",
+  "Higiene bucal",
+  "Infantil",
+  "LUMINA",
+  "MIRALL",
+  "NATURA",
+  "NIVAL",
+  "Nutrició",
+  "NÚVOL",
+  "ONA",
+  "ONADA",
+  "PLUS",
+  "Pharmacy · print",
+  "Protecció solar",
+  "SENSITIVE",
+  "SOLAIA",
+  "SOLAR 50+",
+  "SPORT",
+  "Salut natural",
+  "SÈPAL",
+  "SÈRUM",
+  "VERN",
+  "VITAL",
+  "bold {0}px Arial",
+  "the sheet of the pharmacy is full"
+ ],
+ "src/pharmacy/index.js": [
+  "Farmàcia",
+  "Farmàcia ",
+  "Pharmacy"
+ ],
+ "src/pharmacy/shop.js": [
+  "600 {0}px Georgia",
+  "Article",
+  "Caramels",
+  "Catàleg",
+  "Codi",
+  "Consell",
+  "DISPENSACIÓ",
+  "Els nostres",
+  "Nutrició",
+  "PES EXACTE",
+  "Pesar-se: gratis",
+  "Pharmacy",
+  "Poblenou",
+  "Poblenou · ",
+  "SALUT",
+  "SORTIDA  ↓",
+  "Salut bucal",
+  "TORN",
+  "Total",
+  "Unitats",
+  "a prop teu"
+ ],
+ "src/pigeon/beacon.js": [
+  "Secret pigeon mission"
+ ],
+ "src/pigeon/camera.js": [
+  "YXZ"
+ ],
+ "src/pigeon/card.js": [
+  "beak off",
+  "bite off",
+  "crow off",
+  "rise off",
+  "translate({0}px, {1}px) translate(-50%, -100%)",
+  "translate({0}px, {1}px) translate(-50%, -50%) scale({2})"
+ ],
+ "src/pigeon/courier.js": [
+  "KeyE",
+  "KeyF",
+  "KeyJ",
+  "KeyQ",
+  "Space",
+  "dispatchDelivered"
+ ],
+ "src/pigeon/dares.js": [
+  ", {0} km",
+  "Gelat, gelat, gelat",
+  "Jaume I",
+  "Menú del dia",
+  "Plaça de la Vila"
+ ],
+ "src/pigeon/down.js": [
+  "aKind"
+ ],
+ "src/pigeon/flight.js": [
+  "KeyE",
+  "Space"
+ ],
+ "src/pigeon/foes.js": [
+  "YXZ"
+ ],
+ "src/pigeon/food.js": [
+  "Patates fregides"
+ ],
+ "src/pigeon/handoff.js": [
+  "YXZ"
+ ],
+ "src/pigeon/index.js": [
+  "ArrowDown",
+  "ArrowLeft",
+  "ArrowRight",
+  "ArrowUp",
+  "Enter",
+  "INPUT",
+  "KeyA",
+  "KeyB",
+  "KeyC",
+  "KeyD",
+  "KeyE",
+  "KeyF",
+  "KeyG",
+  "KeyJ",
+  "KeyQ",
+  "KeyR",
+  "KeyS",
+  "KeyV",
+  "KeyW",
+  "ShiftLeft",
+  "ShiftRight",
+  "Space",
+  "Tab"
+ ],
+ "src/pigeon/intercept.js": [
+  "clawDive"
+ ],
+ "src/pigeon/light.js": [
+  "bLamp = g * g * 5. / (1. + .2 * f * 5.) * lAir.y * (.24 + 1.52 * side * side * (3. - 2. * side)); bUnder = bLamp * lampReach(-1., lW.y); bLamp *= lampReach(lN.y, lW.y); irradiance += bLamp; }",
+  "directLight.color *= .55;",
+  "directLight.color *= mix(.5, .3, smoothstep(.6, 3., lW.y));",
+  "irradiance += g * g * 5. * lAir.y"
+ ],
+ "src/pigeon/mischief.js": [
+  "INPUT",
+  "KeyB",
+  "KeyC",
+  "KeyE",
+  "KeyG",
+  "KeyN",
+  "Space"
+ ],
+ "src/pigeon/model.js": [
+  "YXZ",
+  "aI",
+  "bool pupil = max(vColor.r, vColor.b) < .003; float roughnessFactor = pupil || (vColor.r > .45 && vColor.b < .01) ? .3 : roughness;",
+  "skinIndex",
+  "skinWeight"
+ ],
+ "src/pigeon/points.js": [
+  "Cafè amb llet",
+  "Colom sobre Colom",
+  "Justícia divina",
+  "Visca els nuvis!",
+  "pushchairL"
+ ],
+ "src/pigeon/post.js": [
+  "translate({0}px,{1}px) translate(-50%,-100%)",
+  "translate({0}px,{1}px) translate(-50%,-50%)"
+ ],
+ "src/pigeon/pranks.js": [
+  "KeyB",
+  "KeyC",
+  "KeyE",
+  "KeyG",
+  "KeyN",
+  "Space",
+  "YXZ",
+  "umbrellaL"
+ ],
+ "src/pigeon/ui.js": [
+  "swap off"
+ ],
+ "src/play/ask.js": [
+  "ArrowDown",
+  "ArrowUp",
+  "Enter",
+  "Escape",
+  "chase off",
+  "ring off",
+  "walkask keep off",
+  "wind off"
+ ],
+ "src/play/bigmap.js": [
+  "ArrowDown",
+  "ArrowUp",
+  "Enter",
+  "Escape",
+  "INPUT",
+  "KeyG",
+  "YXZ",
+  "live map"
+ ],
+ "src/play/bikeloss.js": [
+  "back on the bike"
+ ],
+ "src/play/blips.js": [
+  "M-5-7H5L7-2V5H-7V-2ZM-6.5-1H6.5M-4 8.5-6 10.5M4 8.5 6 10.5M-4 2H-3.5M3.5 2H4",
+  "M-5-8H5V-3C5 1 3 3 0 3S-5 1-5-3ZM5-6H8C8-2 7-1 4.5-1M-5-6H-8C-8-2-7-1-4.5-1M0 3V7M-4 8H4",
+  "M-6-4H6L5 8H-5ZM-8-4H8M-2-7H2",
+  "M-7 8V-2C-7-8 7-8 7-2V8ZM-2.5 8V2C-2.5-1 2.5-1 2.5 2V8",
+  "M-7 8V-2H7V8ZM-8-2-6-7H6L8-2M-4 2H4",
+  "M-7-3H7V8H-7ZM-7-3-4-8H4L7-3M0-8V-3",
+  "M-7-7H7V5H-7ZM-7-1H7M-4 5V8M4 5V8M-4.5 2.2H-4M4 2.2H4.5",
+  "M-8-2C-6-8 6-8 8-2ZM0-2V8M-4 8H4",
+  "M-8-3 0-8 8-3ZM-6-3V6M-2-3V6M2-3V6M6-3V6M-8 8H8",
+  "M-8-3H8L6 2H1.5L0 0-1.5 2H-6ZM-5-6C-3-9 3-9 5-6M-4 6C-2 8 2 8 4 6",
+  "M-8-6H8V6H-8ZM-8-5 0 1 8-5M-8 6-3-1M8 6 3-1",
+  "M0-8 9 7.500H-9ZM0-2.500V2M0 4.800V5",
+  "M0-9 7.5-6V0C7.5 5 4 7.5 0 9.5-4 7.5-7.5 5-7.5 0V-6ZM-3.5 0-1 3 4-3",
+  "blip without id or place",
+  "mark {0}|{1}|{2}"
+ ],
+ "src/play/body.js": [
+  "phoneL"
+ ],
+ "src/play/dares.js": [
+  "Colomaire",
+  "De poc, de poc!",
+  "Llarga i maca",
+  "No em pillaràs"
+ ],
+ "src/play/deeds.js": [
+  "Contra direcció",
+  "Daltonisme",
+  "De poc!",
+  "Innocent!",
+  "Sense cafè"
+ ],
+ "src/play/edge.js": [
+  "edge keep off"
+ ],
+ "src/play/foot.js": [
+  "YXZ",
+  "dockTick"
+ ],
+ "src/play/gait.js": [
+  "YXZ",
+  "thighL"
+ ],
+ "src/play/gps.js": [
+  "goal without a place",
+  "{0} h {1} min"
+ ],
+ "src/play/hats.js": [
+  "Barretina"
+ ],
+ "src/play/heat.js": [
+  "Multa: €{0}"
+ ],
+ "src/play/honk.js": [
+  "YXZ"
+ ],
+ "src/play/hud.js": [
+  "&amp;",
+  "&gt;",
+  "&lt;",
+  "Enter",
+  "Gas",
+  "Shift",
+  "Tab",
+  "WAD",
+  "WASD",
+  "bal h",
+  "bal v",
+  "bal v off",
+  "combo off",
+  "fps off",
+  "innerHTML",
+  "meter off",
+  "points off",
+  "result keep off",
+  "runtime off",
+  "spec off",
+  "task off",
+  "textContent",
+  "tut off",
+  "{0} FPS"
+ ],
+ "src/play/index.js": [
+  "Guàrdia Urbana",
+  "LB + RB"
+ ],
+ "src/play/keys.js": [
+  "BUTTON",
+  "Back",
+  "Enter",
+  "Esc",
+  "INPUT",
+  "LB",
+  "LB+RB",
+  "LT",
+  "RB",
+  "RT",
+  "Shift",
+  "Tab"
+ ],
+ "src/play/layers.js": [
+  "MF"
+ ],
+ "src/play/lesson.js": [
+  "LT",
+  "skidT"
+ ],
+ "src/play/map-making.js": [
+  "Arrow",
+  "ArrowLeft",
+  "ArrowRight",
+  "ArrowUp",
+  "KeyM",
+  "Les Tres Xemeneies",
+  "L’Auditori",
+  "Map section",
+  "Mercat de Sant Antoni",
+  "Teatre Nacional"
+ ],
+ "src/play/map-search.js": [
+  "NFD"
+ ],
+ "src/play/map-section.js": [
+  "Incomplete roof scan",
+  "Roof scan: {0}",
+  "hsl({0} 42% {1}%)",
+  "{0}cells/{1}_{2}.json"
+ ],
+ "src/play/map-tiles.js": [
+  "map worker"
+ ],
+ "src/play/mask.js": [
+  "mask off"
+ ],
+ "src/play/missions.js": [
+  "Rambla de Nostra Senyora",
+  "clawDive",
+  "dispatchDelivered",
+  "missions off"
+ ],
+ "src/play/moves.js": [
+  "YXZ",
+  "footL",
+  "footR",
+  "handL",
+  "handR"
+ ],
+ "src/play/patrolhud.js": [
+  "<b>Guàrdia Urbana</b><span></span><div class=\"bar\"><i></i></div>",
+  "bluelight off",
+  "patrol off"
+ ],
+ "src/play/phones.js": [
+  "Galaxy A55",
+  "Galaxy S24 Ultra",
+  "Galaxy Z Fold",
+  "Nokia 3310",
+  "Pixel 8a",
+  "Redmi Note 13",
+  "iPhone 13",
+  "iPhone 15",
+  "iPhone 15 Pro",
+  "iPhone 16 Pro",
+  "iPhone 16 Pro Max"
+ ],
+ "src/play/police.js": [
+  "Avinguda de Vallcarca, 169",
+  "BCN-{0}",
+  "Carrer de Marie Curie, 20",
+  "Carrer de Nàpols",
+  "Carrer del Marroc",
+  "Castellano.",
+  "Català, sisplau.",
+  "English.",
+  "Guàrdia Urbana, Ciutat Vella",
+  "Guàrdia Urbana, Eixample",
+  "Guàrdia Urbana, Nou Barris",
+  "Guàrdia Urbana, Sant Martí",
+  "La Rambla, 43",
+  "Mossos d’Esquadra, Eixample",
+  "Mossos i Guàrdia Urbana, Barceloneta",
+  "Mossos i Guàrdia Urbana, Gràcia",
+  "Passeig de Joan de Borbó, 32",
+  "Plaça d’Espanya, 1",
+  "Taxi!"
+ ],
+ "src/play/poses.js": [
+  "YXZ"
+ ],
+ "src/play/road-line.js": [
+  "gps line"
+ ],
+ "src/play/runs.js": [
+  "Bronze",
+  "El caganer!"
+ ],
+ "src/play/salute.js": [
+  "YXZ"
+ ],
+ "src/play/snatch.js": [
+  "phoneL",
+  "snatchmark off",
+  "translate({0}px,{1}px) translate(-50%,-100%) scale({2})"
+ ],
+ "src/play/snatchrun.js": [
+  "Pispa!"
+ ],
+ "src/play/spawn.js": [
+  "ArrowDown",
+  "Enter",
+  "Escape",
+  "spawn keep off"
+ ],
+ "src/play/thieves.js": [
+  "Rambla de Nostra Senyora",
+  "Rambla de Sant Francesc",
+  "hunted off",
+  "translate({0}px,{1}px) translate(-50%,-100%)"
+ ],
+ "src/play/tricks.js": [
+  "El Castell",
+  "It",
+  "La Sardana",
+  "Manual",
+  "Trencadís"
+ ],
+ "src/play/trip.js": [
+  "FGC",
+  "Metro"
+ ],
+ "src/play/voices.js": [
+  "says off",
+  "translate({0}px,{1}px) translate(-50%,-100%) scale({2})"
+ ],
+ "src/play/walk.js": [
+  "BUTTON",
+  "Bon passeig!",
+  "Enter",
+  "INPUT",
+  "KeyC",
+  "KeyZ",
+  "Shift",
+  "TEXTAREA",
+  "Tab"
+ ],
+ "src/rider.js": [
+  "aH",
+  "gOcc"
+ ],
+ "src/roofs.js": [
+  "Roofs go without the scan:"
+ ],
+ "src/shops/fittings.js": [
+  "shop · "
+ ],
+ "src/shops/goods.js": [
+  "AIGUA",
+  "ARRÒS",
+  "Albergínia",
+  "Barra de pa",
+  "CAFÈ",
+  "CIGRONS",
+  "COLA",
+  "Clàssic",
+  "Cola",
+  "ESPÈCIES",
+  "FORMATGE",
+  "GALETES",
+  "IOGURT",
+  "LA CANTONADA",
+  "LLENTIES",
+  "LLET",
+  "LLIMONA",
+  "Llimona",
+  "MACARRONS",
+  "MANTEGA",
+  "MEL",
+  "MUESLI",
+  "Muesli",
+  "Natural",
+  "No room left on the sheet of the shop for ",
+  "OLI",
+  "PATATES",
+  "Pebrot",
+  "Pera",
+  "Poma",
+  "SABÓ",
+  "TARONJA",
+  "TE",
+  "TOMÀQUET",
+  "TONYINA",
+  "Taronja",
+  "Tomàquet",
+  "shop · print"
+ ],
+ "src/shops/index.js": [
+  "Bon dia!",
+  "Moltes gràcies!",
+  "Total"
+ ],
+ "src/shops/rooms.js": [
+  "Aigua",
+  "Begudes",
+  "Caixa 1",
+  "Cola",
+  "Conserves i oli",
+  "Esmorzar",
+  "Espècies · Arròs · Te",
+  "Formatges",
+  "Forn de pa",
+  "Frescos",
+  "Fruita fresca",
+  "Fruita i verdura",
+  "Iogurts",
+  "Lactis",
+  "Llegums · Conserves",
+  "Llet",
+  "Mantega",
+  "Moltes gràcies per la visita",
+  "Pa calent",
+  "Pasta i arròs",
+  "Sucs",
+  "Tancada"
+ ],
+ "src/slim.js": [
+  "aGap",
+  "aM"
+ ],
+ "src/sound/cook.js": [
+  "Run"
+ ],
+ "src/sound/mixer.js": [
+  "Run"
+ ],
+ "src/squeeze.js": [
+  "EXT_texture_compression_bptc",
+  "EXT_texture_filter_anisotropic",
+  "RGBA32UI",
+  "a picture",
+  "needsUpdate"
+ ],
+ "src/story/check.js": [
+  "an answer without words",
+  "must be a checkpoint, for a retry has to begin somewhere",
+  "needs an id and a title",
+  "the mission has no van",
+  "there are none",
+  "{0} does not know {1}",
+  "{0} is neither in the cast nor a place"
+ ],
+ "src/story/deeds.js": [
+  "story fire"
+ ],
+ "src/story/hud.js": [
+  "&amp;",
+  "&gt;",
+  "&lt;"
+ ],
+ "src/story/index.js": [
+  "Enter",
+  "Escape",
+  "INPUT",
+  "KeyE",
+  "KeyO",
+  "KeyX",
+  "Space",
+  "no van",
+  "story film"
+ ],
+ "src/transit/bus/inside.js": [
+  "PARADA SOL·LICITADA"
+ ],
+ "src/transit/bus/stops.js": [
+  "Sense servei",
+  "cada {0} min"
+ ],
+ "src/transit/bus/way.js": [
+  "ways.json belongs to another street graph: run tools/ways.py"
+ ],
+ "src/transit/buses.js": [
+  "Fora de servei"
+ ],
+ "src/transit/busride.js": [
+  "Fora de servei",
+  "T-mobilitat",
+  "position:fixed;inset:0;background:#0b0d10;opacity:0;pointer-events:none;transition:opacity .35s"
+ ],
+ "src/transit/card.js": [
+  "T-mobilitat",
+  "handR"
+ ],
+ "src/transit/clock.js": [
+  "Europe/Madrid",
+  "en-GB"
+ ],
+ "src/transit/drive/cab.js": [
+  "iA",
+  "iB",
+  "iC",
+  "yY"
+ ],
+ "src/transit/drive/hud.js": [
+  "{0} km/h"
+ ],
+ "src/transit/drive/index.js": [
+  "KeyC"
+ ],
+ "src/transit/drive/mark.js": [
+  "iA",
+  "iB",
+  "iC",
+  "stop mark"
+ ],
+ "src/transit/drive/screens.js": [
+  "Distància",
+  "Estació",
+  "Hora",
+  "Horari",
+  "Límit",
+  "PORTES OBERTES",
+  "PORTES TANCADES",
+  "Propera parada",
+  "Sortida",
+  "a l’hora",
+  "km/h"
+ ],
+ "src/transit/index.js": [
+  "town bus"
+ ],
+ "src/transit/kit/halls.js": [
+  "Carrer",
+  "xXyZ",
+  "yY",
+  "yYzZ",
+  "yxX",
+  "yxXzZ"
+ ],
+ "src/transit/kit/index.js": [
+  "Entra",
+  "Fora de servei",
+  "no plan of "
+ ],
+ "src/transit/kit/platform.js": [
+  "yY",
+  "yzZ",
+  "zZ"
+ ],
+ "src/transit/kit/screen.js": [
+  "yY",
+  "yYzZ",
+  "zZ"
+ ],
+ "src/transit/kit/shape.js": [
+  "xX",
+  "xXyYzZ",
+  "yY",
+  "zZ"
+ ],
+ "src/transit/kit/signs.js": [
+  "Capvespre",
+  "Castells",
+  "Direcció",
+  "EXTINTOR",
+  "Festa Major",
+  "Penedès, fila a fila",
+  "Plàtans",
+  "SOS",
+  "Sortida",
+  "Sortida ",
+  "TMB",
+  "Trencadís",
+  "Xarxa ferroviària integrada",
+  "venda de tiquets"
+ ],
+ "src/transit/kit/things.js": [
+  "Atenció al client",
+  "Bon viatge",
+  "Centre de control",
+  "Estat del servei",
+  "Privat",
+  "SOS Info",
+  "Servei normal",
+  "TMB",
+  "Tiquets",
+  "yYz"
+ ],
+ "src/transit/kit/tubelight/light.js": [
+  "lines of light in one part"
+ ],
+ "src/transit/kit/turnstile.js": [
+  "yY"
+ ],
+ "src/transit/live.js": [
+  "&amp;",
+  "&gt;",
+  "&lt;",
+  "&quot;",
+  "Europe/Madrid",
+  "FM",
+  "FV",
+  "live map"
+ ],
+ "src/transit/ride.js": [
+  "Final de trajecte",
+  "Primer tren a les {0}:{1}",
+  "position:fixed;inset:0;background:#07080a;opacity:0;pointer-events:none;transition:opacity .22s"
+ ],
+ "src/transit/say.js": [
+  " Enllaç amb {0}.",
+  " Final de trajecte.",
+  "Ferrocarrils de la Generalitat",
+  "Final de trajecte. Us preguem que baixeu del tren.",
+  "Passeig ",
+  "Plaça ",
+  "Propera estació: {0}.{1}{2}",
+  "el funicular",
+  "la línia",
+  "les línies"
+ ],
+ "src/transit/stage.js": [
+  "La Pau",
+  "image/jpeg"
+ ],
+ "src/ui.js": [
+  "<span>0</span><small>km/h</small>",
+  "Animals",
+  "Bronze",
+  "Controls",
+  "Festa",
+  "finder keep off",
+  "flash keep",
+  "goal off",
+  "hint off",
+  "load keep",
+  "map off",
+  "panel keep off",
+  "position:absolute;inset:0;overflow:hidden",
+  "receipt keep off",
+  "speed off",
+  "toast off",
+  "top off",
+  "translate({0}px,{1}px) translate(-50%,-50%)",
+  "trip off",
+  "where off"
+ ],
+ "src/vila/basilica.js": [
+  "Basílica de Santa Maria",
+  "Santa Maria",
+  "Zy",
+  "yY",
+  "yzxX"
+ ],
+ "src/vila/booklet.js": [
+  "Enter",
+  "Escape",
+  "KeyE",
+  "Tab",
+  "booklet off"
+ ],
+ "src/vila/bus.js": [
+  "Autobús urbà",
+  "Bitllet senzill",
+  "Ets aquí · L1 i L2",
+  "© OpenStreetMap"
+ ],
+ "src/vila/casino-lights.js": [
+  "  if (kind == 23) S *= 1.6;",
+  "CASINO"
+ ],
+ "src/vila/casino.js": [
+  "BACKSTAGE",
+  "BINGO",
+  "CINEMATÒGRAF",
+  "Casino Unió Comercial",
+  "DISCOTECA",
+  "DONES",
+  "HOMES",
+  "TEATRE",
+  "YXZ",
+  "anys setanta",
+  "warm = mix(warm, uHue[i].rgb, uHue[i].a * .82);"
+ ],
+ "src/vila/cellar.js": [
+  "Brut nature",
+  "Dolç",
+  "Salut!",
+  "YXZ"
+ ],
+ "src/vila/cinema-films.js": [
+  "400 {s}px Georgia, serif",
+  "700 {0}px Georgia, serif",
+  "700 {s}px Georgia, serif",
+  "900 {s}px Georgia, serif",
+  "A VEREMAR",
+  "Amb quaranta minuts de retard",
+  "Ara, a la pantalla",
+  "CAVA",
+  "CELLER",
+  "CINEMA KUBRICK",
+  "DE LES DOTZE",
+  "EL DRAC CONTRA\nLA FIL·LOXERA",
+  "ELS QUE VAN VENIR",
+  "ELS QUE VAN VENIR\nA VEREMAR",
+  "Els que van venir a veremar",
+  "FI",
+  "L'ÚLTIM TREN",
+  "L'ÚLTIM TREN\nDE LES DOTZE",
+  "L'últim tren de les dotze",
+  "LA BÓTA\nFUGITIVA",
+  "LA BÓTA FUGITIVA",
+  "LA GRALLA QUE\nSABIA MASSA",
+  "La bóta fugitiva",
+  "Mentrestant, a la plaça…",
+  "Mòbils apagats, si us plau",
+  "No sabien tallar. Van aprendre",
+  "Pròximament · Ell escup foc, elles compten",
+  "Pròximament · Suspens de vent",
+  "Pròximament · Un drama a cinc pisos",
+  "SENSE MANS",
+  "Una pel·lícula que no s’atura · 1 rotlle",
+  "VILAFRANCA DEL PENEDÈS",
+  "VILAFRANCA — BARCELONA",
+  "Vilafranca del Penedès",
+  "Vilafranca · 1 rotlle",
+  "hsl({0},70%,62%)",
+  "hsla({0},90%,65%,.35)",
+  "italic 400 {s}px Georgia, serif",
+  "italic 500 {s}px Georgia, serif",
+  "italic 600 {s}px Georgia, serif",
+  "«Aguanteu!»",
+  "«Només un glop!»"
+ ],
+ "src/vila/cinema-work.js": [
+  "ArrowLeft",
+  "ArrowRight",
+  "Backspace",
+  "Bona tarda.",
+  "Digit",
+  "Digit4",
+  "Digit5",
+  "Enter",
+  "Gràcies!",
+  "KeyA",
+  "KeyC",
+  "KeyD",
+  "KeyE",
+  "No, no. {0}",
+  "Space"
+ ],
+ "src/vila/cinema.js": [
+  " if (i == 0) warm = uBeam;",
+  "AVUI",
+  "Cinema Kubrick",
+  "El drac contra la fil·loxera",
+  "Fi",
+  "La gralla que sabia massa",
+  "Sense mans",
+  "TAQUILLA · CRISPETES",
+  "xXyz",
+  "{0} · 1 min 17 s"
+ ],
+ "src/vila/diada-castells.js": [
+  "Carregat",
+  "Descarregat!",
+  "Folre",
+  "L’aleta!",
+  "Pilar de 6",
+  "Pilar de 7 amb folre",
+  "Silenci",
+  "Viquipèdia, taules de puntuacions, Concurs 2026",
+  "terç"
+ ],
+ "src/vila/diada-crowd.js": [
+  "aN1",
+  "aNeck",
+  "aP1",
+  "aS",
+  "aUv",
+  "iA",
+  "iP"
+ ],
+ "src/vila/diada-day.js": [
+  "KeyV",
+  "Pilars",
+  "Plaça de la Vila",
+  "pulse off",
+  "sisè",
+  "stickL",
+  "stickR"
+ ],
+ "src/vila/diada-square.js": [
+  "Castellers de Vilafranca",
+  "Colla Jove Xiquets de Tarragona",
+  "Colla Joves Xiquets de Valls",
+  "Colla Vella dels Xiquets de Valls"
+ ],
+ "src/vila/festa-act.js": [
+  "YXZ"
+ ],
+ "src/vila/festa-beasts.js": [
+  "YXZ"
+ ],
+ "src/vila/festa-cercavila.js": [
+  "Plaça de la Vila"
+ ],
+ "src/vila/festa-deck.js": [
+  "transformed.z -= {0} * (.5 - .5 * sin(uTime * 1.3 + position.x * 3. + instanceMatrix[3].x + instanceMatrix[3].z)) * position.y * position.y;"
+ ],
+ "src/vila/festa-foc.js": [
+  "Plaça de Jaume I",
+  "Plaça de l’Oli",
+  "Shift",
+  "Space",
+  "Visca Sant Fèlix!",
+  "torxaL",
+  "torxaR"
+ ],
+ "src/vila/festa-folk.js": [
+  "bastoL",
+  "bastoR",
+  "diffuseColor.rgb = vSashC",
+  "fragmentShader",
+  "stickL",
+  "stickR",
+  "torxaL",
+  "torxaR",
+  "vertexShader"
+ ],
+ "src/vila/festa.js": [
+  "Festa Major"
+ ],
+ "src/vila/figarot-people.js": [
+  "fragmentShader",
+  "vertexShader"
+ ],
+ "src/vila/figarot-pictures.js": [
+  "ASSAIG D’AVUI",
+  "CASTELLERS VILAFRANCA",
+  "DIADA",
+  "Després de l’assaig",
+  "GRALLES",
+  "LA FAIXA",
+  "POSA’T",
+  "botifarra amb mongetes  9,00 €",
+  "cafè  1,40 €",
+  "de Tots Sants",
+  "i timbals",
+  "pa amb tomàquet i pernil  5,50 €",
+  "pilar de {0}",
+  "terços"
+ ],
+ "src/vila/figarot-rooms.js": [
+  "xXyz",
+  "yZ"
+ ],
+ "src/vila/figarot-tower.js": [
+  "sisè",
+  "terç"
+ ],
+ "src/vila/figarot-words.js": [
+  "Agulla",
+  "Aixecador",
+  "Baix",
+  "Carregat",
+  "Casc",
+  "Descarregat",
+  "Dosos",
+  "Enxaneta",
+  "Faixa",
+  "Fer l’aleta",
+  "Folre",
+  "Glossari_de_termes_castellers",
+  "Intent desmuntat",
+  "M%C3%BAsica_de_castells",
+  "Pinya",
+  "Pinya_(castell)",
+  "Pom_de_dalt",
+  "Quart",
+  "Segon",
+  "Terç",
+  "Tronc",
+  "Viquipèdia, 3 de 6",
+  "Viquipèdia, 4 de 7",
+  "Viquipèdia, Aixecador",
+  "Viquipèdia, Dosos",
+  "Viquipèdia, Enxaneta",
+  "Viquipèdia, Glossari de termes castellers",
+  "Viquipèdia, Música de castells",
+  "Viquipèdia, Pinya",
+  "Viquipèdia, Pom de dalt"
+ ],
+ "src/vila/figarot.js": [
+  "Botifarra amb mongetes",
+  "Cal Figarot",
+  "Castellers de Vilafranca",
+  "Castellers de Vilafranca, Cal Figarot",
+  "Castellers de Vilafranca, Entra a la colla",
+  "Faixa",
+  "Pa amb tomàquet i pernil",
+  "YXZ",
+  "stickL",
+  "stickR",
+  "terç",
+  "{0} de {1}, descarregat"
+ ],
+ "src/vila/grill-food.js": [
+  "Botifarra",
+  "Pepito",
+  "Xapata",
+  "Xistorra"
+ ],
+ "src/vila/grill-work.js": [
+  "ArrowDown",
+  "ArrowLeft",
+  "ArrowRight",
+  "ArrowUp",
+  "Digit",
+  "Enter",
+  "KeyA",
+  "KeyD",
+  "KeyE",
+  "KeyS",
+  "KeyW",
+  "Space"
+ ],
+ "src/vila/grill.js": [
+  " &nbsp; ",
+  "DONES",
+  "EL GRILL",
+  "El Grill Vilafranca",
+  "HOMES",
+  "LAVABOS",
+  "Rambla de Nostra Senyora 49",
+  "Rumba de la Rambla",
+  "a la planxa, a la barra i a la Rambla",
+  "if (i == 0) warm = uBeam;",
+  "xXz",
+  "yY"
+ ],
+ "src/vila/hours-signs.js": [
+  "DISSABTE",
+  "MERCAT DEL",
+  "Mercat del dissabte",
+  "OBERT",
+  "TANCAT",
+  "YXZ",
+  "fins a les {0}",
+  "fins dissabte",
+  "obrim a les {0}",
+  "obrim demà a les {0}",
+  "obrim {0} a les {1}"
+ ],
+ "src/vila/hours.js": [
+  "Fr",
+  "Fr-Sa 22-28",
+  "Mo",
+  "Mo 20-23.5; We 20.5-23.5; Fr 21.5-24.5",
+  "Mo-Fr 9.5-13.5 16.5-20.5; Sa 9.5-13.5",
+  "Mo-Sa 10-13.5 16.5-20.5",
+  "Mo-Sa 10-14 16.5-20.5; Su 10-14",
+  "Mo-Sa 7-14 16.5-20.5; Su 7-14.5",
+  "Mo-Su 10-22.5",
+  "Mo-Su 11-23",
+  "Sa",
+  "Sa 8-14",
+  "Su",
+  "Th",
+  "Th-Fr 18-24.5; Sa-Su 16.5-24.5",
+  "Tu",
+  "Tu-Fr 9-13.5 16.5-20; Sa 9-14",
+  "Tu-Sa 10-13.5 16.5-20",
+  "Tu-Th 19-25.5; Fr-Sa 18.5-27.33",
+  "We",
+  "signs of the doors"
+ ],
+ "src/vila/index.js": [
+  "town beasts",
+  "town cellar",
+  "town festa",
+  "town grill",
+  "town harvest",
+  "town market",
+  "town shops",
+  "town story"
+ ],
+ "src/vila/room.js": [
+  "YXZ"
+ ],
+ "src/vila/shift.js": [
+  "Digit",
+  "Escape",
+  "Numpad",
+  "Tab",
+  "dmark on ",
+  "duty keep",
+  "scaleX({0})"
+ ],
+ "src/vila/shop-goods.js": [
+  "xXyYz",
+  "yY"
+ ],
+ "src/vila/shop-kit.js": [
+  "\"Bradley Hand\", \"Segoe Print\", \"Comic Sans MS\", cursive",
+  "Georgia, \"Times New Roman\", serif",
+  "yY"
+ ],
+ "src/vila/shop-rooms.js": [
+  "A Nadal, torró.",
+  "A l’estiu, gelat.",
+  "Avellana",
+  "Avui",
+  "Botiga",
+  "Cafè",
+  "Catànies · Cudié",
+  "Celis",
+  "Clàssiques",
+  "Coca de pinyons",
+  "Crema catalana",
+  "Croissant",
+  "Cucurutxo, dues boles",
+  "Cucurutxo, una bola",
+  "Ensaïmada",
+  "Entre línies",
+  "Espardenyes fetes de jute i cotó",
+  "FORN DE PA · FORNERS DES DEL 1959",
+  "Festuc",
+  "GELATS",
+  "Gerds",
+  "HILL",
+  "LLIBRES DE SEGONA MÀ",
+  "La Biciclera",
+  "Llimona",
+  "Maduixa",
+  "Mango",
+  "Nata",
+  "Novel·la",
+  "Orxata, un got",
+  "Penedès",
+  "Poesia",
+  "Stracciatella",
+  "Taller i cafè",
+  "Tartaletes",
+  "Tot el de la caixa",
+  "VILAFRANCA DEL PENEDÈS, DES DEL 1946",
+  "Vainilla",
+  "Xixona",
+  "Xocolata",
+  "Xocolata blanca",
+  "Xocolata negra",
+  "barra de quart",
+  "cistell  €24",
+  "coca de forner",
+  "llums  €18",
+  "pa de pagès",
+  "panellets, a la tardor",
+  "pintura  €30",
+  "timbre  €12",
+  "xXyYz",
+  "yY",
+  "yYz",
+  "yzZ",
+  "Òptica Roig"
+ ],
+ "src/vila/shop-wear.js": [
+  "YXZ",
+  "glassesLens",
+  "handR"
+ ],
+ "src/vila/shops-list.js": [
+  "Carrer de Sant Joan 7",
+  "Carrer de la Cort 7",
+  "Carrer del General Cortijo 23",
+  "Celis",
+  "Cudié",
+  "Entre línies",
+  "Hill",
+  "La Biciclera",
+  "Plaça de la Vila 4",
+  "Rambla de Sant Francesc 15",
+  "Rambla de Sant Francesc 7",
+  "Xixona",
+  "Òptica Roig"
+ ],
+ "src/vila/shops.js": [
+  "Croissant",
+  "Ensaïmada",
+  "Mango",
+  "shop plates"
+ ],
+ "src/vila/work.js": [
+  "Casino, Rambla de Sant Francesc",
+  "El Grill, Rambla de Nostra Senyora",
+  "Kubrick, Carrer del General Prim",
+  "Rambla de Sant Francesc"
+ ]
+}
